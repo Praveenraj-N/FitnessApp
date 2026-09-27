@@ -1,0 +1,4 @@
+Someone tried to create a new {{ app_name }} account with this email address, but you already have one.
+
+Log in: {{ app_url }}/login
+Forgot your password? {{ app_url }}/forgot-password

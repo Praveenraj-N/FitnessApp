@@ -1,0 +1,31 @@
+# Local infrastructure for machines that can run Docker (this repo's primary dev machine uses
+# the portable setup in scripts/dev-services.ps1 instead). Development credentials only.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: fittrack
+      POSTGRES_PASSWORD: fittrack
+      POSTGRES_DB: fittrack
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fittrack"]
+      interval: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # web inbox
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    profiles: ["full"] # not needed until background jobs (Phase 6)
+
+volumes:
+  pgdata:

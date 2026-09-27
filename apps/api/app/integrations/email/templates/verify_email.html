@@ -1,0 +1,6 @@
+{% extends "_layout.html" %}{% block content %}
+<p>Hi{% if name %} {{ name }}{% endif %},</p>
+<p>Confirm your email address to finish setting up your account.</p>
+<p><a href="{{ link }}" style="display:inline-block;background:#111827;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none">Verify email</a></p>
+<p style="font-size:13px;color:#6b7280">This link expires in {{ expires_hours }} hours.</p>
+{% endblock %}

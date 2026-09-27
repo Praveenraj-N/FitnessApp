@@ -1,0 +1,31 @@
+# Install once: uv tool install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check (api)
+        entry: uv run --project apps/api ruff check --config apps/api/pyproject.toml
+        language: system
+        types: [python]
+        files: ^apps/api/
+      - id: ruff-format
+        name: ruff format (api)
+        entry: uv run --project apps/api ruff format --config apps/api/pyproject.toml
+        language: system
+        types: [python]
+        files: ^apps/api/
+      - id: env-files
+        name: block committed .env files
+        entry: .env files must not be committed (only .env.example)
+        language: fail
+        files: (^|/)\.env(\..+)?$
+        exclude: \.env\.example$

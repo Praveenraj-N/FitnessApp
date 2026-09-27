@@ -1,0 +1,13 @@
+{
+  "name": "fittrack-ai",
+  "private": true,
+  "packageManager": "pnpm@12.6.0",
+  "scripts": {
+    "api:dev": "cd apps/api && uv run uvicorn app.main:app --reload --port 8000",
+    "api:test": "cd apps/api && uv run pytest",
+    "api:lint": "cd apps/api && uv run ruff check . && uv run ruff format --check . && uv run mypy",
+    "api:migrate": "cd apps/api && uv run alembic upgrade head",
+    "services:start": "powershell -ExecutionPolicy Bypass -File scripts/dev-services.ps1 start",
+    "services:stop": "powershell -ExecutionPolicy Bypass -File scripts/dev-services.ps1 stop"
+  }
+}
