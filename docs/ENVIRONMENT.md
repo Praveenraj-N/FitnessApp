@@ -1,0 +1,59 @@
+# FitTrack AI — Environment Configuration
+
+Copy `.env.example` to `.env` (API) and `apps/web/.env.local` (web) for local development. **Never commit real values.** Production secrets live in the hosting platforms' secret stores.
+
+`APP_ENV` is one of `development`, `test` or `production`. Each environment uses its own database, Redis, bucket and provider keys.
+
+## Backend (`apps/api`)
+
+| Variable | Required | Example / default | Purpose |
+|---|---|---|---|
+| `APP_ENV` | yes | `development` | Environment switch |
+| `APP_BASE_URL` | yes | `http://localhost:3000` | Public web URL used in email links |
+| `API_BASE_URL` | yes | `http://localhost:8000` | Direct API URL (webhooks) |
+| `LOG_LEVEL` | no | `INFO` | |
+| `DATABASE_URL` | yes | `postgresql+asyncpg://fittrack:fittrack@localhost:5432/fittrack` | Primary DB |
+| `TEST_DATABASE_URL` | tests | `…/fittrack_test` | Isolated test DB |
+| `DB_POOL_SIZE` / `DB_MAX_OVERFLOW` | no | `10` / `10` | Connection pool |
+| `REDIS_URL` | prod | `redis://localhost:6379/0` | Queue and rate limits. If unset in dev, in-process fallbacks are used. |
+| `JWT_SECRET` | yes | 64 random hex characters | Access token signing |
+| `JWT_ISSUER` / `JWT_AUDIENCE` | no | `fittrack-api` / `fittrack-web` | |
+| `ACCESS_TOKEN_TTL_MIN` / `REFRESH_TOKEN_TTL_DAYS` | no | `15` / `30` | |
+| `COOKIE_SECURE` | no | `false` in dev, forced `true` in prod | |
+| `CORS_ORIGINS` | dev | `http://localhost:3000` | Not used in prod (same-origin proxy) |
+| `RATE_LIMIT_ENABLED` | no | `true` | |
+| `RATE_LIMIT_STORAGE_URI` | prod (multi-instance) | `async+memory://` | Use `async+redis://…` when running more than one instance |
+| `SESSION_ABSOLUTE_TTL_DAYS` | no | `90` | Hard cap on a session regardless of refreshes |
+| `EMAIL_VERIFY_TOKEN_TTL_HOURS` / `PASSWORD_RESET_TOKEN_TTL_MIN` | no | `24` / `30` | |
+| `EMAIL_PROVIDER` | yes | `console` \| `smtp` \| `resend` (`memory` is used by tests) | `console` logs emails; `smtp` + Mailpit shows them at http://localhost:8025 |
+| `EMAIL_FROM` | yes | `FitTrack AI <no-reply@example.com>` | |
+| `EMAIL_API_KEY` | if resend | | |
+| `SMTP_HOST` / `SMTP_PORT` | if smtp | `localhost` / `1025` (Mailpit) | |
+| `STORAGE_PROVIDER` | yes | `local` \| `s3` | |
+| `STORAGE_LOCAL_DIR` | if local | `./var/storage` | |
+| `S3_ENDPOINT_URL` | if s3 | `http://localhost:9000` (MinIO) / R2 endpoint | |
+| `S3_REGION` / `S3_BUCKET_PRIVATE` | if s3 | `auto` / `fittrack-private` | |
+| `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | if s3 | | |
+| `AI_VISION_PROVIDER` / `AI_LLM_PROVIDER` | yes | `mock` \| `anthropic` | |
+| `ANTHROPIC_API_KEY` | if anthropic | | AI provider key |
+| `AI_VISION_MODEL` / `AI_COACH_MODEL` / `AI_UTILITY_MODEL` | no | `claude-sonnet-5` / `claude-sonnet-5` / `claude-haiku-4-5` | Confirmed in Phase 6 |
+| `AI_SCAN_DAILY_LIMIT` / `AI_COACH_DAILY_LIMIT` | no | `30` / `60` | Quotas |
+| `PAYMENT_PROVIDER` | yes | `mock` \| `razorpay` | |
+| `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | if razorpay | test keys outside prod | |
+| `RAZORPAY_WEBHOOK_SECRET` | if razorpay | | Webhook HMAC |
+| `SENTRY_DSN` | no | | Error monitoring |
+
+## Frontend (`apps/web`)
+
+| Variable | Required | Example | Purpose |
+|---|---|---|---|
+| `API_INTERNAL_URL` | yes | `http://localhost:8000` | Rewrite target for `/api/*` (server-side only) |
+| `NEXT_PUBLIC_APP_URL` | yes | `http://localhost:3000` | Canonical URLs and metadata |
+| `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Phase 7 | | Public checkout key (not a secret) |
+| `NEXT_PUBLIC_SENTRY_DSN` | no | | Browser error reporting |
+
+Only `NEXT_PUBLIC_*` variables reach the browser, and none of them may contain secrets.
+
+## Behind a proxy
+
+The API uses the connecting client's IP for rate limits and audit logs. In production, run uvicorn with `--proxy-headers --forwarded-allow-ips=<proxy IPs>` so the real client IP is taken from `X-Forwarded-For`, but only when the request comes from a trusted proxy.

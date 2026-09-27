@@ -1,0 +1,163 @@
+# FitTrack AI — Development Plan
+
+Every phase ends with the same **gate**:
+
+1. The phase's tests pass.
+2. Lint and type checks are clean (Ruff, mypy, ESLint, tsc).
+3. The phase's features are verified manually in the running app.
+4. Docs are updated.
+5. There is a logical git commit.
+
+A phase is not "done" if any gate item fails.
+
+Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 7–8, **P3** = post-launch.
+
+---
+
+## Phase 0 — Architecture ✅ (this deliverable)
+
+- [x] Repository and environment assessment
+- [x] ARCHITECTURE, DATABASE (ERD), API, AI_ARCHITECTURE, SECURITY, DEVELOPMENT_PLAN, ENVIRONMENT
+- [x] `.env.example`, `.gitignore`, root README
+- [ ] **Decisions needed from the owner before Phase 1** (see the end of this file)
+
+## Phase 1 — Backend foundation (P0) ✅
+
+**Status (2026-09-27):** complete. 61 tests pass (unit + API against real PostgreSQL); Ruff, mypy (strict) and `alembic check` are clean; the full flow was verified live against the dev database and Mailpit.
+**Deviations:**
+* `change-email` moved to Phase 9 (account settings).
+* The rate limiter is the `limits` library, not slowapi, so limits can key on email and user as well as IP.
+* Public `/tools/{bmi,bmr,tdee}` endpoints were built early.
+* `docker-compose.yml` is provided but not exercised on the dev machine (no Docker).
+
+
+**Deliverables**
+- `git init`, pnpm workspace + uv project skeleton, pre-commit (ruff, gitleaks, prettier)
+- `docker-compose.yml`: postgres 17, redis, minio, mailpit (or the native alternative)
+- FastAPI app factory, settings (`pydantic-settings`, env-specific), structlog, request-ID, error envelope, security headers, CORS (dev only), health endpoints
+- Async SQLAlchemy engine/session, base model + naming convention, Alembic configured
+- Migration 001: extensions, enums, `users`, `user_profiles`, `user_sessions`, `auth_tokens`, `goals`, `audit_logs`
+- Auth: register, verify email, login, refresh rotation with reuse detection, logout/logout-all, forgot/reset password, change password, CSRF, rate limits
+- Email integration: `EmailSender` Protocol, console and Mailpit (SMTP) adapters, Resend adapter, Jinja templates
+- Profile: `GET/PUT /users/me/profile`; calculations service (BMI, BMR, TDEE, targets, macros) + `/users/me/metrics` + goals
+- Audit logging service
+
+**Tests:** calculation unit tests (known reference values, edge cases, safety floor); auth API tests (all flows, enumeration neutrality, token expiry and reuse, rate limits); authorization tests; migration up/down test.
+
+**Exit:** a user can register, verify, log in, reset their password, create a profile and see BMI/BMR/TDEE/targets, all via the OpenAPI docs.
+
+## Phase 2 — Frontend foundation (P0)
+
+**Deliverables**
+- Next.js App Router + TypeScript strict + Tailwind + shadcn/ui; design tokens (colour, type scale, radius, spacing), light/dark themes
+- Rewrite `/api/*` → API; typed API client generated from OpenAPI; TanStack Query provider; error/toast handling; 401 → refresh → retry
+- Layouts: marketing, auth, app shell (sidebar desktop / bottom tabs + quick-add mobile), admin shell placeholder
+- Auth pages: login, register, verify-email, forgot/reset password (RHF + Zod), `middleware.ts` route gating
+- Onboarding flow (profile → goal → target review)
+- Dashboard skeleton wired to `/users/me` + metrics; empty/loading/error state components
+- Landing page, features, pricing (reads `/billing/plans` with a static fallback in Phase 2), about, contact, privacy, terms; public BMI/TDEE tools
+
+**Tests:** Vitest form-validation tests; Playwright E2E for register → verify (Mailpit API) → login → onboarding, and forgot/reset.
+
+**Exit:** the full auth + onboarding journey works on mobile and desktop widths; Lighthouse accessibility ≥ 95 on auth pages.
+
+## Phase 3 — Nutrition (P0)
+
+**Deliverables**
+- Migration: food categories, items, servings, logs, saved meals, favourites
+- **Seed data:** licence-verified sources only (see decision D3); Indian foods first; seed loader + CSV schema with `source_ref`
+- Food search (trigram + aliases, filters), recent/frequent/favourites
+- Food diary (by date, meal groups), add/edit/delete, quick-add, copy meal, saved meals
+- Daily summary vs goals; dashboard nutrition cards (CalorieRing, MacroProgressBar)
+- Frontend: FoodSearch (debounced), serving/quantity sheet with live preview, diary page, saved meals, basic nutrition analytics
+
+**Tests:** nutrient scaling unit tests; diary API tests incl. timezone day boundaries; E2E "log idli + sambar for breakfast and see totals".
+
+**Exit:** a common food can be logged in ≤ 3 taps from the dashboard; totals match the entries.
+
+## Phase 4 — Workouts (P0)
+
+**Deliverables**
+- Migration: muscle groups, exercises, plans/days/exercises, sessions, sets, PRs, streaks, achievements
+- Seed exercises (~60) and templates (3/4/5/6-day)
+- Exercise library with filters; split builder (templates → customise)
+- Today's workout; live SetLogger (auto-filled previous values, previous-session reference, rest timer with notification + vibration, IndexedDB draft, idempotent set upserts, unload warning)
+- Session completion: volume, PR detection (weight, reps@weight, est. 1RM, set/session volume), PR toast, streaks, achievements
+- History, per-exercise history, PR page, progressive-overload suggestions
+
+**Tests:** volume/1RM/PR/suggestion unit tests (incl. the 50×15, 50×15, 55×10 = 1,850 kg example); idempotency tests; E2E "start plan day, log 3 sets, complete, see PR".
+
+**Exit:** the brief's acceptance items for plans, sets, history, comparison, volume and PRs pass.
+
+## Phase 5 — Progress (P1)
+
+**Deliverables**
+- Measurements (upsert by date), weight chart with 7-day moving average, measurement charts
+- Storage integration (`ObjectStorage` Protocol: local disk + S3/MinIO adapters), secure upload pipeline
+- Progress photos (front/side/back, gallery, compare, download, delete)
+- Analytics pages: nutrition (daily, weekly avg, macro split, protein consistency), workout (frequency, volume, muscle-group volume, strength), body (trends, goal progress)
+- Data export (CSV zip)
+
+**Tests:** upload validation tests (see SECURITY §13); chart data endpoints; E2E add weight → chart updates.
+
+## Phase 6 — AI (P1)
+
+**Deliverables**
+- Job queue abstraction (in-process dev, ARQ + Redis prod) + worker process
+- Food scan: preprocessing, `FoodRecognitionProvider` (mock + Anthropic), matcher, `NutritionProvider` (DB), scan endpoints, review/edit/confirm UI with camera capture
+- FitCoach AI: LLM provider (mock + Anthropic), tool registry, agent loop, SSE streaming, safety pre-filter, conversation persistence, chat UI
+- Rule-based insights on the dashboard
+- AI usage tracking + quotas
+
+**Tests:** see AI_ARCHITECTURE §7; cross-user tool isolation; safety case suite; E2E scan (mock) → edit → confirm → diary.
+
+## Phase 7 — Premium (P2)
+
+**Deliverables**
+- `plans`, `subscriptions`, `payments`, `payment_events`, `invoices` migrations; plan seeds
+- `PaymentProvider` Protocol: Razorpay adapter + mock adapter (signs its own test webhooks)
+- Checkout, verify, webhook handler (HMAC, idempotency, state machine), reconciliation job, cancel
+- Entitlement resolution + `require_entitlement` on scan, coach, advanced analytics, meal plans, reports
+- Billing settings page (plan, status, dates, history, cancel); premium page
+- Meal plans (seeded from DB foods), follow, substitute, log planned meal
+- Premium reports (weekly/monthly PDF/CSV)
+
+**Tests:** webhook signature/duplicate/out-of-order tests; entitlement tests for every premium route; E2E premium purchase with Razorpay test mode (manual) and mock provider (CI).
+
+## Phase 8 — Admin (P2)
+
+**Deliverables:** admin shell, metrics overview + time series, user management, food DB management (incl. CSV import and verify), exercises, meal plans, content, payments/subscriptions/events views, audit log viewer, system health.
+
+**Tests:** RBAC tests for every admin route; audit entries written for every mutation.
+
+## Phase 9 — Production (P2)
+
+**Deliverables**
+- Security audit against SECURITY.md; dependency audit; gitleaks clean
+- Performance: query review (EXPLAIN on hot paths), N+1 checks, caching, bundle analysis, image optimisation, lazy charts
+- Notifications: preferences, reminder dispatcher, in-app bell, email channel
+- Account deletion flow + purge job
+- Dockerfiles (non-root), full compose, CI (lint, types, tests, build, audit), deployment configs (Vercel + Render/Railway), migrations as release step
+- Sentry, alert thresholds, runbook in DEPLOYMENT.md; CONTRIBUTING.md
+
+**Exit:** all acceptance criteria in the brief (§94) are verified and listed with evidence in a release checklist.
+
+---
+
+## Documentation map
+
+| Doc | Created |
+|---|---|
+| ARCHITECTURE, DATABASE, API, AI_ARCHITECTURE, SECURITY, DEVELOPMENT_PLAN, ENVIRONMENT | Phase 0 |
+| README (root, expanded with setup) | Phase 1 |
+| CONTRIBUTING | Phase 1 (skeleton) / Phase 9 |
+| DEPLOYMENT | Phase 9 |
+
+## Decisions needed before Phase 1
+
+| # | Decision | Recommendation |
+|---|---|---|
+| D1 | Local infrastructure | **Decided:** portable PostgreSQL 17.10 + Mailpit in `P:\dev-tools`, controlled by `scripts/dev-services.ps1`. Docker was not possible on this machine. |
+| D2 | Initialise git in this folder and commit per phase? | **Decided:** yes |
+| D3 | Nutrition data sources | **Decided:** start with USDA FDC; add Indian composite dishes only from a licence-checked source |
+| D4 | AI provider for vision and coach | **Decided:** Anthropic Claude, mock until a key is added |

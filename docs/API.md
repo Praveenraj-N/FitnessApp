@@ -1,0 +1,215 @@
+# FitTrack AI — API Design
+
+REST over JSON, versioned under `/api/v1`. FastAPI serves the OpenAPI spec at `/api/v1/openapi.json`, with interactive docs at `/api/docs` in non-production environments. TypeScript types for the frontend are generated from that spec (`scripts/gen-api-types`).
+
+## 1. Conventions
+
+**Success envelope**
+
+```json
+{ "success": true, "data": { … }, "meta": { "next_cursor": "…" } }
+```
+
+**Error envelope.** Stack traces are never returned. Technical details are logged with the `request_id`.
+
+```json
+{
+  "success": false,
+  "error": {
+    "code": "INVALID_FOOD_ENTRY",
+    "message": "Unable to process this food entry.",
+    "details": [{ "field": "quantity", "issue": "must be greater than 0" }],
+    "request_id": "01J…"
+  }
+}
+```
+
+| HTTP | Typical codes |
+|---|---|
+| 400 | `VALIDATION_ERROR`, `INVALID_FOOD_ENTRY`, `INVALID_FILE` |
+| 401 | `UNAUTHENTICATED`, `TOKEN_EXPIRED`, `INVALID_CREDENTIALS` |
+| 403 | `FORBIDDEN`, `CSRF_FAILED`, `EMAIL_NOT_VERIFIED`, `PREMIUM_REQUIRED` |
+| 404 | `NOT_FOUND`. This is also returned for other users' resources, so their existence is not leaked. |
+| 409 | `CONFLICT`, `ALREADY_EXISTS` |
+| 413 | `FILE_TOO_LARGE` |
+| 422 | Pydantic validation failures, normalised to `VALIDATION_ERROR` |
+| 429 | `RATE_LIMITED` (with a `Retry-After` header), `AI_QUOTA_EXCEEDED` |
+| 5xx | `INTERNAL_ERROR`, `PROVIDER_UNAVAILABLE` |
+
+**Other conventions**
+
+* **Pagination:** cursor-based for time-ordered user data (`?limit=&cursor=`); offset-based for admin tables (`?page=&page_size=`). The maximum `limit` is 100.
+* **Dates:** `YYYY-MM-DD` means a user-local date. Timestamps are ISO-8601 UTC.
+* **Units:** request and response bodies are always metric. Unit conversion is done in the client.
+* **Auth:** cookies (see SECURITY.md). Unsafe methods also require the `X-CSRF-Token` header.
+* **Idempotency:** workout sessions and sets use client-generated IDs. `POST /billing/checkout` accepts an `Idempotency-Key` header.
+* **Legend:** 🔓 public · 🔐 authenticated · ✉️ verified email required · ⭐ premium entitlement · 🛡️ admin
+
+## 2. Endpoints
+
+### Auth — `/auth`
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| POST | `/auth/register` | 🔓 | `{email, password, name, accept_terms: true, health_data_consent: true}`. Always returns 202 with a neutral message. |
+| POST | `/auth/login` | 🔓 | Sets session cookies. Rate limited per IP and per email. |
+| POST | `/auth/logout` | 🔐 | Revokes the current session |
+| POST | `/auth/logout-all` | 🔐 | Revokes all sessions |
+| POST | `/auth/refresh` | cookie | Rotates the refresh token |
+| POST | `/auth/verify-email` | 🔓 | `{token}` |
+| POST | `/auth/resend-verification` | 🔐 | Rate limited |
+| POST | `/auth/forgot-password` | 🔓 | Always returns 202 |
+| POST | `/auth/reset-password` | 🔓 | `{token, new_password}`; revokes all sessions |
+| POST | `/auth/change-password` | 🔐 | `{current_password, new_password}` |
+| POST | `/auth/change-email` | 🔐✉️ | Sends confirmation to the new address. *Planned for Phase 9 (account settings).* |
+| GET | `/auth/csrf` | 🔓 | Issues the `ft_csrf` cookie. Clients call this once before any unsafe request. |
+
+### Users and profile — `/users`
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/users/me` | 🔐 | User, profile, current goal, role |
+| PATCH | `/users/me` | 🔐 | Name, phone |
+| GET/PUT | `/users/me/profile` | 🔐 | Fitness profile (onboarding) |
+| GET | `/users/me/entitlements` | 🔐 | Resolved plan features, for the UI only |
+| GET | `/users/me/metrics` | 🔐 | BMI, BMR, TDEE and suggested targets with explanations |
+| GET | `/users/me/goals` | 🔐 | Goal history |
+| POST | `/users/me/goals` | 🔐 | New goal with `effective_from`, either calculated or manual |
+| GET | `/users/me/sessions` | 🔐 | Active devices. `id` is the session ID, `current` marks this device, `last_active_at` is the last token refresh. |
+| DELETE | `/users/me/sessions/{id}` | 🔐 | Revoke a device |
+| GET | `/users/me/export` | 🔐 | Starts an export job (CSV zip) |
+| DELETE | `/users/me` | 🔐 | `{password, confirmation: "DELETE"}` starts the deletion grace period |
+
+### Calculators — `/tools` (public)
+| POST | `/tools/bmi`, `/tools/bmr`, `/tools/tdee` | 🔓 | Stateless calculators for the marketing pages. Rate limited. |
+|---|---|---|---|
+
+### Nutrition — `/nutrition`
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/nutrition/foods?q=&category=&diet=&min_protein=&max_calories=` | 🔐 | Search and autocomplete (trigram) |
+| GET | `/nutrition/foods/{id}` | 🔐 | Detail, including servings |
+| POST | `/nutrition/foods` | 🔐 | Create a private custom food |
+| GET | `/nutrition/categories` | 🔐 | |
+| GET | `/nutrition/foods/recent`, `/nutrition/foods/frequent` | 🔐 | Quick add |
+| PUT/DELETE | `/nutrition/foods/{id}/favorite` | 🔐 | |
+| GET | `/nutrition/logs?date=` | 🔐 | Diary for a day, grouped by meal |
+| POST | `/nutrition/logs` | 🔐 | `{food_id, serving_id, quantity, meal_type, log_date}`. The server computes nutrients. |
+| POST | `/nutrition/logs/quick-add` | 🔐 | Calories and macros without a food |
+| PATCH/DELETE | `/nutrition/logs/{id}` | 🔐 | |
+| POST | `/nutrition/logs/copy` | 🔐 | `{from_date, to_date, meal_type}` ("repeat yesterday's breakfast") |
+| GET | `/nutrition/daily-summary?date=` | 🔐 | Totals vs target for all nutrients |
+| GET | `/nutrition/analytics?from=&to=` | 🔐 / ⭐ advanced | Daily series and averages. The macro and consistency breakdowns are premium. |
+| CRUD | `/nutrition/saved-meals`, `POST /nutrition/saved-meals/{id}/log` | 🔐 | |
+
+### Food scan — `/nutrition/scans`
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| POST | `/nutrition/scans` | 🔐✉️⭐ | multipart image. Returns `202 {scan_id, status: "pending"}`. |
+| GET | `/nutrition/scans/{id}` | 🔐 | Status, items and `provider`, plus the estimate disclaimer |
+| PATCH | `/nutrition/scans/{id}/items/{item_id}` | 🔐 | Edit food, grams or macros |
+| POST | `/nutrition/scans/{id}/items` | 🔐 | Add a missed item |
+| DELETE | `/nutrition/scans/{id}/items/{item_id}` | 🔐 | Remove an item |
+| POST | `/nutrition/scans/{id}/confirm` | 🔐 | `{meal_type, log_date}` writes the user-confirmed values to `food_logs` |
+| DELETE | `/nutrition/scans/{id}` | 🔐 | Discard the scan and delete the image |
+
+### Workouts — `/workouts`
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/workouts/exercises?q=&muscle=&equipment=&difficulty=` | 🔐 | Library |
+| GET | `/workouts/exercises/{slug}` | 🔐 | Detail |
+| POST | `/workouts/exercises` | 🔐 | Custom exercise |
+| GET | `/workouts/muscle-groups` | 🔐 | |
+| GET | `/workouts/templates` | 🔐 | 3/4/5/6-day templates |
+| CRUD | `/workouts/plans`, `/workouts/plans/{id}/days`, `/workouts/plans/{id}/days/{day_id}/exercises` | 🔐 | Split builder |
+| POST | `/workouts/plans/{id}/activate` | 🔐 | |
+| GET | `/workouts/today` | 🔐 | Scheduled day from the active plan, plus a per-exercise suggested progression |
+| POST | `/workouts/sessions` | 🔐 | Start `{client_id, plan_day_id?}` (idempotent) |
+| GET | `/workouts/sessions/{id}` | 🔐 | Includes the previous-session reference for each exercise |
+| PUT | `/workouts/sessions/{id}/sets/{set_id}` | 🔐 | Upsert a set (idempotent) |
+| DELETE | `/workouts/sessions/{id}/sets/{set_id}` | 🔐 | |
+| POST | `/workouts/sessions/{id}/complete` | 🔐 | Computes volume and PRs. Returns a summary. |
+| DELETE | `/workouts/sessions/{id}` | 🔐 | Discard |
+| GET | `/workouts/history?from=&to=&exercise_id=&muscle=` | 🔐 | Session list (cursor) |
+| GET | `/workouts/exercises/{id}/history` | 🔐 | Per-exercise sets over time, best set, estimated 1RM series |
+| GET | `/workouts/exercises/{id}/suggestion` | 🔐 | Progressive-overload suggestion |
+| GET | `/workouts/prs?exercise_id=` | 🔐 | Current PRs and PR timeline |
+| GET | `/workouts/analytics?from=&to=` | 🔐 / ⭐ advanced | Weekly volume and frequency are free. Muscle-group volume and strength curves are premium. |
+
+### Progress — `/progress`
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET/PUT | `/progress/measurements`, `/progress/measurements/{date}` | 🔐 | Upsert by date. Weight is included. |
+| GET | `/progress/weight?from=&to=` | 🔐 | Series plus a 7-day moving average |
+| DELETE | `/progress/measurements/{date}` | 🔐 | |
+| POST | `/progress/photos` | 🔐 | multipart `{pose, taken_on, image}` |
+| GET | `/progress/photos` | 🔐 | Metadata with short-lived presigned URLs |
+| GET | `/progress/photos/{id}/download` | 🔐 | Presigned URL with attachment disposition |
+| DELETE | `/progress/photos/{id}` | 🔐 | Deletes the object and the row |
+| GET | `/progress/summary` | 🔐 / ⭐ advanced | Goal progress and trends |
+
+### Dashboard and gamification
+| GET | `/dashboard?date=` | 🔐 | One aggregated call: targets, totals, today's meals and workout, weight trend, streaks, recent PRs, insights |
+|---|---|---|---|
+| GET | `/achievements` | 🔐 | Unlocked and locked achievements with progress |
+
+### AI Coach — `/ai`
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET/POST | `/ai/conversations` | 🔐⭐ | List or create |
+| GET/DELETE | `/ai/conversations/{id}` | 🔐⭐ | |
+| POST | `/ai/conversations/{id}/messages` | 🔐✉️⭐ | Streams the answer over SSE (`text/event-stream`). Tool-call status events are included. |
+| GET | `/ai/insights` | 🔐 | Rule-based insights are free; LLM-phrased insights are premium |
+
+### Meal plans — `/meal-plans`
+| GET | `/meal-plans?tag=&diet=` | 🔐 | Premium plans are listed but locked |
+|---|---|---|---|
+| GET | `/meal-plans/{slug}` | 🔐 / ⭐ premium plans | Computed totals |
+| POST | `/meal-plans/{slug}/follow` | 🔐⭐ | |
+| PUT | `/meal-plans/following/{id}/substitutions/{item_id}` | 🔐⭐ | Food swap; totals are recomputed |
+| POST | `/meal-plans/following/{id}/log?day=&meal_type=` | 🔐⭐ | Log a planned meal to the diary |
+
+### Billing — `/billing`
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/billing/plans` | 🔓 | Central plan configuration (pricing page) |
+| GET | `/billing/subscription` | 🔐 | Current plan, status, dates |
+| POST | `/billing/checkout` | 🔐✉️ | Creates the provider subscription and returns checkout parameters |
+| POST | `/billing/verify` | 🔐 | Checks the checkout signature. It **does not** activate the subscription. |
+| POST | `/billing/cancel` | 🔐 | Cancels at period end |
+| GET | `/billing/payments` | 🔐 | Payment history |
+| GET | `/billing/invoices/{id}` | 🔐 | Presigned invoice PDF |
+
+### Webhooks — `/webhooks`
+| POST | `/webhooks/razorpay` | signature | Verifies HMAC over the raw body, stores the event idempotently, applies state. Exempt from CSRF and cookie auth. |
+|---|---|---|---|
+
+### Notifications — `/notifications`
+| GET | `/notifications?unread=` | 🔐 | |
+|---|---|---|---|
+| POST | `/notifications/{id}/read`, `/notifications/read-all` | 🔐 | |
+| GET/PUT | `/notifications/preferences` | 🔐 | |
+
+### Admin — `/admin` (all 🛡️; every mutation is audit-logged)
+| Area | Endpoints |
+|---|---|
+| Metrics | `GET /admin/metrics/overview` (users, active, premium, revenue, logs, scans, sessions, DAU/MAU, conversions), `GET /admin/metrics/timeseries?metric=` |
+| Users | `GET /admin/users`, `GET /admin/users/{id}`, `PATCH /admin/users/{id}` (status, role — super_admin only) |
+| Foods | CRUD `/admin/foods`, `POST /admin/foods/{id}/verify`, `POST /admin/foods/import` (CSV) |
+| Exercises | CRUD `/admin/exercises` |
+| Meal plans / content | CRUD `/admin/meal-plans`, `/admin/content` |
+| Billing | `GET /admin/payments`, `GET /admin/subscriptions`, `GET /admin/payment-events` |
+| Ops | `GET /admin/audit-logs`, `GET /admin/system/health` (DB, Redis, queue depth, provider status, error rates) |
+
+### Health
+| GET | `/health/live`, `/health/ready` | 🔓 | Liveness, and readiness (DB and Redis ping) |
+|---|---|---|---|
+
+## 3. Rate limits (defaults, configurable)
+
+| Endpoint group | Limit |
+|---|---|
+| `auth/login` | 5 / min per IP+email, 20 / hour per IP |
+| `auth/register`, `forgot-password`, `resend-verification` | 3 / hour per email, 10 / hour per IP |
+| `nutrition/scans` POST | 30 / day per user (free: 0), 10 / min |
+| `ai/.../messages` | 60 / day per user, 10 / min |
+| Public tools | 60 / min per IP |
+| Everything else | 300 / min per user |
