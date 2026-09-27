@@ -18,6 +18,11 @@ class Environment(StrEnum):
     PRODUCTION = "production"
 
 
+class StorageProvider(StrEnum):
+    LOCAL = "local"
+    S3 = "s3"
+
+
 class EmailProvider(StrEnum):
     CONSOLE = "console"
     MEMORY = "memory"
@@ -60,6 +65,15 @@ class Settings(BaseSettings):
 
     rate_limit_enabled: bool = True
     rate_limit_storage_uri: str = "async+memory://"
+
+    storage_provider: StorageProvider = StorageProvider.LOCAL
+    storage_local_dir: str = str(API_DIR / "var" / "storage")
+    s3_endpoint_url: str = ""
+    s3_region: str = "auto"
+    s3_bucket_private: str = "fittrack-private"
+    s3_access_key_id: str = ""
+    s3_secret_access_key: str = ""
+    upload_max_bytes: int = 10 * 1024 * 1024
 
     email_provider: EmailProvider = EmailProvider.CONSOLE
     email_from: str = "FitTrack AI <no-reply@example.com>"

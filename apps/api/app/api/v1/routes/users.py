@@ -1,8 +1,9 @@
+from datetime import date
 from uuid import UUID
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Response, status
 
-from app.api.deps import Auth, CurrentUser, DbSession, ReqCtx
+from app.api.deps import Auth, CurrentUser, DbSession, Limiter, ReqCtx
 from app.schemas.common import Envelope, Message, ok
 from app.schemas.user import (
     GoalCreate,
@@ -16,7 +17,7 @@ from app.schemas.user import (
     UserOut,
     UserUpdate,
 )
-from app.services import user_service
+from app.services import audit_service, export_service, user_service
 
 router = APIRouter(prefix="/users/me", tags=["users"])
 
@@ -72,3 +73,22 @@ async def revoke_session(
 ) -> Envelope[Message]:
     await user_service.revoke_session(db, ctx, user, session_id)
     return ok(Message(message="Signed out of that device."))
+
+
+@router.get(
+    "/export",
+    response_class=Response,
+    responses={200: {"content": {"application/zip": {}}, "description": "ZIP of CSV files"}},
+)
+async def export_data(user: CurrentUser, db: DbSession, limiter: Limiter, ctx: ReqCtx) -> Response:
+    """Everything you've logged, as CSV files in a ZIP."""
+    await limiter.check("5/hour", "export:user", str(user.id))
+    data = await export_service.build_export(db, user)
+    audit_service.record(db, "account.data_exported", ctx, actor_user_id=user.id)
+    await db.commit()
+    filename = f"fittrack-export-{date.today().isoformat()}.zip"
+    return Response(
+        content=data,
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )

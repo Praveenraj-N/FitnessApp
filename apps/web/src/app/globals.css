@@ -142,6 +142,7 @@
   --color-chart-protein: var(--chart-protein);
   --color-chart-carbs: var(--chart-carbs);
   --color-chart-fat: var(--chart-fat);
+  --color-chart-target: var(--chart-target);
   --color-protein: var(--macro-protein);
   --color-carbs: var(--macro-carbs);
   --color-fat: var(--macro-fat);

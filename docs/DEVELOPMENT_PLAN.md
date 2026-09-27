@@ -129,7 +129,32 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 
 **Exit:** the brief's acceptance items for plans, sets, history, comparison, volume and PRs pass.
 
-## Phase 5 — Progress (P1)
+## Phase 5 — Progress (P1) ✅
+
+**Status (2026-09-27):**
+* **Weight:**
+  * Weigh-ins in kg or lb.
+  * A 7-day trailing-average trend line over neutral daily dots, with a table view.
+  * Change over the range and weekly rate. A gentle note appears if loss runs faster than 1% of body weight a week.
+  * The newest weigh-in updates the profile weight, so BMI and targets stay current.
+* **Measurements:**
+  * Body fat, waist, chest, hips, arm, thigh and neck in cm or in, with where-to-measure hints.
+  * Partial updates, 30-day changes and a history table.
+* **Photos:**
+  * Private storage behind an `ObjectStorage` Protocol, with local-disk and S3/MinIO/R2 adapters. The S3 adapter is tested against moto.
+  * Upload checks: file content sniffed by magic bytes, a streamed 10 MB cap, a 40 MP bomb guard, and re-encoding to JPEG, which drops EXIF/GPS.
+  * The owner-only image endpoint streams the file or redirects to a 5-minute presigned URL.
+  * Gallery, side-by-side compare with that day's weight, download and delete.
+* **Trends page:** body, training (workouts per week against target, weekly volume, sets per muscle, estimated-1RM small multiples for your top 3 lifts) and 30-day eating averages. Nutrition charts stay on the nutrition trends page.
+* **Data export:** a ZIP of CSV files in Settings → Your data. It's rate-limited and audit-logged.
+* **Dashboard:** the body card shows the trend weight and weekly change.
+* **Tests:** 151 backend tests, 32 Vitest tests and 26 Playwright tests pass. Playwright covers: a weigh-in updates the chart and the dashboard; measurements; a fake image is rejected; a stranger gets 401 on a photo URL; compare, download and delete; export.
+
+**Deviations:**
+* Photo URLs are API paths rather than presigned URLs in the list. With S3, the image endpoint redirects to a presigned URL, so links never outlive the session.
+* The export is built on request (it's small) rather than as a background job.
+* Measurement charts are a table plus 30-day changes. With check-ins every couple of weeks, a line chart per measurement added little.
+* Advanced analytics aren't premium-gated yet. Premium arrives in Phase 7.
 
 **Deliverables**
 - Measurements (upsert by date), weight chart with 7-day moving average, measurement charts

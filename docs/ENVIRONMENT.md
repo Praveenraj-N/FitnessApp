@@ -33,7 +33,8 @@ Copy `.env.example` to `.env` (API) and `apps/web/.env.local` (web) for local de
 | `STORAGE_LOCAL_DIR` | if local | `./var/storage` | |
 | `S3_ENDPOINT_URL` | if s3 | `http://localhost:9000` (MinIO) / R2 endpoint | |
 | `S3_REGION` / `S3_BUCKET_PRIVATE` | if s3 | `auto` / `fittrack-private` | |
-| `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | if s3 | | |
+| `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | if s3 | | Secrets; never commit |
+| `UPLOAD_MAX_BYTES` | no | `10485760` | Largest accepted photo upload (10 MB) |
 | `AI_VISION_PROVIDER` / `AI_LLM_PROVIDER` | yes | `mock` \| `anthropic` | |
 | `ANTHROPIC_API_KEY` | if anthropic | | AI provider key |
 | `AI_VISION_MODEL` / `AI_COACH_MODEL` / `AI_UTILITY_MODEL` | no | `claude-sonnet-5` / `claude-sonnet-5` / `claude-haiku-4-5` | Confirmed in Phase 6 |

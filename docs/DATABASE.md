@@ -443,7 +443,8 @@ erDiagram
         numeric arm_cm
         numeric thigh_cm
         numeric hip_cm
-        text notes
+        numeric neck_cm
+        text notes "300 chars max"
     }
     progress_photos {
         uuid id PK
@@ -452,8 +453,11 @@ erDiagram
         photo_pose pose "front|side|back"
         text storage_key
         text thumbnail_key
-        text content_type
+        text content_type "always image/jpeg (re-encoded)"
         integer size_bytes
+        integer width
+        integer height
+        timestamptz created_at
     }
     ai_conversations {
         uuid id PK

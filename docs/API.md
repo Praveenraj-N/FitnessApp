@@ -75,7 +75,7 @@ REST over JSON, versioned under `/api/v1`. FastAPI serves the OpenAPI spec at `/
 | POST | `/users/me/goals` | 🔐 | New goal with `effective_from`, either calculated or manual |
 | GET | `/users/me/sessions` | 🔐 | Active devices. `id` is the session ID, `current` marks this device, `last_active_at` is the last token refresh. |
 | DELETE | `/users/me/sessions/{id}` | 🔐 | Revoke a device |
-| GET | `/users/me/export` | 🔐 | Starts an export job (CSV zip) |
+| GET | `/users/me/export` | 🔐 | A ZIP of CSV files (profile, targets, food log, workout sets, measurements, records, photo list) with a README. Built on request; 5 per hour; audit-logged. |
 | DELETE | `/users/me` | 🔐 | `{password, confirmation: "DELETE"}` starts the deletion grace period |
 
 ### Calculators — `/tools` (public)
@@ -132,19 +132,21 @@ Foods hold nutrients **per 100 g**. Diary entries store a snapshot of the nutrie
 | DELETE | `/workouts/sessions/{id}/sets/{set_id}` · `/workouts/sessions/{id}` | 🔐 | Remove a set; discard or delete a workout (its records go with it) |
 | POST | `/workouts/sessions/{id}/complete` | 🔐 | Totals volume (working sets), records new bests (first-time values are baselines, not records), unlocks achievements |
 | GET | `/workouts/history?exercise_id=&muscle=&limit=&offset=` · `/workouts/records` | 🔐 | Finished workouts; current bests per exercise and the records timeline |
+| GET | `/workouts/analytics?weeks=` | 🔐 | `weeks` 4–52. Per week (Monday start): workouts, working sets, volume. Working sets per primary muscle, estimated-1RM trend for your 3 most-trained lifts, weeks that met the target (current week excluded). |
 | GET | `/achievements` | 🔐 | All achievements with progress and unlock dates |
 
 ### Progress — `/progress`
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET/PUT | `/progress/measurements`, `/progress/measurements/{date}` | 🔐 | Upsert by date. Weight is included. |
-| GET | `/progress/weight?from=&to=` | 🔐 | Series plus a 7-day moving average |
-| DELETE | `/progress/measurements/{date}` | 🔐 | |
-| POST | `/progress/photos` | 🔐 | multipart `{pose, taken_on, image}` |
-| GET | `/progress/photos` | 🔐 | Metadata with short-lived presigned URLs |
-| GET | `/progress/photos/{id}/download` | 🔐 | Presigned URL with attachment disposition |
-| DELETE | `/progress/photos/{id}` | 🔐 | Deletes the object and the row |
-| GET | `/progress/summary` | 🔐 / ⭐ advanced | Goal progress and trends |
+| GET | `/progress/measurements?start=&end=` | 🔐 | All check-ins, oldest first. Metric units. |
+| PUT | `/progress/measurements/{date}` | 🔐 | Upsert by date. Only the fields sent change; `null` clears one; an entry can't end up empty (422). Dates can't be in the future or more than 10 years back (422 `INVALID_DATE`). A weigh-in that is the newest one also updates the profile weight, so BMI and targets stay current. |
+| DELETE | `/progress/measurements/{date}` | 🔐 | Deletes the whole day's entry |
+| GET | `/progress/weight?days=` | 🔐 | `days` 7–730. Weigh-ins with a 7-day trailing-average `trend_kg`; latest, trend, change over the range, weekly rate (least-squares slope of the trend over 28 days; null until 7 days of data), goal type and target weight |
+| GET | `/progress/summary` | 🔐 | 90-day weight series, latest value and 30-day change per body measurement, photo and entry counts |
+| POST | `/progress/photos` | 🔐 | multipart `file`, `pose` (front/side/back), `taken_on`. Max 10 MB (413 `FILE_TOO_LARGE`, checked while streaming). Type is detected from the file's bytes (JPEG, PNG, WebP, HEIC), not the name or header (400 `INVALID_FILE`). Images over 40 MP are refused. Re-encoded to JPEG (2048 px max plus a 480 px thumbnail), which strips EXIF/GPS. 30 per hour. |
+| GET | `/progress/photos` | 🔐 | Your photos, newest first, with API paths for the image, thumbnail and download |
+| GET | `/progress/photos/{id}/image?size=full\|thumb&download=` | 🔐 | Owner only (404 for anyone else). Local storage streams the bytes with `Cache-Control: private`; S3 answers 307 to a 5-minute presigned URL. `download=true` sets an attachment filename. |
+| DELETE | `/progress/photos/{id}` | 🔐 | Deletes the row, then the stored image and thumbnail |
 
 ### Dashboard and gamification
 | GET | `/dashboard?date=` | 🔐 | One aggregated call: targets, totals, today's meals and workout, weight trend, streaks, recent PRs, insights |

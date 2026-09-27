@@ -25,6 +25,7 @@ from app.schemas.workouts import (
     SetResult,
     SetUpsert,
     TodayOut,
+    WorkoutAnalytics,
     WorkoutSessionOut,
 )
 from app.services import achievement_service
@@ -230,6 +231,14 @@ async def history(
 @router.get("/records", response_model=Envelope[RecordsOut])
 async def records(user: CurrentUser, db: DbSession) -> Envelope[RecordsOut]:
     return ok(await svc.records(db, user))
+
+
+@router.get("/analytics", response_model=Envelope[WorkoutAnalytics])
+async def analytics(
+    user: CurrentUser, db: DbSession, weeks: Annotated[int, Query(ge=4, le=52)] = 12
+) -> Envelope[WorkoutAnalytics]:
+    """Weekly workouts, sets and volume; sets per muscle group; estimated 1RM trends."""
+    return ok(await svc.analytics(db, user, weeks))
 
 
 achievements_router = APIRouter(prefix="/achievements", tags=["achievements"])

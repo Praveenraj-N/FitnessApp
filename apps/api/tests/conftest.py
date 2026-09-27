@@ -6,6 +6,8 @@ os.environ["EMAIL_PROVIDER"] = "memory"
 os.environ["RATE_LIMIT_ENABLED"] = "true"
 os.environ["RATE_LIMIT_STORAGE_URI"] = "async+memory://"
 os.environ["COOKIE_SECURE"] = "false"
+os.environ["STORAGE_PROVIDER"] = "local"
+os.environ["STORAGE_LOCAL_DIR"] = __import__("tempfile").mkdtemp(prefix="fittrack-test-storage-")
 os.environ["JWT_SECRET"] = "test-only-jwt-secret-" + "x" * 40
 
 import asyncio

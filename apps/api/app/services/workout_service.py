@@ -1,6 +1,7 @@
 """Exercise library, weekly plans, live workout sessions, history and personal records."""
 
 from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from uuid import UUID
@@ -32,7 +33,10 @@ from app.schemas.workouts import (
     ExerciseRecords,
     ExerciseSessionHistory,
     HistoryPage,
+    LiftPoint,
+    LiftTrend,
     MuscleGroupOut,
+    MuscleGroupSets,
     PlanCreate,
     PlanDayIn,
     PlanDayOut,
@@ -53,6 +57,8 @@ from app.schemas.workouts import (
     Target,
     TodayOut,
     WeekStats,
+    WeekTraining,
+    WorkoutAnalytics,
     WorkoutSessionOut,
 )
 from app.services import achievement_service, streaks, training_math
@@ -898,4 +904,72 @@ async def today(db: AsyncSession, user: User) -> TodayOut:
         completed_today=await _summary(db, user, [s for s in todays if s.session_date == day_date]),
         week=await week_stats(db, user),
         recent_records=[record_out(r) for r in all_records if r.previous_value is not None][:3],
+    )
+
+
+@dataclass
+class _WeekTotals:
+    workouts: int = 0
+    sets: int = 0
+    volume: Decimal = Decimal(0)
+
+
+async def analytics(db: AsyncSession, user: User, weeks: int) -> WorkoutAnalytics:
+    today = user_today(await users.get_profile(db, user.id))
+    first_week = streaks.week_start(today) - timedelta(weeks=weeks - 1)
+    sessions, _ = await repo.completed_sessions_page(
+        db, user.id, exercise_id=None, muscle=None, limit=1000, offset=0
+    )
+    sessions = [s for s in sessions if s.session_date >= first_week]
+    exercise_ids = list({s.exercise_id for session in sessions for s in session.sets})
+    exercises = await repo.exercises_by_id(db, user.id, exercise_ids)
+
+    per_week = {first_week + timedelta(weeks=i): _WeekTotals() for i in range(weeks)}
+    muscle_names: dict[str, str] = {}
+    muscle_sets: dict[str, int] = {}
+    lift_points: dict[UUID, list[LiftPoint]] = {}
+    for session in sorted(sessions, key=lambda s: (s.session_date, s.started_at)):
+        working = [s for s in session.sets if training_math.counts_toward_volume(set_data(s))]
+        totals = per_week.get(streaks.week_start(session.session_date))
+        if totals is not None:
+            totals.workouts += 1
+            totals.sets += len(working)
+            totals.volume += session.total_volume_kg or Decimal(0)
+        best: dict[UUID, Decimal] = {}
+        for s in working:
+            exercise = exercises.get(s.exercise_id)
+            if exercise is None:
+                continue
+            muscle = exercise.primary_muscle
+            muscle_names[muscle.slug] = muscle.name
+            muscle_sets[muscle.slug] = muscle_sets.get(muscle.slug, 0) + 1
+            one_rm = training_math.estimated_1rm(s.weight_kg, s.reps)
+            if one_rm is not None and one_rm > best.get(s.exercise_id, Decimal(0)):
+                best[s.exercise_id] = one_rm
+        for exercise_id, value in best.items():
+            lift_points.setdefault(exercise_id, []).append(
+                LiftPoint(date=session.session_date, est_1rm=float(value))
+            )
+
+    target = await achievement_service.weekly_target(db, user)
+    current_week = streaks.week_start(today)
+    top = sorted(lift_points.items(), key=lambda item: len(item[1]), reverse=True)[:3]
+    return WorkoutAnalytics(
+        weeks=[
+            WeekTraining(week_start=w, workouts=t.workouts, sets=t.sets, volume_kg=float(t.volume))
+            for w, t in per_week.items()
+        ],
+        muscle_groups=sorted(
+            (MuscleGroupSets(slug=k, name=muscle_names[k], sets=n) for k, n in muscle_sets.items()),
+            key=lambda m: m.sets,
+            reverse=True,
+        ),
+        top_lifts=[
+            LiftTrend(exercise=exercise_brief(exercises[eid]), points=points) for eid, points in top
+        ],
+        weekly_target=target,
+        # The current week isn't over, so it only counts toward the total once it's done.
+        weeks_on_target=sum(
+            1 for w, t in per_week.items() if w < current_week and t.workouts >= target
+        ),
     )

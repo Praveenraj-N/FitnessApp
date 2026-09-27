@@ -333,6 +333,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/me/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Data
+         * @description Everything you've logged, as CSV files in a ZIP.
+         */
+        get: operations["export_data_api_v1_users_me_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tools/bmi": {
         parameters: {
             query?: never;
@@ -1004,6 +1024,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workouts/analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Analytics
+         * @description Weekly workouts, sets and volume; sets per muscle group; estimated 1RM trends.
+         */
+        get: operations["analytics_api_v1_workouts_analytics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/achievements": {
         parameters: {
             query?: never;
@@ -1016,6 +1056,139 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/measurements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Measurements */
+        get: operations["list_measurements_api_v1_progress_measurements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/measurements/{day}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upsert Measurement
+         * @description Weight and body measurements for a date; logging again on the same date updates it.
+         */
+        put: operations["upsert_measurement_api_v1_progress_measurements__day__put"];
+        post?: never;
+        /** Delete Measurement */
+        delete: operations["delete_measurement_api_v1_progress_measurements__day__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/weight": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Weight
+         * @description Weigh-ins with a 7-day moving average, change and weekly rate.
+         */
+        get: operations["weight_api_v1_progress_weight_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Summary */
+        get: operations["summary_api_v1_progress_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Photos */
+        get: operations["list_photos_api_v1_progress_photos_get"];
+        put?: never;
+        /**
+         * Upload Photo
+         * @description Private progress photo. Re-encoded to strip location and other metadata.
+         */
+        post: operations["upload_photo_api_v1_progress_photos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/photos/{photo_id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Photo Image
+         * @description Streams the image to its owner, or redirects to a short-lived signed URL (S3).
+         */
+        get: operations["photo_image_api_v1_progress_photos__photo_id__image_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/progress/photos/{photo_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Photo */
+        delete: operations["delete_photo_api_v1_progress_photos__photo_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1089,6 +1262,20 @@ export interface components {
          * @enum {string}
          */
         BodyRegion: "upper" | "lower" | "core" | "full";
+        /** Body_upload_photo_api_v1_progress_photos_post */
+        Body_upload_photo_api_v1_progress_photos_post: {
+            /**
+             * File
+             * @description JPEG, PNG, WebP or HEIC, up to 10 MB
+             */
+            file: string;
+            pose: components["schemas"]["PhotoPose"];
+            /**
+             * Taken On
+             * Format: date
+             */
+            taken_on: string;
+        };
         /** CategoryOut */
         CategoryOut: {
             /**
@@ -1435,6 +1622,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[MeasurementOut] */
+        Envelope_MeasurementOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["MeasurementOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[Message] */
         Envelope_Message_: {
             /**
@@ -1474,6 +1674,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[PhotoOut] */
+        Envelope_PhotoOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PhotoOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[PlanOut] */
         Envelope_PlanOut_: {
             /**
@@ -1495,6 +1708,19 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["ProfileOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[ProgressSummary] */
+        Envelope_ProgressSummary_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ProgressSummary"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -1586,6 +1812,32 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["UserOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[WeightSeries] */
+        Envelope_WeightSeries_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["WeightSeries"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[WorkoutAnalytics] */
+        Envelope_WorkoutAnalytics_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["WorkoutAnalytics"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -1690,6 +1942,20 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[list[MeasurementOut]] */
+        Envelope_list_MeasurementOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["MeasurementOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[list[MuscleGroupOut]] */
         Envelope_list_MuscleGroupOut__: {
             /**
@@ -1699,6 +1965,20 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["MuscleGroupOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[PhotoOut]] */
+        Envelope_list_PhotoOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["PhotoOut"][];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -2093,6 +2373,22 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** LiftPoint */
+        LiftPoint: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Est 1Rm */
+            est_1rm: number;
+        };
+        /** LiftTrend */
+        LiftTrend: {
+            exercise: components["schemas"]["ExerciseBrief"];
+            /** Points */
+            points: components["schemas"]["LiftPoint"][];
+        };
         /**
          * LogSource
          * @enum {string}
@@ -2128,6 +2424,73 @@ export interface components {
          * @enum {string}
          */
         MealType: "breakfast" | "lunch" | "dinner" | "snack";
+        /** MeasurementChange */
+        MeasurementChange: {
+            /** Field */
+            field: string;
+            /** Latest */
+            latest: number;
+            /**
+             * Latest On
+             * Format: date
+             */
+            latest_on: string;
+            /**
+             * Change 30D
+             * @description Versus the closest entry 30+ days earlier.
+             */
+            change_30d: number | null;
+        };
+        /**
+         * MeasurementIn
+         * @description Only the fields sent are changed; send null to clear one. Metric units.
+         */
+        MeasurementIn: {
+            /** Weight Kg */
+            weight_kg?: number | string | null;
+            /** Body Fat Pct */
+            body_fat_pct?: number | string | null;
+            /** Waist Cm */
+            waist_cm?: number | string | null;
+            /** Chest Cm */
+            chest_cm?: number | string | null;
+            /** Hip Cm */
+            hip_cm?: number | string | null;
+            /** Arm Cm */
+            arm_cm?: number | string | null;
+            /** Thigh Cm */
+            thigh_cm?: number | string | null;
+            /** Neck Cm */
+            neck_cm?: number | string | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** MeasurementOut */
+        MeasurementOut: {
+            /**
+             * Measured On
+             * Format: date
+             */
+            measured_on: string;
+            /** Weight Kg */
+            weight_kg: number | null;
+            /** Body Fat Pct */
+            body_fat_pct: number | null;
+            /** Waist Cm */
+            waist_cm: number | null;
+            /** Chest Cm */
+            chest_cm: number | null;
+            /** Hip Cm */
+            hip_cm: number | null;
+            /** Arm Cm */
+            arm_cm: number | null;
+            /** Thigh Cm */
+            thigh_cm: number | null;
+            /** Neck Cm */
+            neck_cm: number | null;
+            /** Notes */
+            notes: string | null;
+        };
         /**
          * Mechanic
          * @enum {string}
@@ -2161,6 +2524,18 @@ export interface components {
             /** Name */
             name: string;
             region: components["schemas"]["BodyRegion"];
+        };
+        /** MuscleGroupSets */
+        MuscleGroupSets: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /**
+             * Sets
+             * @description Working sets with this as the primary muscle.
+             */
+            sets: number;
         };
         /** NutrientTotals */
         NutrientTotals: {
@@ -2241,6 +2616,45 @@ export interface components {
          * @enum {string}
          */
         PRType: "max_weight" | "est_1rm" | "max_reps" | "max_set_volume" | "max_session_volume" | "max_duration" | "max_distance";
+        /** PhotoOut */
+        PhotoOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Taken On
+             * Format: date
+             */
+            taken_on: string;
+            pose: components["schemas"]["PhotoPose"];
+            /** Width */
+            width: number;
+            /** Height */
+            height: number;
+            /** Size Bytes */
+            size_bytes: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Image Url
+             * @description Authenticated URL for the full image.
+             */
+            image_url: string;
+            /** Thumbnail Url */
+            thumbnail_url: string;
+            /** Download Url */
+            download_url: string;
+        };
+        /**
+         * PhotoPose
+         * @enum {string}
+         */
+        PhotoPose: "front" | "side" | "back";
         /** PlanCreate */
         PlanCreate: {
             /**
@@ -2439,6 +2853,16 @@ export interface components {
             timezone: string;
             /** Onboarding Completed At */
             onboarding_completed_at: string | null;
+        };
+        /** ProgressSummary */
+        ProgressSummary: {
+            weight: components["schemas"]["WeightSeries"];
+            /** Measurements */
+            measurements: components["schemas"]["MeasurementChange"][];
+            /** Photos Count */
+            photos_count: number;
+            /** Entries Count */
+            entries_count: number;
         };
         /** QuickAddCreate */
         QuickAddCreate: {
@@ -3009,6 +3433,78 @@ export interface components {
              * @description Weeks in a row that met the weekly target.
              */
             streak_weeks: number;
+        };
+        /** WeekTraining */
+        WeekTraining: {
+            /**
+             * Week Start
+             * Format: date
+             */
+            week_start: string;
+            /** Workouts */
+            workouts: number;
+            /** Sets */
+            sets: number;
+            /** Volume Kg */
+            volume_kg: number;
+        };
+        /** WeightPoint */
+        WeightPoint: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Weight Kg */
+            weight_kg: number;
+            /**
+             * Trend Kg
+             * @description 7-day moving average ending on this day.
+             */
+            trend_kg: number;
+        };
+        /** WeightSeries */
+        WeightSeries: {
+            /** Points */
+            points: components["schemas"]["WeightPoint"][];
+            /** Latest Kg */
+            latest_kg: number | null;
+            /** Latest On */
+            latest_on: string | null;
+            /** Trend Kg */
+            trend_kg: number | null;
+            /**
+             * Change Kg
+             * @description Trend now minus trend at the start of the range.
+             */
+            change_kg: number | null;
+            /**
+             * Weekly Rate Kg
+             * @description Trend slope over the last 28 days; None if too little data.
+             */
+            weekly_rate_kg: number | null;
+            goal_type: components["schemas"]["FitnessGoal"] | null;
+            /** Target Weight Kg */
+            target_weight_kg: number | null;
+        };
+        /** WorkoutAnalytics */
+        WorkoutAnalytics: {
+            /**
+             * Weeks
+             * @description Oldest first; every week in range, even empty.
+             */
+            weeks: components["schemas"]["WeekTraining"][];
+            /** Muscle Groups */
+            muscle_groups: components["schemas"]["MuscleGroupSets"][];
+            /**
+             * Top Lifts
+             * @description Estimated 1RM per session, most-trained lifts.
+             */
+            top_lifts: components["schemas"]["LiftTrend"][];
+            /** Weekly Target */
+            weekly_target: number;
+            /** Weeks On Target */
+            weeks_on_target: number;
         };
         /** WorkoutSessionOut */
         WorkoutSessionOut: {
@@ -3626,6 +4122,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_data_api_v1_users_me_export_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ZIP of CSV files */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": unknown;
                 };
             };
         };
@@ -5098,6 +5614,37 @@ export interface operations {
             };
         };
     };
+    analytics_api_v1_workouts_analytics_get: {
+        parameters: {
+            query?: {
+                weeks?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_WorkoutAnalytics_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     achievements_api_v1_achievements_get: {
         parameters: {
             query?: never;
@@ -5114,6 +5661,271 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_list_AchievementOut__"];
+                };
+            };
+        };
+    };
+    list_measurements_api_v1_progress_measurements_get: {
+        parameters: {
+            query?: {
+                start?: string | null;
+                end?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_MeasurementOut__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upsert_measurement_api_v1_progress_measurements__day__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MeasurementIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_MeasurementOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_measurement_api_v1_progress_measurements__day__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    weight_api_v1_progress_weight_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_WeightSeries_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    summary_api_v1_progress_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ProgressSummary_"];
+                };
+            };
+        };
+    };
+    list_photos_api_v1_progress_photos_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_PhotoOut__"];
+                };
+            };
+        };
+    };
+    upload_photo_api_v1_progress_photos_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_photo_api_v1_progress_photos_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PhotoOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    photo_image_api_v1_progress_photos__photo_id__image_get: {
+        parameters: {
+            query?: {
+                size?: string;
+                download?: boolean;
+            };
+            header?: never;
+            path: {
+                photo_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_photo_api_v1_progress_photos__photo_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                photo_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

@@ -14,6 +14,8 @@ import { PR_LABELS, recordValue, useToday, WEEKDAYS } from "@/lib/api/workouts";
 import { useStartWorkout } from "@/lib/workouts/use-start-workout";
 import { hourIn, todayIn } from "@/lib/dates";
 import { mealForHour, mealLabel, type MealType } from "@/lib/meals";
+import { useWeightSeries } from "@/lib/api/progress";
+import { describeRate, formatMeasurement } from "@/lib/progress";
 import { formatWeight, type UnitSystem } from "@/lib/units";
 import { cn } from "@/lib/utils";
 
@@ -136,35 +138,11 @@ export default function DashboardPage() {
 
         <TodayWorkoutCard />
 
-        <section aria-labelledby="body-heading" className="rounded-xl border bg-card p-5">
-          <h2 id="body-heading" className="mb-3 text-2xl">
-            Body
-          </h2>
-          {profile ? (
-            <dl className="grid grid-cols-3 gap-3">
-              <div>
-                <dt className="text-sm text-muted-foreground">Weight</dt>
-                <dd className="numeric text-2xl">{formatWeight(Number(profile.weight_kg), units)}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-muted-foreground">BMI (estimate)</dt>
-                <dd className="numeric text-2xl">{metrics.data ? metrics.data.bmi.bmi : "–"}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-muted-foreground">Daily burn (est.)</dt>
-                <dd className="numeric text-2xl">
-                  {metrics.data ? metrics.data.tdee.tdee.toLocaleString("en-IN") : "–"}
-                </dd>
-              </div>
-            </dl>
-          ) : null}
-          <p className="mt-3 text-sm text-muted-foreground">
-            Log your weight regularly to see a trend line here.{" "}
-            <Link href="/progress/weight" className="font-semibold text-primary underline underline-offset-4">
-              Log weight
-            </Link>
-          </p>
-        </section>
+        <BodyCard
+          units={units}
+          weightKg={profile ? Number(profile.weight_kg) : null}
+          bmi={metrics.data?.bmi.bmi}
+        />
 
         <section aria-labelledby="streaks-heading" className="rounded-xl border bg-card p-5">
           <h2 id="streaks-heading" className="mb-3 text-2xl">
@@ -296,6 +274,58 @@ function TodayWorkoutCard() {
           action={{ label: "See today's options", href: "/workouts/today" }}
         />
       )}
+    </section>
+  );
+}
+
+function BodyCard({ units, weightKg, bmi }: { units: UnitSystem; weightKg: number | null; bmi?: number }) {
+  const series = useWeightSeries(30);
+  const w = series.data;
+  const hasTrend = !!w && w.trend_kg !== null;
+  const rate = w ? describeRate(w.weekly_rate_kg, w.trend_kg, units) : null;
+
+  return (
+    <section aria-labelledby="body-heading" className="rounded-xl border bg-card p-5">
+      <div className="mb-3 flex items-baseline justify-between gap-3">
+        <h2 id="body-heading" className="text-2xl">
+          Body
+        </h2>
+        <Link
+          href="/progress/weight"
+          className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          Log weight
+        </Link>
+      </div>
+      <dl className="grid grid-cols-3 gap-3">
+        <div>
+          <dt className="text-sm text-muted-foreground">{hasTrend ? "Trend weight" : "Weight"}</dt>
+          <dd className="numeric text-2xl">
+            {hasTrend
+              ? formatMeasurement("weight_kg", w.trend_kg!, units)
+              : weightKg !== null
+                ? formatWeight(weightKg, units)
+                : "–"}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-sm text-muted-foreground">Change a week</dt>
+          <dd className="numeric text-2xl">{rate?.short ?? "–"}</dd>
+        </div>
+        <div>
+          <dt className="text-sm text-muted-foreground">BMI (estimate)</dt>
+          <dd className="numeric text-2xl">{bmi ?? "–"}</dd>
+        </div>
+      </dl>
+      {series.isPending ? null : !hasTrend ? (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Log your weight a few mornings a week and a 7-day trend replaces day-to-day swings here.
+        </p>
+      ) : !rate ? (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Your weekly rate appears after a week of weigh-ins.
+        </p>
+      ) : null}
     </section>
   );
 }

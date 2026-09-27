@@ -13,6 +13,7 @@ from app.models.nutrition import (
     SavedMealItem,
     UserFavoriteFood,
 )
+from app.models.progress import BodyMeasurement, ProgressPhoto
 from app.models.user import User, UserProfile
 from app.models.workouts import (
     Exercise,
@@ -29,6 +30,7 @@ __all__ = [
     "Achievement",
     "AuditLog",
     "AuthToken",
+    "BodyMeasurement",
     "Exercise",
     "ExerciseSet",
     "FoodCategory",
@@ -38,6 +40,7 @@ __all__ = [
     "Goal",
     "MuscleGroup",
     "PersonalRecord",
+    "ProgressPhoto",
     "SavedMeal",
     "SavedMealItem",
     "User",

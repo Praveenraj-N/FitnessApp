@@ -299,3 +299,34 @@ class ExerciseRecords(BaseModel):
 class RecordsOut(BaseModel):
     exercises: list[ExerciseRecords]
     timeline: list[RecordOut] = Field(description="Recent records beaten, newest first.")
+
+
+class WeekTraining(BaseModel):
+    week_start: date
+    workouts: int
+    sets: int
+    volume_kg: float
+
+
+class MuscleGroupSets(BaseModel):
+    slug: str
+    name: str
+    sets: int = Field(description="Working sets with this as the primary muscle.")
+
+
+class LiftPoint(BaseModel):
+    date: date
+    est_1rm: float
+
+
+class LiftTrend(BaseModel):
+    exercise: ExerciseBrief
+    points: list[LiftPoint]
+
+
+class WorkoutAnalytics(BaseModel):
+    weeks: list[WeekTraining] = Field(description="Oldest first; every week in range, even empty.")
+    muscle_groups: list[MuscleGroupSets]
+    top_lifts: list[LiftTrend] = Field(description="Estimated 1RM per session, most-trained lifts.")
+    weekly_target: int
+    weeks_on_target: int

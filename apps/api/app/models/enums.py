@@ -148,3 +148,9 @@ class PRType(StrEnum):
     MAX_SESSION_VOLUME = "max_session_volume"
     MAX_DURATION = "max_duration"
     MAX_DISTANCE = "max_distance"
+
+
+class PhotoPose(StrEnum):
+    FRONT = "front"
+    SIDE = "side"
+    BACK = "back"

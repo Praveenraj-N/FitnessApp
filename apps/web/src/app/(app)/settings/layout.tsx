@@ -10,6 +10,7 @@ const tabs = [
   { label: "Profile", href: "/settings/profile" },
   { label: "Targets", href: "/settings/goals" },
   { label: "Account and security", href: "/settings/account" },
+  { label: "Your data", href: "/settings/data" },
 ];
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
