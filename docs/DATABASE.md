@@ -25,6 +25,7 @@ PostgreSQL 17 · SQLAlchemy 2.0 ORM · Alembic migrations (every schema change g
 | `nutrition_logs` | Not stored; daily totals are computed with `SUM` over `food_logs (user_id, log_date)` | Avoids drift between totals and entries. A cache table can be added later if profiling shows a need. |
 | `meal_logs` | `saved_meals` + `saved_meal_items` (reusable meals); a diary "meal" is `food_logs.meal_type` | The brief's "saved meals" and "repeat breakfast" need templates, not another log table |
 | `food_scan_results` | `food_scans` (one image) + `food_scan_items` (one detected food) | One image contains many foods |
+| Food nutrient basis | `food_items` stores nutrients per 100 g only (no `base_unit`). Liquids use USDA gram weights. A `search_text` column (name + aliases, lower-cased) carries the trigram index. `meal_type` has no `custom` value; a `meal_label` names custom meals within the four types. | Simpler maths and one search index |
 | (new) | `user_sessions`, `auth_tokens`, `food_servings`, `workout_plan_days`, `plans`, `invoices`, `payment_events`, `user_achievements`, `user_streaks`, `notification_preferences`, `meal_plan_*`, `ai_usage_events`, `reports`, `user_favorite_foods` | Needed to meet the functional requirements |
 
 ## 2. ER diagrams

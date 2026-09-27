@@ -3,6 +3,29 @@
 from app.models.audit import AuditLog
 from app.models.auth import AuthToken, UserSession
 from app.models.goal import Goal
+from app.models.nutrition import (
+    FoodCategory,
+    FoodItem,
+    FoodLog,
+    FoodServing,
+    SavedMeal,
+    SavedMealItem,
+    UserFavoriteFood,
+)
 from app.models.user import User, UserProfile
 
-__all__ = ["AuditLog", "AuthToken", "Goal", "User", "UserProfile", "UserSession"]
+__all__ = [
+    "AuditLog",
+    "AuthToken",
+    "FoodCategory",
+    "FoodItem",
+    "FoodLog",
+    "FoodServing",
+    "Goal",
+    "SavedMeal",
+    "SavedMealItem",
+    "User",
+    "UserFavoriteFood",
+    "UserProfile",
+    "UserSession",
+]

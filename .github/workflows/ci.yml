@@ -96,7 +96,7 @@ jobs:
           cache: pnpm
       - uses: astral-sh/setup-uv@v6
       - run: pnpm install --frozen-lockfile
-      - run: uv sync --locked && uv run alembic upgrade head
+      - run: uv sync --locked && uv run alembic upgrade head && uv run python -m app.cli seed-foods
         working-directory: apps/api
       - run: pnpm exec playwright install --with-deps chromium
         working-directory: apps/web

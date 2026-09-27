@@ -83,22 +83,25 @@ REST over JSON, versioned under `/api/v1`. FastAPI serves the OpenAPI spec at `/
 |---|---|---|---|
 
 ### Nutrition — `/nutrition`
+Foods hold nutrients **per 100 g**. Diary entries store a snapshot of the nutrients at log time.
+
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET | `/nutrition/foods?q=&category=&diet=&min_protein=&max_calories=` | 🔐 | Search and autocomplete (trigram) |
-| GET | `/nutrition/foods/{id}` | 🔐 | Detail, including servings |
-| POST | `/nutrition/foods` | 🔐 | Create a private custom food |
+| GET | `/nutrition/foods?q=&category=&diet=&min_protein=&max_calories=&limit=&offset=` | 🔐 | Search by name or alias with typo tolerance (pg_trgm). Exact name or alias matches rank first. `diet` takes the profile preference (`vegetarian`, `eggetarian`, `vegan`). Results include servings and an `is_favorite` flag. |
+| GET | `/nutrition/foods/{id}` | 🔐 | Detail; another user's custom food returns 404 |
+| POST | `/nutrition/foods` | 🔐 | Private custom food, entered per serving and stored per 100 g |
+| DELETE | `/nutrition/foods/{id}` | 🔐 | Hides your own custom food. Diary snapshots are kept. |
+| GET | `/nutrition/foods/recent`, `/nutrition/foods/frequent` | 🔐 | Each food with the last portion used, for one-tap relogging |
+| GET | `/nutrition/foods/favorites` · PUT/DELETE `/nutrition/foods/{id}/favorite` | 🔐 | |
 | GET | `/nutrition/categories` | 🔐 | |
-| GET | `/nutrition/foods/recent`, `/nutrition/foods/frequent` | 🔐 | Quick add |
-| PUT/DELETE | `/nutrition/foods/{id}/favorite` | 🔐 | |
-| GET | `/nutrition/logs?date=` | 🔐 | Diary for a day, grouped by meal |
-| POST | `/nutrition/logs` | 🔐 | `{food_id, serving_id, quantity, meal_type, log_date}`. The server computes nutrients. |
-| POST | `/nutrition/logs/quick-add` | 🔐 | Calories and macros without a food |
-| PATCH/DELETE | `/nutrition/logs/{id}` | 🔐 | |
-| POST | `/nutrition/logs/copy` | 🔐 | `{from_date, to_date, meal_type}` ("repeat yesterday's breakfast") |
-| GET | `/nutrition/daily-summary?date=` | 🔐 | Totals vs target for all nutrients |
-| GET | `/nutrition/analytics?from=&to=` | 🔐 / ⭐ advanced | Daily series and averages. The macro and consistency breakdowns are premium. |
-| CRUD | `/nutrition/saved-meals`, `POST /nutrition/saved-meals/{id}/log` | 🔐 | |
+| GET | `/nutrition/diary?date=` | 🔐 | Entries grouped by breakfast, lunch, dinner and snacks, with totals (including fibre, sugar and sodium), targets for that date and the logging streak |
+| POST | `/nutrition/logs` | 🔐 | `{food_id, serving_id?, quantity, meal_type, meal_label?, log_date}`. Without `serving_id`, `quantity` is grams. The server computes nutrients. Dates are limited to 2 years back and 7 days ahead in the user's timezone. |
+| POST | `/nutrition/logs/quick-add` | 🔐 | Calories, with optional macros, without a food |
+| PATCH/DELETE | `/nutrition/logs/{id}` | 🔐 | Change the portion, meal or date, or delete |
+| POST | `/nutrition/logs/copy` | 🔐 | `{from_date, to_date, meal_type?, to_meal_type?}` ("repeat yesterday's breakfast") |
+| GET/POST | `/nutrition/saved-meals` · POST `/nutrition/saved-meals/from-diary` · DELETE `/nutrition/saved-meals/{id}` | 🔐 | Reusable meals, created manually or from a logged meal |
+| POST | `/nutrition/saved-meals/{id}/log` | 🔐 | `{meal_type, log_date}` logs every item, using current food values |
+| GET | `/nutrition/analytics?start=&end=` | 🔐 | Daily totals against targets, averages over logged days, protein and calorie target hit counts, and macro split. Up to 92 days. Premium-only analytics come in Phase 7. |
 
 ### Food scan — `/nutrition/scans`
 | Method | Path | Access | Purpose |

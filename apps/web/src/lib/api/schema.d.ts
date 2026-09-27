@@ -384,6 +384,312 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/nutrition/foods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Foods */
+        get: operations["search_foods_api_v1_nutrition_foods_get"];
+        put?: never;
+        /**
+         * Create Custom Food
+         * @description A private food only you can see, from the values on a label or recipe.
+         */
+        post: operations["create_custom_food_api_v1_nutrition_foods_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/foods/recent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recent Foods */
+        get: operations["recent_foods_api_v1_nutrition_foods_recent_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/foods/frequent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Frequent Foods */
+        get: operations["frequent_foods_api_v1_nutrition_foods_frequent_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/foods/favorites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Favorite Foods */
+        get: operations["favorite_foods_api_v1_nutrition_foods_favorites_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/foods/{food_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Food */
+        get: operations["get_food_api_v1_nutrition_foods__food_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Custom Food */
+        delete: operations["delete_custom_food_api_v1_nutrition_foods__food_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/foods/{food_id}/favorite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Add Favorite */
+        put: operations["add_favorite_api_v1_nutrition_foods__food_id__favorite_put"];
+        post?: never;
+        /** Remove Favorite */
+        delete: operations["remove_favorite_api_v1_nutrition_foods__food_id__favorite_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Categories */
+        get: operations["categories_api_v1_nutrition_categories_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/diary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Diary
+         * @description One day's entries grouped by meal, with totals, targets and the logging streak.
+         */
+        get: operations["diary_api_v1_nutrition_diary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Log Food */
+        post: operations["log_food_api_v1_nutrition_logs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/logs/quick-add": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quick Add
+         * @description Calories (and optionally macros) without choosing a food.
+         */
+        post: operations["quick_add_api_v1_nutrition_logs_quick_add_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/logs/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Copy Logs */
+        post: operations["copy_logs_api_v1_nutrition_logs_copy_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/logs/{log_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Log */
+        delete: operations["delete_log_api_v1_nutrition_logs__log_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Log */
+        patch: operations["update_log_api_v1_nutrition_logs__log_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/nutrition/saved-meals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Saved Meals */
+        get: operations["list_saved_meals_api_v1_nutrition_saved_meals_get"];
+        put?: never;
+        /** Create Saved Meal */
+        post: operations["create_saved_meal_api_v1_nutrition_saved_meals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/saved-meals/from-diary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Saved Meal From Diary */
+        post: operations["saved_meal_from_diary_api_v1_nutrition_saved_meals_from_diary_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/saved-meals/{meal_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Saved Meal */
+        delete: operations["delete_saved_meal_api_v1_nutrition_saved_meals__meal_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/saved-meals/{meal_id}/log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Log Saved Meal */
+        post: operations["log_saved_meal_api_v1_nutrition_saved_meals__meal_id__log_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Analytics
+         * @description Daily totals against targets, averages and macro split (up to 92 days).
+         */
+        get: operations["analytics_api_v1_nutrition_analytics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -430,6 +736,18 @@ export interface components {
             date_of_birth?: string | null;
             sex_for_calculation: components["schemas"]["SexForCalculation"];
         };
+        /** CategoryOut */
+        CategoryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+        };
         /** ChangePasswordRequest */
         ChangePasswordRequest: {
             /** Current Password */
@@ -437,16 +755,108 @@ export interface components {
             /** New Password */
             new_password: string;
         };
+        /** CopyRequest */
+        CopyRequest: {
+            /**
+             * From Date
+             * Format: date
+             */
+            from_date: string;
+            /**
+             * To Date
+             * Format: date
+             */
+            to_date: string;
+            /** @description Omit to copy the whole day. */
+            meal_type?: components["schemas"]["MealType"] | null;
+            /** @description Defaults to the same meal. */
+            to_meal_type?: components["schemas"]["MealType"] | null;
+        };
         /** CsrfResponse */
         CsrfResponse: {
             /** Csrf Token */
             csrf_token: string;
         };
         /**
+         * CustomFoodCreate
+         * @description Values as printed for one serving; stored per 100 g.
+         */
+        CustomFoodCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Serving Label
+             * @default 1 serving
+             */
+            serving_label: string;
+            /** Serving Grams */
+            serving_grams: number | string;
+            /** Calories */
+            calories: number | string;
+            /** Protein G */
+            protein_g: number | string;
+            /** Carbs G */
+            carbs_g: number | string;
+            /** Fat G */
+            fat_g: number | string;
+            /** Fiber G */
+            fiber_g?: number | string | null;
+            /** Sugar G */
+            sugar_g?: number | string | null;
+            /** Sodium Mg */
+            sodium_mg?: number | string | null;
+            /** @default veg */
+            diet_type: components["schemas"]["DietType"];
+        };
+        /** DayTotals */
+        DayTotals: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Calories */
+            calories: number;
+            /** Protein G */
+            protein_g: number;
+            /** Carbs G */
+            carbs_g: number;
+            /** Fat G */
+            fat_g: number;
+            /** Fiber G */
+            fiber_g: number;
+            /** Target Calories */
+            target_calories: number | null;
+            /** Target Protein G */
+            target_protein_g: number | null;
+        };
+        /** DiaryOut */
+        DiaryOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Meals */
+            meals: components["schemas"]["MealGroup"][];
+            totals: components["schemas"]["NutrientTotals"];
+            targets: components["schemas"]["Targets"] | null;
+            /**
+             * Logging Streak
+             * @description Consecutive days with at least one entry.
+             */
+            logging_streak: number;
+        };
+        /**
          * DietPreference
          * @enum {string}
          */
         DietPreference: "vegetarian" | "non_vegetarian" | "vegan" | "eggetarian" | "custom";
+        /**
+         * DietType
+         * @enum {string}
+         */
+        DietType: "vegan" | "veg" | "egg" | "non_veg";
         /** EmailRequest */
         EmailRequest: {
             /**
@@ -489,6 +899,58 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["CsrfResponse"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[DiaryOut] */
+        Envelope_DiaryOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["DiaryOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[FoodLogOut] */
+        Envelope_FoodLogOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["FoodLogOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[FoodOut] */
+        Envelope_FoodOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["FoodOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[FoodPage] */
+        Envelope_FoodPage_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["FoodPage"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -546,6 +1008,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[NutritionAnalytics] */
+        Envelope_NutritionAnalytics_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["NutritionAnalytics"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[ProfileOut] */
         Envelope_ProfileOut_: {
             /**
@@ -554,6 +1029,19 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["ProfileOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[SavedMealOut] */
+        Envelope_SavedMealOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SavedMealOut"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -601,6 +1089,48 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[list[CategoryOut]] */
+        Envelope_list_CategoryOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["CategoryOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[FoodLogOut]] */
+        Envelope_list_FoodLogOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["FoodLogOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[FoodOut]] */
+        Envelope_list_FoodOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["FoodOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[list[GoalOut]] */
         Envelope_list_GoalOut__: {
             /**
@@ -610,6 +1140,34 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["GoalOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[RecentFood]] */
+        Envelope_list_RecentFood__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["RecentFood"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[SavedMealOut]] */
+        Envelope_list_SavedMealOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["SavedMealOut"][];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -634,6 +1192,151 @@ export interface components {
          * @enum {string}
          */
         FitnessGoal: "weight_loss" | "maintenance" | "muscle_gain" | "general_fitness";
+        /** FoodLogCreate */
+        FoodLogCreate: {
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /**
+             * Serving Id
+             * @description A serving of this food; omit to log `quantity` in grams.
+             */
+            serving_id?: string | null;
+            /**
+             * Quantity
+             * @description Number of servings, or grams if no serving.
+             */
+            quantity: number | string;
+            meal_type: components["schemas"]["MealType"];
+            /** Meal Label */
+            meal_label?: string | null;
+            /**
+             * Log Date
+             * Format: date
+             */
+            log_date: string;
+        };
+        /** FoodLogOut */
+        FoodLogOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Log Date
+             * Format: date
+             */
+            log_date: string;
+            meal_type: components["schemas"]["MealType"];
+            /** Meal Label */
+            meal_label: string | null;
+            /** Food Id */
+            food_id: string | null;
+            /** Serving Id */
+            serving_id: string | null;
+            /** Food Name */
+            food_name: string;
+            /** Serving Label */
+            serving_label: string | null;
+            /** Quantity */
+            quantity: number;
+            /** Amount G */
+            amount_g: number | null;
+            /** Calories */
+            calories: number;
+            /** Protein G */
+            protein_g: number;
+            /** Carbs G */
+            carbs_g: number;
+            /** Fat G */
+            fat_g: number;
+            /** Fiber G */
+            fiber_g: number | null;
+            /** Sugar G */
+            sugar_g: number | null;
+            /** Sodium Mg */
+            sodium_mg: number | null;
+            source: components["schemas"]["LogSource"];
+            /**
+             * Logged At
+             * Format: date-time
+             */
+            logged_at: string;
+        };
+        /**
+         * FoodLogUpdate
+         * @description Only the fields sent are changed. Send `serving_id: null` to switch to grams.
+         */
+        FoodLogUpdate: {
+            /** Serving Id */
+            serving_id?: string | null;
+            /** Quantity */
+            quantity?: number | string | null;
+            meal_type?: components["schemas"]["MealType"] | null;
+            /** Meal Label */
+            meal_label?: string | null;
+            /** Log Date */
+            log_date?: string | null;
+        };
+        /**
+         * FoodOut
+         * @description Nutrients are per 100 g.
+         */
+        FoodOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Aliases */
+            aliases: string[];
+            category: components["schemas"]["CategoryOut"] | null;
+            /** Cuisine */
+            cuisine: string | null;
+            diet_type: components["schemas"]["DietType"];
+            /** Calories Per 100 */
+            calories_per_100: number;
+            /** Protein Per 100 */
+            protein_per_100: number;
+            /** Carbs Per 100 */
+            carbs_per_100: number;
+            /** Fat Per 100 */
+            fat_per_100: number;
+            /** Fiber Per 100 */
+            fiber_per_100: number | null;
+            /** Sugar Per 100 */
+            sugar_per_100: number | null;
+            /** Sodium Mg Per 100 */
+            sodium_mg_per_100: number | null;
+            source: components["schemas"]["FoodSource"];
+            /** Source Description */
+            source_description: string | null;
+            /** Verified */
+            verified: boolean;
+            /** Is Custom */
+            is_custom: boolean;
+            /** Is Favorite */
+            is_favorite: boolean;
+            /** Servings */
+            servings: components["schemas"]["ServingOut"][];
+        };
+        /** FoodPage */
+        FoodPage: {
+            /** Items */
+            items: components["schemas"]["FoodOut"][];
+            /** Total */
+            total: number;
+        };
+        /**
+         * FoodSource
+         * @enum {string}
+         */
+        FoodSource: "usda_fndds" | "usda_sr" | "indb" | "admin" | "user";
         /**
          * GoalCreate
          * @description `calculated` derives targets from the profile; `manual` uses the values given.
@@ -703,6 +1406,11 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /**
+         * LogSource
+         * @enum {string}
+         */
+        LogSource: "manual" | "quick_add" | "saved_meal" | "copy" | "scan" | "meal_plan";
         /** LoginRequest */
         LoginRequest: {
             /**
@@ -721,6 +1429,18 @@ export interface components {
             /** Onboarding Complete */
             onboarding_complete: boolean;
         };
+        /** MealGroup */
+        MealGroup: {
+            meal_type: components["schemas"]["MealType"];
+            /** Entries */
+            entries: components["schemas"]["FoodLogOut"][];
+            totals: components["schemas"]["NutrientTotals"];
+        };
+        /**
+         * MealType
+         * @enum {string}
+         */
+        MealType: "breakfast" | "lunch" | "dinner" | "snack";
         /** Message */
         Message: {
             /** Message */
@@ -736,6 +1456,80 @@ export interface components {
             suggested_targets: components["schemas"]["TargetsOut"];
             /** Disclaimer */
             disclaimer: string;
+        };
+        /** NutrientTotals */
+        NutrientTotals: {
+            /**
+             * Calories
+             * @default 0
+             */
+            calories: number;
+            /**
+             * Protein G
+             * @default 0
+             */
+            protein_g: number;
+            /**
+             * Carbs G
+             * @default 0
+             */
+            carbs_g: number;
+            /**
+             * Fat G
+             * @default 0
+             */
+            fat_g: number;
+            /**
+             * Fiber G
+             * @default 0
+             */
+            fiber_g: number;
+            /**
+             * Sugar G
+             * @default 0
+             */
+            sugar_g: number;
+            /**
+             * Sodium Mg
+             * @default 0
+             */
+            sodium_mg: number;
+        };
+        /** NutritionAnalytics */
+        NutritionAnalytics: {
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Days */
+            days: components["schemas"]["DayTotals"][];
+            /** Days Logged */
+            days_logged: number;
+            /** @description Averages over days with entries. */
+            average: components["schemas"]["NutrientTotals"];
+            /**
+             * Protein Target Days
+             * @description Logged days that reached the protein target.
+             */
+            protein_target_days: number;
+            /**
+             * Calorie Target Days
+             * @description Logged days within ±10% of the calorie target.
+             */
+            calorie_target_days: number;
+            /**
+             * Macro Split
+             * @description Share of calories from each macro, %.
+             */
+            macro_split: {
+                [key: string]: number;
+            };
         };
         /** ProfileIn */
         ProfileIn: {
@@ -796,6 +1590,53 @@ export interface components {
             /** Onboarding Completed At */
             onboarding_completed_at: string | null;
         };
+        /** QuickAddCreate */
+        QuickAddCreate: {
+            /**
+             * Name
+             * @default Quick add
+             */
+            name: string;
+            /** Calories */
+            calories: number | string;
+            /**
+             * Protein G
+             * @default 0
+             */
+            protein_g: number | string;
+            /**
+             * Carbs G
+             * @default 0
+             */
+            carbs_g: number | string;
+            /**
+             * Fat G
+             * @default 0
+             */
+            fat_g: number | string;
+            meal_type: components["schemas"]["MealType"];
+            /**
+             * Log Date
+             * Format: date
+             */
+            log_date: string;
+        };
+        /** RecentFood */
+        RecentFood: {
+            food: components["schemas"]["FoodOut"];
+            /** Serving Id */
+            serving_id: string | null;
+            /** Quantity */
+            quantity: number;
+            meal_type: components["schemas"]["MealType"];
+            /**
+             * Last Logged At
+             * Format: date-time
+             */
+            last_logged_at: string;
+            /** Times Logged */
+            times_logged: number;
+        };
         /** RegisterRequest */
         RegisterRequest: {
             /**
@@ -827,6 +1668,103 @@ export interface components {
             /** New Password */
             new_password: string;
         };
+        /** SavedMealCreate */
+        SavedMealCreate: {
+            /** Name */
+            name: string;
+            default_meal_type?: components["schemas"]["MealType"] | null;
+            /** Items */
+            items: components["schemas"]["SavedMealItemIn"][];
+        };
+        /** SavedMealFromDiary */
+        SavedMealFromDiary: {
+            /** Name */
+            name: string;
+            /**
+             * Log Date
+             * Format: date
+             */
+            log_date: string;
+            meal_type: components["schemas"]["MealType"];
+        };
+        /** SavedMealItemIn */
+        SavedMealItemIn: {
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /** Serving Id */
+            serving_id?: string | null;
+            /** Quantity */
+            quantity: number | string;
+        };
+        /** SavedMealItemOut */
+        SavedMealItemOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /** Food Name */
+            food_name: string;
+            /** Serving Id */
+            serving_id: string | null;
+            /** Serving Label */
+            serving_label: string | null;
+            /** Quantity */
+            quantity: number;
+            /** Calories */
+            calories: number;
+            /** Protein G */
+            protein_g: number;
+            /** Carbs G */
+            carbs_g: number;
+            /** Fat G */
+            fat_g: number;
+        };
+        /** SavedMealLog */
+        SavedMealLog: {
+            meal_type: components["schemas"]["MealType"];
+            /**
+             * Log Date
+             * Format: date
+             */
+            log_date: string;
+        };
+        /** SavedMealOut */
+        SavedMealOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            default_meal_type: components["schemas"]["MealType"] | null;
+            /** Items */
+            items: components["schemas"]["SavedMealItemOut"][];
+            totals: components["schemas"]["NutrientTotals"];
+        };
+        /** ServingOut */
+        ServingOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label: string;
+            /** Grams */
+            grams: number;
+            /** Is Default */
+            is_default: boolean;
+        };
         /** SessionOut */
         SessionOut: {
             /**
@@ -851,6 +1789,19 @@ export interface components {
          * @enum {string}
          */
         SexForCalculation: "male" | "female" | "unspecified";
+        /** Targets */
+        Targets: {
+            /** Calories */
+            calories: number;
+            /** Protein G */
+            protein_g: number;
+            /** Carbs G */
+            carbs_g: number;
+            /** Fat G */
+            fat_g: number;
+            /** Fiber G */
+            fiber_g: number;
+        };
         /** TargetsOut */
         TargetsOut: {
             goal: components["schemas"]["FitnessGoal"];
@@ -1632,6 +2583,663 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_TdeeResponse_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_foods_api_v1_nutrition_foods_get: {
+        parameters: {
+            query?: {
+                /** @description Name or alias; typos tolerated. */
+                q?: string | null;
+                category?: string | null;
+                diet?: components["schemas"]["DietPreference"] | null;
+                /** @description g per 100 g */
+                min_protein?: number | null;
+                /** @description kcal per 100 g */
+                max_calories?: number | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FoodPage_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_custom_food_api_v1_nutrition_foods_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CustomFoodCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FoodOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recent_foods_api_v1_nutrition_foods_recent_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_RecentFood__"];
+                };
+            };
+        };
+    };
+    frequent_foods_api_v1_nutrition_foods_frequent_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_RecentFood__"];
+                };
+            };
+        };
+    };
+    favorite_foods_api_v1_nutrition_foods_favorites_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_FoodOut__"];
+                };
+            };
+        };
+    };
+    get_food_api_v1_nutrition_foods__food_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                food_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FoodOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_custom_food_api_v1_nutrition_foods__food_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                food_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_favorite_api_v1_nutrition_foods__food_id__favorite_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                food_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_favorite_api_v1_nutrition_foods__food_id__favorite_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                food_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    categories_api_v1_nutrition_categories_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_CategoryOut__"];
+                };
+            };
+        };
+    };
+    diary_api_v1_nutrition_diary_get: {
+        parameters: {
+            query: {
+                date: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_DiaryOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    log_food_api_v1_nutrition_logs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FoodLogCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FoodLogOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    quick_add_api_v1_nutrition_logs_quick_add_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuickAddCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FoodLogOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    copy_logs_api_v1_nutrition_logs_copy_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CopyRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_FoodLogOut__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_log_api_v1_nutrition_logs__log_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                log_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_log_api_v1_nutrition_logs__log_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                log_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FoodLogUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FoodLogOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_saved_meals_api_v1_nutrition_saved_meals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_SavedMealOut__"];
+                };
+            };
+        };
+    };
+    create_saved_meal_api_v1_nutrition_saved_meals_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedMealCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SavedMealOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    saved_meal_from_diary_api_v1_nutrition_saved_meals_from_diary_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedMealFromDiary"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SavedMealOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_saved_meal_api_v1_nutrition_saved_meals__meal_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                meal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    log_saved_meal_api_v1_nutrition_saved_meals__meal_id__log_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                meal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedMealLog"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_FoodLogOut__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    analytics_api_v1_nutrition_analytics_get: {
+        parameters: {
+            query: {
+                start: string;
+                end: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_NutritionAnalytics_"];
                 };
             };
             /** @description Validation Error */

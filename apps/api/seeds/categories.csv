@@ -1,0 +1,18 @@
+slug,name,sort_order
+tiffin,Breakfast and tiffin,10
+rice,Rice and biryani,20
+breads,Breads,30
+curries,Dals and curries,40
+snacks,Snacks,50
+dairy,Milk and dairy,60
+eggs,Eggs,70
+meat-fish,Meat and fish,80
+legumes,Beans and lentils,90
+vegetables,Vegetables,100
+fruits,Fruits,110
+nuts,Nuts and seeds,120
+grains,Grains and flours,130
+fats,Oils and fats,140
+beverages,Drinks,150
+sweeteners,Sugar and sweeteners,160
+supplements,Supplements,170

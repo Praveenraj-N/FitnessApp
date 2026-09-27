@@ -1,0 +1,96 @@
+fdc_id,dataset,name,aliases,category,diet_type,cuisine
+2708346,fndds,Idli,idly|idlee|iddli,tiffin,vegan,south_indian
+2708347,fndds,Plain dosa,dosai|sada dosa|dosa,tiffin,veg,south_indian
+2709129,fndds,Masala dosa,masala dosai|dosa with filling,tiffin,veg,south_indian
+2709130,fndds,Vada,medu vada|vadai|uzhunnu vada,tiffin,vegan,south_indian
+2709128,fndds,Upma,uppuma|uppittu|rava upma,tiffin,veg,south_indian
+2707430,fndds,Sambar,sambhar|saambar,curries,vegan,south_indian
+2707427,fndds,Dal,dhal|daal|dal tadka|paruppu,curries,veg,indian
+2707431,fndds,Lentil curry,masoor dal curry|lentil stew,curries,veg,indian
+2706437,fndds,Chicken curry,kozhi curry|murgh curry|chicken gravy,curries,non_veg,indian
+2706460,fndds,Fish curry,meen curry|machher jhol,curries,non_veg,indian
+2706388,fndds,Beef curry,,curries,non_veg,indian
+2710067,fndds,Vegetable curry,mixed veg sabzi|kurma|kootu,curries,veg,indian
+2709631,fndds,Palak paneer,saag paneer,curries,veg,north_indian
+2709632,fndds,Chana saag,chole palak|chickpea spinach curry,curries,veg,north_indian
+2706538,fndds,Chicken biryani,biriyani|biriani|chicken biriyani,rice,non_veg,indian
+2706490,fndds,Mutton biryani,biryani with meat|gosht biryani|mutton biriyani,rice,non_veg,indian
+2708985,fndds,Vegetable biryani,veg biryani|veg biriyani,rice,veg,indian
+2708408,fndds,"Rice, white, cooked",chawal|sadam|annam|steamed rice|plain rice|choru,rice,vegan,
+169704,sr,"Rice, brown, cooked",brown rice,rice,vegan,
+2707713,fndds,Chapati,roti|phulka|chapathi|chappati,breads,vegan,indian
+2707714,fndds,Puri,poori|puri bhaji,breads,vegan,indian
+2707715,fndds,Paratha,parantha|plain paratha,breads,veg,indian
+2707613,fndds,Naan,nan|butter naan,breads,veg,indian
+172688,sr,Whole wheat bread,brown bread|atta bread,breads,vegan,
+174924,sr,White bread,bread|sandwich bread,breads,vegan,
+2708730,fndds,Samosa,samsa|aloo samosa,snacks,vegan,indian
+2710066,fndds,Pakora,pakoda|bhajji|bajji|bhaji,snacks,vegan,indian
+2707429,fndds,Papad,papadum|appalam|pappadam,snacks,vegan,indian
+2705740,fndds,Paneer,cottage cheese|panir,dairy,veg,indian
+2705385,fndds,"Milk, whole",doodh|paal|full cream milk,dairy,veg,
+171267,sr,"Milk, reduced fat (2%)",low fat milk,dairy,veg,
+2705387,fndds,"Milk, low fat (1%)",,dairy,veg,
+171284,sr,Curd (plain yogurt),dahi|thayir|mosaru|yogurt|yoghurt,dairy,veg,indian
+171304,sr,"Greek yogurt, plain",hung curd|greek yoghurt,dairy,veg,
+170894,sr,"Greek yogurt, plain, nonfat",fat free greek yogurt,dairy,veg,
+2705393,fndds,Buttermilk (cultured),,dairy,veg,
+173410,sr,"Butter, salted",makhan|venna,fats,veg,
+2710168,fndds,Ghee,clarified butter|nei|desi ghee,fats,veg,indian
+2705709,fndds,Cheddar cheese,cheese,dairy,veg,
+2707154,fndds,Boiled egg,anda|muttai|egg|hard boiled egg,eggs,egg,
+2707155,fndds,Fried egg,egg fry|bull's eye|sunny side up,eggs,egg,
+2707198,fndds,Omelette,omelet|scrambled egg|egg bhurji|anda bhurji,eggs,egg,
+2707289,fndds,"Egg white omelette, no added fat",egg white,eggs,egg,
+171477,sr,"Chicken breast, roasted",chicken|grilled chicken|chicken breast,meat-fish,non_veg,
+175304,sr,"Goat meat, roasted",mutton|goat|aadu,meat-fish,non_veg,
+175177,sr,"Tilapia, cooked",fish,meat-fish,non_veg,
+175168,sr,"Salmon, cooked",fish,meat-fish,non_veg,
+175180,sr,"Prawns, cooked",shrimp|eral|jhinga,meat-fish,non_veg,
+173757,sr,"Chickpeas, cooked",chana|kabuli chana|chole|kondakadalai,legumes,vegan,
+173740,sr,"Kidney beans, cooked",rajma,legumes,vegan,
+174257,sr,"Mung beans, cooked",moong|green gram|pachai payaru,legumes,vegan,
+172421,sr,"Lentils, cooked",masoor|red lentils,legumes,vegan,
+169957,sr,Moong sprouts,sprouts|mung bean sprouts,legumes,vegan,
+172475,sr,"Tofu, firm",soya paneer,legumes,vegan,
+168463,sr,"Spinach, cooked",palak|keerai,vegetables,vegan,
+170438,sr,"Potato, boiled",aloo|urulaikizhangu,vegetables,vegan,
+170000,sr,Onion,pyaz|vengayam|kanda,vegetables,vegan,
+170457,sr,Tomato,tamatar|thakkali,vegetables,vegan,
+168409,sr,Cucumber,kheera|vellarikka,vegetables,vegan,
+170393,sr,Carrot,gajar,vegetables,vegan,
+170397,sr,"Cauliflower, cooked",gobi|phool gobi,vegetables,vegan,
+169261,sr,"Okra, cooked",bhindi|ladies finger|vendakkai,vegetables,vegan,
+169229,sr,"Brinjal, cooked",eggplant|baingan|kathirikai,vegetables,vegan,
+169976,sr,"Cabbage, cooked",patta gobi|muttaikose,vegetables,vegan,
+170420,sr,"Green peas, cooked",matar|pattani,vegetables,vegan,
+168483,sr,"Sweet potato, baked",shakarkandi|sakkaravalli kizhangu,vegetables,vegan,
+169999,sr,"Sweet corn, cooked",corn|makka|bhutta,vegetables,vegan,
+173944,sr,Banana,kela|vazhaipazham|pazham,fruits,vegan,
+171688,sr,Apple,seb,fruits,vegan,
+169910,sr,Mango,aam|maambazham,fruits,vegan,
+169926,sr,Papaya,papita|pappali,fruits,vegan,
+173044,sr,Guava,amrood|koyya|peru,fruits,vegan,
+169097,sr,Orange,santra|narangi,fruits,vegan,
+174683,sr,Grapes,angoor|draksha,fruits,vegan,
+167765,sr,Watermelon,tarbooz|tharbusani,fruits,vegan,
+169134,sr,Pomegranate,anar|mathulai,fruits,vegan,
+168191,sr,"Dates, medjool",khajur|pericham pazham,fruits,vegan,
+173806,sr,"Peanuts, dry roasted",groundnut|moongphali|kadalai|verkadalai,nuts,vegan,
+170567,sr,Almonds,badam,nuts,vegan,
+170162,sr,"Cashews, raw",kaju|mundhiri,nuts,vegan,
+170187,sr,Walnuts,akhrot,nuts,vegan,
+172470,sr,Peanut butter,,nuts,vegan,
+169705,sr,"Oats, dry",rolled oats|oatmeal,grains,vegan,
+168893,sr,Whole wheat flour,atta|gehun ka atta,grains,vegan,indian
+168933,sr,"Semolina, dry",rava|sooji|suji,grains,vegan,indian
+171017,sr,Sunflower oil,cooking oil|refined oil,fats,vegan,
+172337,sr,Mustard oil,sarson ka tel,fats,vegan,indian
+171412,sr,Coconut oil,thengai ennai|velichenna,fats,vegan,indian
+2710506,fndds,Chai (tea with milk and sugar),chai|masala chai|milk tea|tea,beverages,veg,indian
+2710488,fndds,"Black tea, unsweetened",tea|kattan chai,beverages,vegan,
+2710375,fndds,"Coffee, black",coffee|black coffee,beverages,vegan,
+170174,sr,Coconut water,nariyal pani|elaneer|tender coconut,beverages,vegan,
+169655,sr,Sugar,cheeni|sakkarai,sweeteners,vegan,
+169640,sr,Honey,shahad|then,sweeteners,veg,
+173180,sr,Whey protein powder,whey|protein powder,supplements,veg,

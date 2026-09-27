@@ -16,7 +16,9 @@ interface MacroProgressBarProps {
 }
 
 export function MacroProgressBar({ macro, consumed, target, inverted }: MacroProgressBarProps) {
-  const { label, bar } = MACRO_STYLE[macro];
+  const { label, bar: color } = MACRO_STYLE[macro];
+  // On the green "today" panel a green protein bar would vanish into the background.
+  const bar = inverted && macro === "protein" ? "bg-white dark:bg-protein" : color;
   const pct = target > 0 ? Math.min((consumed / target) * 100, 100) : 0;
   const c = Math.round(consumed);
   const t = Math.round(target);

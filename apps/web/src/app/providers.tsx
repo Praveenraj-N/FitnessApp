@@ -29,7 +29,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           {children}
-          <Toaster position="top-center" richColors closeButton />
+          {/* No richColors: its success/error tints fail WCAG contrast. Icons carry the status. */}
+          <Toaster position="top-center" closeButton />
         </TooltipProvider>
       </QueryClientProvider>
     </ThemeProvider>

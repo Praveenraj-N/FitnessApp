@@ -57,3 +57,34 @@ class UnitSystem(StrEnum):
 class GoalSource(StrEnum):
     CALCULATED = "calculated"
     MANUAL = "manual"
+
+
+class DietType(StrEnum):
+    VEGAN = "vegan"
+    VEG = "veg"  # lacto-vegetarian
+    EGG = "egg"
+    NON_VEG = "non_veg"
+
+
+class FoodSource(StrEnum):
+    USDA_FNDDS = "usda_fndds"
+    USDA_SR = "usda_sr"
+    INDB = "indb"
+    ADMIN = "admin"
+    USER = "user"
+
+
+class MealType(StrEnum):
+    BREAKFAST = "breakfast"
+    LUNCH = "lunch"
+    DINNER = "dinner"
+    SNACK = "snack"
+
+
+class LogSource(StrEnum):
+    MANUAL = "manual"
+    QUICK_ADD = "quick_add"
+    SAVED_MEAL = "saved_meal"
+    COPY = "copy"
+    SCAN = "scan"
+    MEAL_PLAN = "meal_plan"

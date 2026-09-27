@@ -1,6 +1,7 @@
 """Operator commands. Run from apps/api:
 
     uv run python -m app.cli set-role <email> <user|admin|super_admin>
+    uv run python -m app.cli seed-foods
 
 Roles are never granted through the public API; this is the bootstrap path for the first admin.
 """
@@ -14,6 +15,7 @@ from app.models.enums import UserRole
 from app.repositories import users
 from app.services import audit_service
 from app.services.audit_service import RequestContext
+from app.services.food_seed import seed_foods
 
 
 async def set_role(email: str, role: UserRole) -> str:
@@ -36,16 +38,29 @@ async def set_role(email: str, role: UserRole) -> str:
         return f"{user.email}: {previous.value} -> {role.value}"
 
 
+async def seed() -> str:
+    async with SessionFactory() as db:
+        r = await seed_foods(db)
+    return (
+        f"Categories: {r.categories}. Foods: {r.foods_created} created, {r.foods_updated} updated. "
+        f"Servings created: {r.servings_created}, removed: {r.servings_removed}."
+    )
+
+
 async def _main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     commands = parser.add_subparsers(dest="command", required=True)
     role_cmd = commands.add_parser("set-role", help="Change a user's role")
     role_cmd.add_argument("email")
     role_cmd.add_argument("role", choices=[r.value for r in UserRole])
+    commands.add_parser("seed-foods", help="Load or refresh the bundled food database")
     args = parser.parse_args(argv)
 
     try:
-        print(await set_role(args.email, UserRole(args.role)))
+        if args.command == "seed-foods":
+            print(await seed())
+        else:
+            print(await set_role(args.email, UserRole(args.role)))
     finally:
         await engine.dispose()
     return 0

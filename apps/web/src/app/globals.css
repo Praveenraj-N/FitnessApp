@@ -47,9 +47,16 @@
   --macro-protein: var(--leaf);
   --macro-carbs: var(--turmeric);
   --macro-fat: var(--brinjal);
-  --chart-1: var(--leaf);
-  --chart-2: var(--turmeric);
-  --chart-3: var(--brinjal);
+  /* Chart marks: same hues as the brand, stepped into the validated chart band
+     (OKLCH L 0.43-0.77, C >= 0.10; CVD dE >= 8 adjacent). See the dataviz validator. */
+  --chart-protein: #2e7d4f;
+  --chart-carbs: #c98a0a;
+  --chart-fat: #6e4fa3;
+  --chart-target: #5b6664;
+  --chart-grid: #e3e8e6;
+  --chart-1: var(--chart-protein);
+  --chart-2: var(--chart-carbs);
+  --chart-3: var(--chart-fat);
   --chart-4: #3f7f8c;
   --chart-5: var(--chili);
 
@@ -78,6 +85,11 @@
   --chili: #ef7a63;
 
   --primary-foreground: #0d1a12;
+  --chart-protein: #35946a;
+  --chart-carbs: #b67c0c;
+  --chart-fat: #8e6ccc;
+  --chart-target: #9aa8a3;
+  --chart-grid: #26312d;
   --secondary: #222d29;
   --muted: #222d29;
   --ring: #6fbf8e;
@@ -127,6 +139,9 @@
   --color-turmeric-soft: var(--turmeric-soft);
   --color-brinjal: var(--brinjal);
   --color-chili: var(--chili);
+  --color-chart-protein: var(--chart-protein);
+  --color-chart-carbs: var(--chart-carbs);
+  --color-chart-fat: var(--chart-fat);
   --color-protein: var(--macro-protein);
   --color-carbs: var(--macro-carbs);
   --color-fat: var(--macro-fat);

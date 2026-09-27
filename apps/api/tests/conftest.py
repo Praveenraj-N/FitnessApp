@@ -8,6 +8,7 @@ os.environ["RATE_LIMIT_STORAGE_URI"] = "async+memory://"
 os.environ["COOKIE_SECURE"] = "false"
 os.environ["JWT_SECRET"] = "test-only-jwt-secret-" + "x" * 40
 
+import asyncio
 import re
 from collections.abc import AsyncIterator, Awaitable, Callable
 from pathlib import Path
@@ -24,6 +25,7 @@ from app.integrations.email.adapters import MemoryEmailSender
 from app.integrations.email.base import EmailMessage
 from app.integrations.email.service import get_email_sender
 from app.main import app
+from app.services.food_seed import seed_foods
 
 API = "/api/v1"
 PASSWORD = "correct-horse-battery"
@@ -37,13 +39,22 @@ def migrated_database() -> None:
     cfg.attributes["configure_logger"] = False
     command.downgrade(cfg, "base")
     command.upgrade(cfg, "head")
+    asyncio.run(_seed_foods())
+
+
+async def _seed_foods() -> None:
+    async with SessionFactory() as session:
+        await seed_foods(session)
 
 
 @pytest.fixture(autouse=True)
 async def clean_state() -> AsyncIterator[None]:
     yield
     async with SessionFactory() as session:
-        await session.execute(text("TRUNCATE users, audit_logs RESTART IDENTITY CASCADE"))
+        # Row deletes (not TRUNCATE ... CASCADE) so the seeded global foods survive; user-owned
+        # rows, including custom foods, go with their user via ON DELETE CASCADE.
+        await session.execute(text("DELETE FROM users"))
+        await session.execute(text("DELETE FROM audit_logs"))
         await session.commit()
     await get_rate_limiter().reset()
     outbox().clear()

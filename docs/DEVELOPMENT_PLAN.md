@@ -74,7 +74,16 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 
 **Exit:** the full auth + onboarding journey works on mobile and desktop widths; no serious/critical axe violations on auth pages.
 
-## Phase 3 — Nutrition (P0)
+## Phase 3 — Nutrition (P0) ✅
+
+**Status (2026-09-27):**
+* **Food data:** 95 foods from USDA FoodData Central (FNDDS and SR Legacy, public domain), with 262 portions. That includes idli, dosa, sambar, dal, upma, vada, chapati, puri, paratha, naan, biryanis, curries and paneer, with Indian household measures (katori, tea cup, glass) as defaults. Provenance is recorded per row (`seeds/data/SOURCES.md`).
+* **Tests:** 95 backend tests pass. They cover search (aliases, regional spellings, typos, diet filter), nutrient maths, snapshots, privacy, timezone dates, copy, saved meals, recents, analytics and the seed loader. 20 Playwright tests pass, including a phone test that relogs a recent food in 3 taps from the dashboard and axe scans of the new pages.
+
+**Deviations:**
+* INDB (the Indian Nutrient Databank) is not imported. Its repository has no licence and its data derives from IFCT 2017, which is copyrighted, so it's pending an owner decision.
+* Rasam, pongal, curd rice, Kerala parotta, chicken 65 and coconut chutney are not in USDA data. Users add them as custom foods.
+
 
 **Deliverables**
 - Migration: food categories, items, servings, logs, saved meals, favourites
@@ -84,7 +93,7 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 - Daily summary vs goals; dashboard nutrition cards (CalorieRing, MacroProgressBar)
 - Frontend: FoodSearch (debounced), serving/quantity sheet with live preview, diary page, saved meals, basic nutrition analytics
 
-**Tests:** nutrient scaling unit tests; diary API tests incl. timezone day boundaries; E2E "log idli + sambar for breakfast and see totals".
+**Tests:** nutrient scaling unit tests; diary API tests including timezone day boundaries; E2E "log idli and sambar for breakfast and see totals".
 
 **Exit:** a common food can be logged in ≤ 3 taps from the dashboard; totals match the entries.
 
