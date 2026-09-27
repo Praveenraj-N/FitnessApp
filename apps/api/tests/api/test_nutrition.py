@@ -55,6 +55,16 @@ async def log(client: AsyncClient, **body: Any) -> dict[str, Any]:
         ("biryni", "Chicken biryani"),  # typo
         ("dahi", "Curd (plain yogurt)"),
         ("bhindi", "Okra, cooked"),
+        ("toor", "Toor dal (pigeon peas), cooked"),
+        ("urad dal", "Urad (black gram), cooked"),
+        ("karela", "Bitter gourd, cooked"),
+        ("lauki", "Bottle gourd, cooked"),
+        ("sabudana", "Sabudana (tapioca pearls), dry"),
+        ("besan", "Besan (chickpea flour)"),
+        ("chikoo", "Chikoo (sapodilla)"),
+        ("jamun", "Jamun (java plum)"),
+        ("arbi", "Taro root, cooked"),
+        ("vazhakkai", "Raw banana (plantain), boiled"),
     ],
 )
 async def test_search_matches_names_aliases_and_typos(

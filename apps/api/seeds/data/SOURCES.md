@@ -12,6 +12,8 @@ Each row keeps its USDA `fdc_id` (`source_ref`) and original description, so any
 
 ## Notes
 
+* **Indian food is the product's top priority.** Selections favour Indian dishes, staples, vegetables and fruits. Aliases cover Hindi, Tamil, Telugu, Kannada and Malayalam names. Aliases are only added where the USDA item really is that food (e.g. USDA "millet" is proso millet, so it isn't aliased as ragi or bajra).
+
 * USDA's Indian dishes (idli, dosa, sambar, dal, biryani and others) are FNDDS recipe estimates built from U.S. ingredient data. They are reasonable averages, not regional recipes.
 * Not available from USDA and therefore **not seeded**: rasam, pongal, curd rice, Kerala parotta, chicken 65, coconut chutney. Values are never invented. Users can add these as custom foods.
 * The Indian Nutrient Databank (INDB, Anuvaad Solutions / University of Edinburgh, 2024) covers these dishes. Its repository has no licence file, and its data derives mainly from ICMR-NIN IFCT 2017, which is copyrighted. It is not imported until its licence for commercial use is confirmed.

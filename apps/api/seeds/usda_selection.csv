@@ -94,3 +94,61 @@ fdc_id,dataset,name,aliases,category,diet_type,cuisine
 169655,sr,Sugar,cheeni|sakkarai,sweeteners,vegan,
 169640,sr,Honey,shahad|then,sweeteners,veg,
 173180,sr,Whey protein powder,whey|protein powder,supplements,veg,
+172437,sr,"Toor dal (pigeon peas), cooked",toor|tuvar|arhar|arhar dal|thuvaram paruppu|kandi pappu|red gram,legumes,vegan,indian
+172427,sr,"Urad (black gram), cooked",urad|urad dal|ulundu|uzhunnu|minapa pappu|black gram,legumes,vegan,indian
+173759,sr,"Lobia (cowpeas), cooked",lobia|karamani|chawli|black-eyed peas|alasande,legumes,vegan,indian
+172429,sr,"Split peas, cooked",matar dal|split pea dal,legumes,vegan,
+174299,sr,"Soybeans, cooked (with salt)",soybean|soya bean,legumes,vegan,
+2707451,fndds,"Soya chunks, dry",soya chunks|soya granules|soy chunks|textured soy protein,legumes,vegan,indian
+173756,sr,"Chickpeas, dry",kabuli chana dry|chole dry|raw chickpeas,legumes,vegan,
+174284,sr,"Red lentils, dry",masoor dal dry|red lentils raw,legumes,vegan,
+174288,sr,Besan (chickpea flour),besan|gram flour|kadalai maavu|senaga pindi,grains,vegan,indian
+169714,sr,Rice flour,chawal ka atta|arisi maavu|biyyam pindi,grains,vegan,indian
+169759,sr,"Rice, parboiled, cooked",boiled rice|puzhungal arisi|sela rice|parboiled rice,rice,vegan,indian
+169716,sr,"Jowar (sorghum), dry",jowar|cholam|jonna|sorghum,grains,vegan,indian
+170682,sr,"Rajgira (amaranth grain), dry",rajgira|ramdana|amaranth grain,grains,vegan,indian
+168871,sr,"Millet (proso), cooked",millet|proso millet,grains,vegan,
+172023,sr,Millet flour,,grains,vegan,
+169717,sr,"Sabudana (tapioca pearls), dry",sabudana|javvarisi|saggubiyyam|tapioca pearls,grains,vegan,indian
+170169,sr,"Coconut, fresh",nariyal|thengai|tenginakai|fresh coconut|grated coconut,nuts,vegan,indian
+170170,sr,"Desiccated coconut, unsweetened",dry coconut|copra|khopra,nuts,vegan,indian
+170150,sr,Sesame seeds,til|ellu|nuvvulu,nuts,vegan,indian
+169414,sr,Flaxseeds,alsi|ali vidai|flax seeds,nuts,vegan,
+170562,sr,Sunflower seeds,,nuts,vegan,
+2707581,fndds,"Pumpkin seeds, unsalted",,nuts,vegan,
+170184,sr,"Pistachios, raw",pista,nuts,vegan,
+168165,sr,Raisins,kishmish|kismis|drakshai|ular anggur,fruits,vegan,
+174665,sr,"Figs, dried",anjeer|athi pazham,fruits,vegan,
+167763,sr,Tamarind,imli|puli|chintapandu|hunase,fruits,vegan,indian
+174687,sr,Jackfruit,kathal|palapazham|chakka|panasa,fruits,vegan,indian
+167759,sr,Chikoo (sapodilla),chikoo|chiku|sapota|sapodilla,fruits,vegan,indian
+168150,sr,Jamun (java plum),jamun|naval pazham|neredu|kala jamun fruit,fruits,vegan,indian
+169086,sr,Lychee,litchi,fruits,vegan,
+168175,sr,Custard apple,sitaphal|sharifa|seetha pazham|sugar apple,fruits,vegan,indian
+168153,sr,Kiwi,kiwifruit,fruits,vegan,
+169124,sr,Pineapple,ananas|annachi pazham,fruits,vegan,
+2709283,fndds,Strawberries,strawberry,fruits,vegan,
+169092,sr,Muskmelon (cantaloupe),kharbuja|cantaloupe|mulam pazham,fruits,vegan,
+169118,sr,Pear,nashpati|berikai,fruits,vegan,
+167747,sr,Lemon juice,nimbu|nimbu pani|elumichai|lime juice,beverages,vegan,
+168417,sr,"Drumstick leaves, cooked",moringa|murungai keerai|sahjan leaves|munagaku,vegetables,vegan,indian
+170484,sr,"Drumstick pods, cooked",drumstick|murungakkai|sahjan ki phali|munakkaya,vegetables,vegan,indian
+168394,sr,"Bitter gourd, cooked",karela|pavakkai|kakarakaya|hagalakayi,vegetables,vegan,indian
+169233,sr,"Bottle gourd, cooked",lauki|dudhi|sorakkai|anapakaya|ghia,vegetables,vegan,indian
+170475,sr,"Ash gourd, cooked",petha|poosanikai|kumbalanga|winter melon,vegetables,vegan,indian
+168415,sr,"Sponge gourd, cooked",gilki|nenua|towel gourd,vegetables,vegan,indian
+169257,sr,"Mustard greens, cooked",sarson|sarson ka saag greens|mustard leaves,vegetables,vegan,north_indian
+169202,sr,"Amaranth leaves, cooked",chaulai|thandu keerai|arai keerai|thotakura|harive,vegetables,vegan,indian
+168486,sr,"Taro root, cooked",arbi|arvi|seppankizhangu|colocasia|chamadumpa,vegetables,vegan,indian
+168216,sr,"Raw banana (plantain), boiled",vazhakkai|kachha kela|plantain|aratikaya,vegetables,vegan,indian
+168449,sr,"Pumpkin, cooked",kaddu|parangikai|bhopla,vegetables,vegan,
+169276,sr,Radish,mooli|mullangi|mulangi,vegetables,vegan,
+2709770,fndds,Beetroot,chukandar|beet,vegetables,vegan,
+169141,sr,"Green beans, cooked",french beans|beans|phali,vegetables,vegan,
+169251,sr,Mushrooms,khumb|kaalan,vegetables,vegan,
+169997,sr,Coriander leaves,dhania|hara dhaniya|kothamalli|kothimbir|cilantro,vegetables,vegan,indian
+2709800,fndds,Capsicum (green),shimla mirch|bell pepper|green pepper,vegetables,vegan,
+2709614,fndds,"Spinach, raw",palak raw|keerai raw,vegetables,vegan,
+2709777,fndds,"Cauliflower, raw",gobi raw,vegetables,vegan,
+169967,sr,"Broccoli, cooked",,vegetables,vegan,
+168833,sr,Brown sugar,,sweeteners,vegan,

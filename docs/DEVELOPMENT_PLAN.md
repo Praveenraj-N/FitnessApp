@@ -77,7 +77,7 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 ## Phase 3 — Nutrition (P0) ✅
 
 **Status (2026-09-27):**
-* **Food data:** 95 foods from USDA FoodData Central (FNDDS and SR Legacy, public domain), with 262 portions. That includes idli, dosa, sambar, dal, upma, vada, chapati, puri, paratha, naan, biryanis, curries and paneer, with Indian household measures (katori, tea cup, glass) as defaults. Provenance is recorded per row (`seeds/data/SOURCES.md`).
+* **Food data:** 153 foods from USDA FoodData Central (FNDDS and SR Legacy, public domain), with 423 portions. That includes idli, dosa, sambar, dal, upma, vada, chapati, puri, paratha, naan, biryanis, curries and paneer, plus Indian staples (toor, urad, lobia, besan, jowar, rajgira, sabudana, drumstick, karela, lauki, arbi, chikoo, jamun and more), with Indian household measures (katori, tea cup, glass) as defaults. Provenance is recorded per row (`seeds/data/SOURCES.md`).
 * **Tests:** 95 backend tests pass. They cover search (aliases, regional spellings, typos, diet filter), nutrient maths, snapshots, privacy, timezone dates, copy, saved meals, recents, analytics and the seed loader. 20 Playwright tests pass, including a phone test that relogs a recent food in 3 taps from the dashboard and axe scans of the new pages.
 
 **Deviations:**
