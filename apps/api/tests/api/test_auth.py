@@ -179,6 +179,8 @@ async def test_login_sets_httponly_cookies_and_returns_user(client: AsyncClient)
     refresh = next(c for c in set_cookies if c.startswith("ft_refresh="))
     assert "HttpOnly" in access and "SameSite=lax" in access
     assert "HttpOnly" in refresh and "Path=/api/v1/auth" in refresh
+    hint = next(c for c in set_cookies if c.startswith("ft_session="))
+    assert "Path=/" in hint and "HttpOnly" in hint
     me = await client.get(f"{API}/users/me")
     assert me.status_code == 200
     assert me.json()["data"]["user"]["email_verified"] is False
@@ -279,12 +281,15 @@ async def test_refresh_without_cookie_is_unauthenticated(client: AsyncClient) ->
     response = await client.post(f"{API}/auth/refresh")
     assert response.status_code == 401
     assert response.json()["error"]["code"] == "UNAUTHENTICATED"
+    assert any(c.startswith('ft_session=""') for c in response.headers.get_list("set-cookie"))
 
 
 async def test_logout_revokes_access_token_immediately(make_client: ClientFactory) -> None:
     client = await signed_in(make_client, "bye@example.com")
     access = client.cookies.get("ft_access") or ""
-    assert (await client.post(f"{API}/auth/logout")).status_code == 200
+    logout = await client.post(f"{API}/auth/logout")
+    assert logout.status_code == 200
+    assert any(c.startswith('ft_session=""') for c in logout.headers.get_list("set-cookie"))
 
     replay = await make_client()
     replay.cookies.set("ft_access", access)

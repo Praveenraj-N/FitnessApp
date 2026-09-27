@@ -85,11 +85,11 @@ flowchart LR
 | Layer | Choice | Notes |
 |---|---|---|
 | Web framework | Next.js (latest stable, App Router), React, TypeScript strict | Versions pinned at install time in Phase 2 |
-| Styling / UI | Tailwind CSS, shadcn/ui (Radix), Framer Motion, lucide icons | shadcn components are copied into the repo, so we own them |
+| Styling / UI | Tailwind CSS v4, shadcn/ui (Base UI flavour), Motion (formerly Framer Motion), lucide icons | shadcn components are copied into the repo, so we own them. Forms use native inputs and selects for mobile reliability. |
 | Forms | React Hook Form + Zod | Zod schemas mirror API validation for UX |
 | Server state | TanStack Query | No global client store; auth state comes from `/users/me` |
 | Charts | Recharts | Loaded lazily with `next/dynamic` |
-| API client | `openapi-typescript` types generated from FastAPI's OpenAPI, plus a thin `openapi-fetch` client | Single typed client; no scattered `fetch` calls |
+| API client | `openapi-typescript` types generated from FastAPI's OpenAPI (`pnpm gen:api`), plus a thin `openapi-fetch` client | Single typed client; ESLint forbids `fetch('/api/…')` elsewhere, and CI fails if the types drift from the API |
 | Backend | FastAPI, Pydantic v2, SQLAlchemy 2.0 (async, `asyncpg`), Alembic | |
 | Passwords | Argon2id (`argon2-cffi` via `pwdlib`) | |
 | Jobs | ARQ (async, Redis-backed) | Lighter than Celery and native async; hidden behind `JobQueue` |
@@ -132,8 +132,9 @@ fittrack-ai/                      (repo root = P:\Fitness App)
 │   │   │   │   ├── units.ts      metric/imperial conversion
 │   │   │   │   └── validation/   Zod schemas
 │   │   │   ├── hooks/            useDebounce, useWorkoutDraft, useRestTimer…
-│   │   │   └── middleware.ts     redirect unauthenticated users (UX only)
-│   │   ├── tests/                Vitest component/form tests
+│   │   │   └── proxy.ts          route gating (Next 16's replacement for middleware.ts; UX only)
+│   │   ├── e2e/                  Playwright end-to-end + axe accessibility tests
+│   │   │                         (Vitest tests sit next to the code as *.test.ts)
 │   │   └── package.json
 │   └── api/                      FastAPI backend
 │       ├── app/
@@ -168,7 +169,6 @@ fittrack-ai/                      (repo root = P:\Fitness App)
 ├── infrastructure/
 │   ├── docker/                   api.Dockerfile, web.Dockerfile
 │   └── deploy/                   render.yaml / platform configs
-├── tests/e2e/                    Playwright end-to-end suites
 ├── scripts/                      gen-api-types, seed, reset-db, dev helpers
 ├── docs/                         this documentation set
 ├── .github/workflows/ci.yml
@@ -202,6 +202,7 @@ Full detail is in [SECURITY.md](SECURITY.md#2-authentication).
 
 * **Access token:** a JWT (HS256, 15 min) holding `sub`, `role`, `sid` and `jti`, sent in the `ft_access` cookie (`HttpOnly; Secure; SameSite=Lax; Path=/`).
 * **Refresh token:** an opaque 256-bit random value in the `ft_refresh` cookie (`Path=/api/v1/auth`, 30 days). Only its SHA-256 hash is stored, in `user_sessions`. It is **rotated on every use**. Reusing a rotated token revokes the whole session family, which detects token theft.
+* **Session hint:** `ft_session` (HttpOnly, `Path=/`, no secret) is set and cleared alongside the session. The refresh cookie is scoped to `/api/v1/auth`, so page requests can't see it; `proxy.ts` uses the hint to route signed-in and signed-out visitors. The API never trusts it, and a failed refresh clears it.
 * **CSRF:** a double-submit token. The readable `ft_csrf` cookie must be echoed in the `X-CSRF-Token` header on unsafe methods. Combined with SameSite=Lax this covers the proxy setup.
 * **Email verification and password reset:** single-use random tokens, stored hashed in `auth_tokens` with an expiry (verify: 24 h, reset: 30 min). Using a token marks it used. A password reset revokes all sessions.
 * **Anti-enumeration:** `forgot-password` and `register` return the same response whether or not the email exists. Registering an existing email sends that address a "you already have an account" email instead of an error.

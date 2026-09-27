@@ -22,6 +22,7 @@ FitTrack AI stores health-adjacent personal data: body measurements, photos, die
 | Access token | JWT HS256 signed with `JWT_SECRET` (≥ 32 random bytes), 15 min. Claims: `sub`, `sid`, `role`, `jti`, `iat`, `exp`, `iss`, `aud`. Validation checks the algorithm allow-list, `iss`/`aud`, and that the session is not revoked (the `sid` check is cached briefly). |
 | Refresh token | 32 random bytes (`secrets.token_urlsafe`). Stored as SHA-256 in `user_sessions`. 30-day sliding lifetime with a 90-day absolute cap. Rotated on each refresh. Reuse of a rotated token revokes the whole `family_id` and writes an audit event. |
 | Cookies | `ft_access` and `ft_refresh` are `HttpOnly; Secure; SameSite=Lax`. The refresh cookie's path is limited to `/api/v1/auth`. The `__Host-` prefix is used in production. |
+| Session hint cookie | `ft_session=1` (HttpOnly, no secret) lets the web app's route guard see that a session probably exists. It grants nothing: every API request is authorized from the access token and a server-side session check. |
 | CSRF | Double-submit: `ft_csrf` is a readable random cookie that must match the `X-CSRF-Token` header on POST/PUT/PATCH/DELETE. The webhook route is exempt and uses its own signature. |
 | Email verification / reset tokens | 32 random bytes, stored hashed, single use, TTL 24 h / 30 min. Issuing a new reset token invalidates earlier ones. A successful reset revokes all sessions and sends a notification email. |
 | Enumeration | Register, forgot-password and resend return identical 202 responses with similar timing: a dummy hash is computed when the user doesn't exist. Login returns a generic `INVALID_CREDENTIALS`. |
@@ -43,8 +44,8 @@ FitTrack AI stores health-adjacent personal data: body measurements, photos, die
 
 * Pydantic models validate every body, query and path parameter, with strict types, length caps and numeric ranges that mirror the DB `CHECK` constraints.
 * SQLAlchemy uses bound parameters everywhere. Raw SQL is used only through `text()` with bind parameters, and is reviewed.
-* **XSS:** React escapes by default. `dangerouslySetInnerHTML` is forbidden by an ESLint rule. AI Coach markdown is rendered with a sanitising renderer (no raw HTML). CSP is set as below.
-* **Open redirect:** `?next=` redirect targets must be relative paths in an allow-list.
+* **XSS:** React escapes by default. `dangerouslySetInnerHTML` is forbidden by an ESLint rule (`react/no-danger`). AI Coach markdown is rendered with a sanitising renderer (no raw HTML). CSP is set as below.
+* **Open redirect:** `?next=` redirect targets must be same-site relative paths (`safeNextPath` rejects `//host` and `/\host`).
 
 ## 5. File uploads
 

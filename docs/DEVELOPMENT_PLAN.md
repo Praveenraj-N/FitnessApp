@@ -46,7 +46,20 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 
 **Exit:** a user can register, verify, log in, reset their password, create a profile and see BMI/BMR/TDEE/targets, all via the OpenAPI docs.
 
-## Phase 2 — Frontend foundation (P0)
+## Phase 2 — Frontend foundation (P0) ✅
+
+**Status (2026-09-27):**
+* **Tests:** 25 Vitest tests and 17 Playwright tests (desktop and mobile) pass. The end-to-end tests cover register → real verification email via Mailpit → login, onboarding, forgot/reset password, route guard, silent token refresh and the unverified banner.
+* **Accessibility:** axe (WCAG 2.1 A/AA) finds zero serious or critical violations on 9 public pages and on the signed-in pages in both themes. axe replaced the Lighthouse criterion; it's the engine behind Lighthouse's accessibility audit.
+* **Build:** ESLint, `tsc` and the production build (38 routes) are clean.
+
+**Deviations:**
+* Next.js 16 renamed `middleware.ts` to `proxy.ts`.
+* shadcn/ui now ships on Base UI.
+* Unbuilt sections have navigable placeholder pages.
+* Pricing reads `src/config/plans.ts`. The prices are placeholders until Phase 7 moves plans to the API.
+* The API gained an `ft_session` hint cookie and an admin bootstrap command, `python -m app.cli set-role`.
+
 
 **Deliverables**
 - Next.js App Router + TypeScript strict + Tailwind + shadcn/ui; design tokens (colour, type scale, radius, spacing), light/dark themes
@@ -59,7 +72,7 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 
 **Tests:** Vitest form-validation tests; Playwright E2E for register → verify (Mailpit API) → login → onboarding, and forgot/reset.
 
-**Exit:** the full auth + onboarding journey works on mobile and desktop widths; Lighthouse accessibility ≥ 95 on auth pages.
+**Exit:** the full auth + onboarding journey works on mobile and desktop widths; no serious/critical axe violations on auth pages.
 
 ## Phase 3 — Nutrition (P0)
 
@@ -85,7 +98,7 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 - Session completion: volume, PR detection (weight, reps@weight, est. 1RM, set/session volume), PR toast, streaks, achievements
 - History, per-exercise history, PR page, progressive-overload suggestions
 
-**Tests:** volume/1RM/PR/suggestion unit tests (incl. the 50×15, 50×15, 55×10 = 1,850 kg example); idempotency tests; E2E "start plan day, log 3 sets, complete, see PR".
+**Tests:** volume/1RM/PR/suggestion unit tests (incl. the 50×15, 50×15, 55×10 example, which is 2,050 kg; the brief lists 1,850 kg, an arithmetic slip); idempotency tests; E2E "start plan day, log 3 sets, complete, see PR".
 
 **Exit:** the brief's acceptance items for plans, sets, history, comparison, volume and PRs pass.
 

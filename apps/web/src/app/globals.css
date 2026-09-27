@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * FitTrack AI palette: "steel thali".
+ * Plate-steel neutrals, curry-leaf green for actions, turmeric for calories/progress,
+ * brinjal for fat, chili reserved for over-target and errors.
+ * Turmeric never carries text (≈2:1 on white); it fills rings and bars only.
+ */
+:root {
+  --plate: #f4f6f5;
+  --surface: #ffffff;
+  --steel: #d5dbda;
+  --steel-strong: #b9c2c0;
+  --ink: #16201c;
+  --ink-soft: #5b6664;
+  --leaf: #1f5135;
+  --leaf-soft: #e3eee7;
+  --turmeric: #e9a91a;
+  --turmeric-soft: #fbf0d4;
+  --brinjal: #6e4fa3;
+  --chili: #c8412b;
+
+  --background: var(--plate);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--leaf);
+  --primary-foreground: #ffffff;
+  --secondary: #e8eceb;
+  --secondary-foreground: var(--ink);
+  --muted: #e8eceb;
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--leaf-soft);
+  --accent-foreground: var(--leaf);
+  --destructive: var(--chili);
+  --border: var(--steel);
+  --input: var(--steel-strong);
+  --ring: #2f7a50;
+  --radius: 0.5rem;
+
+  --macro-protein: var(--leaf);
+  --macro-carbs: var(--turmeric);
+  --macro-fat: var(--brinjal);
+  --chart-1: var(--leaf);
+  --chart-2: var(--turmeric);
+  --chart-3: var(--brinjal);
+  --chart-4: #3f7f8c;
+  --chart-5: var(--chili);
+
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--leaf);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--leaf-soft);
+  --sidebar-accent-foreground: var(--leaf);
+  --sidebar-border: var(--steel);
+  --sidebar-ring: #2f7a50;
+}
+
+.dark {
+  --plate: #121a17;
+  --surface: #19231f;
+  --steel: #2a3631;
+  --steel-strong: #3a4842;
+  --ink: #e6ece9;
+  --ink-soft: #9aa8a3;
+  --leaf: #6fbf8e;
+  --leaf-soft: #1f3329;
+  --turmeric: #f0b429;
+  --turmeric-soft: #3a2f14;
+  --brinjal: #a58bd6;
+  --chili: #ef7a63;
+
+  --primary-foreground: #0d1a12;
+  --secondary: #222d29;
+  --muted: #222d29;
+  --ring: #6fbf8e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-plate: var(--plate);
+  --color-surface: var(--surface);
+  --color-steel: var(--steel);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-turmeric: var(--turmeric);
+  --color-turmeric-soft: var(--turmeric-soft);
+  --color-brinjal: var(--brinjal);
+  --color-chili: var(--chili);
+  --color-protein: var(--macro-protein);
+  --color-carbs: var(--macro-carbs);
+  --color-fat: var(--macro-fat);
+
+  /* Barlow for reading; Barlow Condensed for numbers and headings (weight-plate stamping). */
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
+  --font-numeric: var(--font-barlow-condensed), ui-sans-serif, sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility numeric {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

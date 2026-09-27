@@ -1,3 +1,8 @@
 packages:
   - "apps/web"
   - "packages/*"
+
+# Native build scripts pnpm may run on install (everything else is blocked).
+allowBuilds:
+  sharp: false
+  unrs-resolver: false

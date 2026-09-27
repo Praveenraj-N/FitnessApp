@@ -1,0 +1,55 @@
+"""Operator commands. Run from apps/api:
+
+    uv run python -m app.cli set-role <email> <user|admin|super_admin>
+
+Roles are never granted through the public API; this is the bootstrap path for the first admin.
+"""
+
+import argparse
+import asyncio
+import sys
+
+from app.database.session import SessionFactory, engine
+from app.models.enums import UserRole
+from app.repositories import users
+from app.services import audit_service
+from app.services.audit_service import RequestContext
+
+
+async def set_role(email: str, role: UserRole) -> str:
+    async with SessionFactory() as db:
+        user = await users.get_by_email(db, email.lower())
+        if user is None:
+            return f"No account with email {email}. Register it first, then run this again."
+        previous = user.role
+        user.role = role
+        audit_service.record(
+            db,
+            "admin.role_changed",
+            RequestContext(ip=None, user_agent="cli"),
+            actor_user_id=None,
+            target_type="user",
+            target_id=str(user.id),
+            metadata={"from": previous.value, "to": role.value, "source": "cli"},
+        )
+        await db.commit()
+        return f"{user.email}: {previous.value} -> {role.value}"
+
+
+async def _main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="python -m app.cli")
+    commands = parser.add_subparsers(dest="command", required=True)
+    role_cmd = commands.add_parser("set-role", help="Change a user's role")
+    role_cmd.add_argument("email")
+    role_cmd.add_argument("role", choices=[r.value for r in UserRole])
+    args = parser.parse_args(argv)
+
+    try:
+        print(await set_role(args.email, UserRole(args.role)))
+    finally:
+        await engine.dispose()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(asyncio.run(_main(sys.argv[1:])))

@@ -2,7 +2,7 @@
 
 An AI-powered personal fitness and nutrition platform. It combines food logging (including AI food scanning with estimated nutrition), workout logging with progressive-overload tracking, body progress tracking, and an AI coach that answers from your real data.
 
-**Status:** Phase 1 (backend foundation: auth, profile, targets) is complete. See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md).
+**Status:** Phases 1–2 are complete: the backend (auth, profile, targets) and the web app foundation (design system, auth screens, onboarding, dashboard, public pages). See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md).
 
 ## Quick start (API)
 
@@ -29,6 +29,25 @@ uv run ruff check . ; uv run ruff format --check . ; uv run mypy
 uv run alembic check             # models and migrations are in sync
 ```
 
+## Quick start (web)
+
+```powershell
+pnpm install                     # from the repo root
+cd apps/web
+pnpm dev                         # http://localhost:3000 (the API must be running on :8000)
+```
+
+Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm test:e2e`. The end-to-end run starts its own API, so stop any dev API on :8000 first. It needs PostgreSQL and Mailpit running.
+
+## Admin account
+
+Roles are never granted through the API. Register the account in the app, then promote it:
+
+```powershell
+cd apps/api
+uv run python -m app.cli set-role praveenrajlaptop777@gmail.com super_admin
+```
+
 ### Local services without Docker
 
 The primary dev machine runs portable PostgreSQL 17 and Mailpit from `P:\dev-tools`, because Docker needs hardware virtualization, which is disabled there. They don't start on boot:
@@ -43,8 +62,8 @@ Set `$env:FITTRACK_TOOLS` if the tools live somewhere else.
 
 ```
 apps/api      FastAPI backend (Python, SQLAlchemy, Alembic)
-apps/web      Next.js frontend (Phase 2)
-packages/     shared TypeScript packages (Phase 2)
+apps/web      Next.js frontend
+packages/     shared TypeScript packages (reserved; API types currently live in apps/web/src/lib/api)
 docs/         architecture and design documents
 scripts/      developer scripts
 ```

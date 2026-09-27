@@ -47,7 +47,7 @@ Copy `.env.example` to `.env` (API) and `apps/web/.env.local` (web) for local de
 
 | Variable | Required | Example | Purpose |
 |---|---|---|---|
-| `API_INTERNAL_URL` | yes | `http://localhost:8000` | Rewrite target for `/api/*` (server-side only) |
+| `API_INTERNAL_URL` | yes | `http://localhost:8000` | Rewrite target for `/api/v1/*` (server-side only). Read at **build time**, so set it before `next build`. |
 | `NEXT_PUBLIC_APP_URL` | yes | `http://localhost:3000` | Canonical URLs and metadata |
 | `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Phase 7 | | Public checkout key (not a secret) |
 | `NEXT_PUBLIC_SENTRY_DSN` | no | | Browser error reporting |

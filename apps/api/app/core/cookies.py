@@ -23,6 +23,10 @@ def csrf_cookie(settings: Settings) -> str:
     return "__Host-ft_csrf" if settings.cookie_secure else "ft_csrf"
 
 
+def session_hint_cookie(settings: Settings) -> str:
+    return "__Host-ft_session" if settings.cookie_secure else "ft_session"
+
+
 def refresh_cookie_path(settings: Settings) -> str:
     return f"{settings.api_prefix}/auth"
 
@@ -48,11 +52,26 @@ def set_session_cookies(
         secure=settings.cookie_secure,
         samesite="lax",
     )
+    # Holds no secret. The refresh cookie is scoped to the auth path, so page requests can't see
+    # it; this lets the web app's route guard know a session probably exists. The API never
+    # trusts it.
+    response.set_cookie(
+        session_hint_cookie(settings),
+        "1",
+        max_age=settings.refresh_token_ttl_days * 86400,
+        path="/",
+        httponly=True,
+        secure=settings.cookie_secure,
+        samesite="lax",
+    )
 
 
 def clear_session_cookies(response: Response, settings: Settings) -> None:
     response.delete_cookie(
         access_cookie(settings), path="/", secure=settings.cookie_secure, httponly=True
+    )
+    response.delete_cookie(
+        session_hint_cookie(settings), path="/", secure=settings.cookie_secure, httponly=True
     )
     response.delete_cookie(
         refresh_cookie(settings),

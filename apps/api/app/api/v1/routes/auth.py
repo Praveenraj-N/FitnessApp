@@ -1,4 +1,5 @@
 from fastapi import APIRouter, BackgroundTasks, Request, Response, status
+from fastapi.responses import JSONResponse
 
 from app.api.deps import AppSettings, Auth, CurrentUser, DbSession, Limiter, Mailer, ReqCtx
 from app.core.cookies import (
@@ -8,6 +9,7 @@ from app.core.cookies import (
     set_csrf_cookie,
     set_session_cookies,
 )
+from app.core.errors import AppError, error_response
 from app.core.security import generate_token
 from app.integrations.email.base import EmailMessage, EmailSender
 from app.integrations.email.service import deliver
@@ -86,10 +88,17 @@ async def refresh(
     db: DbSession,
     settings: AppSettings,
     ctx: ReqCtx,
-) -> Envelope[UserOut]:
-    issued = await auth_service.refresh(
-        db, settings, ctx, request.cookies.get(refresh_cookie(settings))
-    )
+) -> Envelope[UserOut] | JSONResponse:
+    try:
+        issued = await auth_service.refresh(
+            db, settings, ctx, request.cookies.get(refresh_cookie(settings))
+        )
+    except AppError as exc:
+        # A dead session: clear every auth cookie so the web app's route guard stops
+        # treating the browser as signed in.
+        failed = error_response(request, exc.status_code, exc.code, exc.message)
+        clear_session_cookies(failed, settings)
+        return failed
     set_session_cookies(response, settings, issued.access_token, issued.refresh_token)
     return ok(UserOut.model_validate(issued.user))
 
