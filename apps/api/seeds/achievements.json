@@ -1,0 +1,15 @@
+{
+  "_note": "metric names a counter in app/services/achievement_service.py",
+  "achievements": [
+    {"code": "first-workout", "name": "First workout", "description": "Logged your first workout.", "icon": "dumbbell", "metric": "workouts_completed", "threshold": 1},
+    {"code": "workouts-10", "name": "10 workouts", "description": "Completed 10 workouts.", "icon": "dumbbell", "metric": "workouts_completed", "threshold": 10},
+    {"code": "workouts-50", "name": "50 workouts", "description": "Completed 50 workouts.", "icon": "dumbbell", "metric": "workouts_completed", "threshold": 50},
+    {"code": "workouts-100", "name": "100 workouts", "description": "Completed 100 workouts.", "icon": "medal", "metric": "workouts_completed", "threshold": 100},
+    {"code": "first-pr", "name": "First personal record", "description": "Beat one of your own bests for the first time.", "icon": "trophy", "metric": "prs_set", "threshold": 1},
+    {"code": "prs-25", "name": "25 personal records", "description": "Beat your own bests 25 times.", "icon": "trophy", "metric": "prs_set", "threshold": 25},
+    {"code": "week-streak-4", "name": "4-week streak", "description": "Hit your weekly workout target 4 weeks in a row.", "icon": "flame", "metric": "workout_week_streak", "threshold": 4},
+    {"code": "meals-50", "name": "50 meals logged", "description": "Logged 50 food entries.", "icon": "soup", "metric": "food_entries", "threshold": 50},
+    {"code": "food-streak-7", "name": "7-day logging streak", "description": "Logged food 7 days in a row.", "icon": "flame", "metric": "food_log_streak", "threshold": 7},
+    {"code": "food-streak-30", "name": "30-day logging streak", "description": "Logged food 30 days in a row.", "icon": "flame", "metric": "food_log_streak", "threshold": 30}
+  ]
+}

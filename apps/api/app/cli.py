@@ -1,7 +1,9 @@
 """Operator commands. Run from apps/api:
 
     uv run python -m app.cli set-role <email> <user|admin|super_admin>
+    uv run python -m app.cli seed            # everything below
     uv run python -m app.cli seed-foods
+    uv run python -m app.cli seed-workouts   # exercises, plan templates, achievements
 
 Roles are never granted through the public API; this is the bootstrap path for the first admin.
 """
@@ -16,6 +18,7 @@ from app.repositories import users
 from app.services import audit_service
 from app.services.audit_service import RequestContext
 from app.services.food_seed import seed_foods
+from app.services.workout_seed import seed_workouts
 
 
 async def set_role(email: str, role: UserRole) -> str:
@@ -47,6 +50,15 @@ async def seed() -> str:
     )
 
 
+async def seed_training() -> str:
+    async with SessionFactory() as db:
+        r = await seed_workouts(db)
+    return (
+        f"Muscle groups: {r.muscle_groups}. Exercises: {r.exercises}. "
+        f"Plan templates: {r.templates}. Achievements: {r.achievements}."
+    )
+
+
 async def _main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -54,11 +66,18 @@ async def _main(argv: list[str]) -> int:
     role_cmd.add_argument("email")
     role_cmd.add_argument("role", choices=[r.value for r in UserRole])
     commands.add_parser("seed-foods", help="Load or refresh the bundled food database")
+    commands.add_parser("seed-workouts", help="Load exercises, plan templates and achievements")
+    commands.add_parser("seed", help="Load all bundled reference data")
     args = parser.parse_args(argv)
 
     try:
         if args.command == "seed-foods":
             print(await seed())
+        elif args.command == "seed-workouts":
+            print(await seed_training())
+        elif args.command == "seed":
+            print(await seed())
+            print(await seed_training())
         else:
             print(await set_role(args.email, UserRole(args.role)))
     finally:

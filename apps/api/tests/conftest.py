@@ -26,6 +26,7 @@ from app.integrations.email.base import EmailMessage
 from app.integrations.email.service import get_email_sender
 from app.main import app
 from app.services.food_seed import seed_foods
+from app.services.workout_seed import seed_workouts
 
 API = "/api/v1"
 PASSWORD = "correct-horse-battery"
@@ -45,6 +46,7 @@ def migrated_database() -> None:
 async def _seed_foods() -> None:
     async with SessionFactory() as session:
         await seed_foods(session)
+        await seed_workouts(session)
 
 
 @pytest.fixture(autouse=True)

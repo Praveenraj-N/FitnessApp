@@ -88,3 +88,63 @@ class LogSource(StrEnum):
     COPY = "copy"
     SCAN = "scan"
     MEAL_PLAN = "meal_plan"
+
+
+class BodyRegion(StrEnum):
+    UPPER = "upper"
+    LOWER = "lower"
+    CORE = "core"
+    FULL = "full"
+
+
+class Equipment(StrEnum):
+    BARBELL = "barbell"
+    DUMBBELL = "dumbbell"
+    MACHINE = "machine"
+    CABLE = "cable"
+    BODYWEIGHT = "bodyweight"
+    KETTLEBELL = "kettlebell"
+    BAND = "band"
+    SMITH_MACHINE = "smith_machine"
+    CARDIO_MACHINE = "cardio_machine"
+    OTHER = "other"
+
+
+class Difficulty(StrEnum):
+    BEGINNER = "beginner"
+    INTERMEDIATE = "intermediate"
+    ADVANCED = "advanced"
+
+
+class Mechanic(StrEnum):
+    COMPOUND = "compound"
+    ISOLATION = "isolation"
+
+
+class TrackingType(StrEnum):
+    WEIGHT_REPS = "weight_reps"
+    REPS = "reps"
+    DURATION = "duration"
+    DISTANCE_DURATION = "distance_duration"
+
+
+class SetType(StrEnum):
+    WARMUP = "warmup"
+    WORKING = "working"
+    DROP = "drop"
+    FAILURE = "failure"
+
+
+class SessionStatus(StrEnum):
+    IN_PROGRESS = "in_progress"
+    COMPLETED = "completed"
+
+
+class PRType(StrEnum):
+    MAX_WEIGHT = "max_weight"
+    EST_1RM = "est_1rm"
+    MAX_REPS = "max_reps"
+    MAX_SET_VOLUME = "max_set_volume"
+    MAX_SESSION_VOLUME = "max_session_volume"
+    MAX_DURATION = "max_duration"
+    MAX_DISTANCE = "max_distance"

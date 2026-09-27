@@ -2,7 +2,7 @@
 
 An AI-powered personal fitness and nutrition platform. It combines food logging (including AI food scanning with estimated nutrition), workout logging with progressive-overload tracking, body progress tracking, and an AI coach that answers from your real data.
 
-**Status:** Phases 1–3 are complete: auth and profile, the web app foundation, and nutrition (food database, search, food diary, saved meals, trends). See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md).
+**Status:** Phases 1–4 are complete: auth and profile, the web app foundation, nutrition (Indian-first food database, food diary, trends) and workouts (plans, live set logging, records). See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md).
 
 ## Quick start (API)
 
@@ -13,7 +13,7 @@ copy .env.example .env          # then set JWT_SECRET (see the comment in the fi
 cd apps/api
 uv sync                          # install dependencies into apps/api/.venv
 uv run alembic upgrade head      # create/upgrade the schema
-uv run python -m app.cli seed-foods   # load the food database (safe to re-run)
+uv run python -m app.cli seed    # foods, exercises, plan templates, achievements (safe to re-run)
 uv run uvicorn app.main:app --reload --port 8000
 ```
 

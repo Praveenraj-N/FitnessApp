@@ -43,6 +43,7 @@ from app.schemas.nutrition import (
     ServingOut,
     Targets,
 )
+from app.services import achievement_service, streaks
 from app.services.nutrition_math import (
     Nutrients,
     per_100_from_serving,
@@ -171,6 +172,10 @@ def _apply(log: FoodLog, food: FoodItem, serving: FoodServing | None, quantity: 
     log.fiber_g = n.fiber_g
     log.sugar_g = n.sugar_g
     log.sodium_mg = n.sodium_mg
+
+
+async def _food_achievements(db: AsyncSession, user: User) -> None:
+    await achievement_service.evaluate(db, user, achievement_service.FOOD_METRICS)
 
 
 # --- Guards -----------------------------------------------------------------------------------
@@ -340,14 +345,7 @@ async def _targets(db: AsyncSession, user: User, day: date) -> Targets | None:
 
 
 async def logging_streak(db: AsyncSession, user: User, today: date) -> int:
-    dates = set(await food_logs.logged_dates(db, user.id, today - timedelta(days=400)))
-    # A streak survives until the end of today even if today has no entries yet.
-    day = today if today in dates else today - timedelta(days=1)
-    streak = 0
-    while day in dates:
-        streak += 1
-        day -= timedelta(days=1)
-    return streak
+    return await streaks.food_logging_streak(db, user.id, today)
 
 
 async def diary(db: AsyncSession, user: User, day: date) -> DiaryOut:
@@ -384,6 +382,7 @@ async def log_food(db: AsyncSession, user: User, data: FoodLogCreate) -> FoodLog
     _apply(log, food, serving, data.quantity)
     db.add(log)
     await db.commit()
+    await _food_achievements(db, user)
     return log_out(log)
 
 
@@ -404,6 +403,7 @@ async def quick_add(db: AsyncSession, user: User, data: QuickAddCreate) -> FoodL
     )
     db.add(log)
     await db.commit()
+    await _food_achievements(db, user)
     return log_out(log)
 
 
@@ -484,6 +484,7 @@ async def copy_logs(db: AsyncSession, user: User, data: CopyRequest) -> list[Foo
     ]
     db.add_all(copies)
     await db.commit()
+    await _food_achievements(db, user)
     return [log_out(c) for c in copies]
 
 
@@ -608,6 +609,7 @@ async def log_saved_meal(
         logs.append(log)
     db.add_all(logs)
     await db.commit()
+    await _food_achievements(db, user)
     return [log_out(log) for log in logs]
 
 

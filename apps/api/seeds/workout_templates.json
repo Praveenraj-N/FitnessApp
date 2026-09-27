@@ -1,0 +1,51 @@
+{
+  "_note": "Weekly templates. weekday 0 = Monday. Days not listed are rest days. Exercises: [slug, sets, reps_min, reps_max, rest_seconds]. Duration exercises (plank) use seconds for reps.",
+  "templates": [
+    {
+      "slug": "full-body-3-day",
+      "name": "Full body, 3 days",
+      "description": "Two full-body workouts alternated on Monday, Wednesday and Friday. The best starting point if you're new to the gym or short on time.",
+      "days": [
+        {"weekday": 0, "name": "Full body A", "exercises": [["back-squat", 3, 6, 10, 150], ["barbell-bench-press", 3, 6, 10, 150], ["seated-cable-row", 3, 8, 12, 90], ["lateral-raise", 2, 12, 15, 60], ["plank", 2, 30, 60, 60]]},
+        {"weekday": 2, "name": "Full body B", "exercises": [["romanian-deadlift", 3, 8, 10, 120], ["dumbbell-shoulder-press", 3, 8, 12, 90], ["lat-pulldown", 3, 8, 12, 90], ["leg-press", 2, 10, 15, 90], ["dumbbell-curl", 2, 10, 15, 60]]},
+        {"weekday": 4, "name": "Full body A", "exercises": [["back-squat", 3, 6, 10, 150], ["barbell-bench-press", 3, 6, 10, 150], ["seated-cable-row", 3, 8, 12, 90], ["lateral-raise", 2, 12, 15, 60], ["plank", 2, 30, 60, 60]]}
+      ]
+    },
+    {
+      "slug": "upper-lower-4-day",
+      "name": "Upper/lower, 4 days",
+      "description": "Upper body and lower body twice a week each: Monday, Tuesday, Thursday and Friday.",
+      "days": [
+        {"weekday": 0, "name": "Upper A", "exercises": [["barbell-bench-press", 3, 6, 10, 150], ["barbell-row", 3, 6, 10, 120], ["dumbbell-shoulder-press", 3, 8, 12, 90], ["lat-pulldown", 3, 10, 12, 90], ["tricep-pushdown", 2, 10, 15, 60], ["dumbbell-curl", 2, 10, 15, 60]]},
+        {"weekday": 1, "name": "Lower A", "exercises": [["back-squat", 3, 6, 10, 150], ["romanian-deadlift", 3, 8, 10, 120], ["leg-press", 3, 10, 15, 90], ["lying-leg-curl", 2, 10, 15, 60], ["standing-calf-raise", 3, 10, 15, 60]]},
+        {"weekday": 3, "name": "Upper B", "exercises": [["overhead-press", 3, 6, 10, 120], ["pull-up", 3, 5, 10, 120], ["incline-dumbbell-press", 3, 8, 12, 90], ["seated-cable-row", 3, 10, 12, 90], ["lateral-raise", 3, 12, 15, 60], ["hammer-curl", 2, 10, 15, 60]]},
+        {"weekday": 4, "name": "Lower B", "exercises": [["deadlift", 3, 4, 6, 180], ["bulgarian-split-squat", 3, 8, 12, 90], ["leg-extension", 2, 12, 15, 60], ["seated-leg-curl", 2, 12, 15, 60], ["hanging-leg-raise", 3, 8, 15, 60]]}
+      ]
+    },
+    {
+      "slug": "ppl-upper-lower-5-day",
+      "name": "Push/pull/legs + upper/lower, 5 days",
+      "description": "Push, pull and legs on Monday to Wednesday, then upper and lower on Friday and Saturday.",
+      "days": [
+        {"weekday": 0, "name": "Push", "exercises": [["barbell-bench-press", 3, 6, 10, 150], ["overhead-press", 3, 6, 10, 120], ["incline-dumbbell-press", 3, 8, 12, 90], ["lateral-raise", 3, 12, 15, 60], ["tricep-pushdown", 3, 10, 15, 60]]},
+        {"weekday": 1, "name": "Pull", "exercises": [["deadlift", 3, 4, 6, 180], ["lat-pulldown", 3, 8, 12, 90], ["seated-cable-row", 3, 8, 12, 90], ["face-pull", 3, 12, 15, 60], ["barbell-curl", 3, 8, 12, 60]]},
+        {"weekday": 2, "name": "Legs", "exercises": [["back-squat", 3, 6, 10, 150], ["leg-press", 3, 10, 15, 90], ["romanian-deadlift", 3, 8, 12, 120], ["lying-leg-curl", 3, 10, 15, 60], ["standing-calf-raise", 3, 10, 15, 60]]},
+        {"weekday": 4, "name": "Upper", "exercises": [["dumbbell-bench-press", 3, 8, 12, 90], ["one-arm-dumbbell-row", 3, 8, 12, 90], ["dumbbell-shoulder-press", 3, 8, 12, 90], ["pull-up", 3, 5, 10, 120], ["hammer-curl", 2, 10, 15, 60], ["overhead-tricep-extension", 2, 10, 15, 60]]},
+        {"weekday": 5, "name": "Lower", "exercises": [["front-squat", 3, 6, 10, 150], ["hip-thrust", 3, 8, 12, 90], ["walking-lunge", 3, 10, 16, 90], ["leg-extension", 2, 12, 15, 60], ["seated-calf-raise", 3, 12, 15, 60]]}
+      ]
+    },
+    {
+      "slug": "push-pull-legs-6-day",
+      "name": "Push/pull/legs, 6 days",
+      "description": "Each muscle group twice a week, Monday to Saturday. For experienced lifters who recover well.",
+      "days": [
+        {"weekday": 0, "name": "Push A", "exercises": [["barbell-bench-press", 4, 6, 8, 150], ["overhead-press", 3, 8, 10, 120], ["incline-dumbbell-press", 3, 8, 12, 90], ["lateral-raise", 3, 12, 15, 60], ["skull-crusher", 3, 8, 12, 60]]},
+        {"weekday": 1, "name": "Pull A", "exercises": [["deadlift", 3, 4, 6, 180], ["pull-up", 3, 6, 10, 120], ["barbell-row", 3, 8, 10, 90], ["face-pull", 3, 12, 15, 60], ["barbell-curl", 3, 8, 12, 60]]},
+        {"weekday": 2, "name": "Legs A", "exercises": [["back-squat", 4, 6, 8, 150], ["romanian-deadlift", 3, 8, 10, 120], ["leg-press", 3, 10, 15, 90], ["lying-leg-curl", 3, 10, 15, 60], ["standing-calf-raise", 4, 10, 15, 60]]},
+        {"weekday": 3, "name": "Push B", "exercises": [["dumbbell-shoulder-press", 3, 8, 12, 90], ["dumbbell-bench-press", 3, 8, 12, 90], ["dips", 3, 8, 12, 90], ["cable-fly", 3, 12, 15, 60], ["tricep-pushdown", 3, 10, 15, 60]]},
+        {"weekday": 4, "name": "Pull B", "exercises": [["lat-pulldown", 3, 8, 12, 90], ["seated-cable-row", 3, 8, 12, 90], ["one-arm-dumbbell-row", 3, 10, 12, 90], ["rear-delt-fly", 3, 12, 15, 60], ["hammer-curl", 3, 10, 12, 60]]},
+        {"weekday": 5, "name": "Legs B", "exercises": [["front-squat", 3, 6, 10, 150], ["hip-thrust", 3, 8, 12, 90], ["bulgarian-split-squat", 3, 8, 12, 90], ["leg-extension", 3, 12, 15, 60], ["seated-calf-raise", 4, 12, 15, 60]]}
+      ]
+    }
+  ]
+}

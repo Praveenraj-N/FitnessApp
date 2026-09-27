@@ -246,8 +246,9 @@ export function AppShell({ user, children }: { user: Schemas["UserOut"]; childre
 }
 
 function MobileTab({ tab, pathname }: { tab: NavItem; pathname: string }) {
-  const active =
-    isActive(pathname, tab.href) || (tab.href === "/nutrition" && pathname.startsWith("/nutrition"));
+  // A tab stays highlighted anywhere in its section (e.g. Train on a live workout page).
+  const section = `/${tab.href.split("/")[1]}`;
+  const active = isActive(pathname, tab.href) || (tab.href !== "/dashboard" && pathname.startsWith(section));
   const Icon = tab.icon;
   return (
     <li>

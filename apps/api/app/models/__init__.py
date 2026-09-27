@@ -1,5 +1,6 @@
 """Importing this package registers every model on Base.metadata (used by Alembic)."""
 
+from app.models.achievements import Achievement, UserAchievement
 from app.models.audit import AuditLog
 from app.models.auth import AuthToken, UserSession
 from app.models.goal import Goal
@@ -13,19 +14,39 @@ from app.models.nutrition import (
     UserFavoriteFood,
 )
 from app.models.user import User, UserProfile
+from app.models.workouts import (
+    Exercise,
+    ExerciseSet,
+    MuscleGroup,
+    PersonalRecord,
+    WorkoutPlan,
+    WorkoutPlanDay,
+    WorkoutPlanExercise,
+    WorkoutSession,
+)
 
 __all__ = [
+    "Achievement",
     "AuditLog",
     "AuthToken",
+    "Exercise",
+    "ExerciseSet",
     "FoodCategory",
     "FoodItem",
     "FoodLog",
     "FoodServing",
     "Goal",
+    "MuscleGroup",
+    "PersonalRecord",
     "SavedMeal",
     "SavedMealItem",
     "User",
+    "UserAchievement",
     "UserFavoriteFood",
     "UserProfile",
     "UserSession",
+    "WorkoutPlan",
+    "WorkoutPlanDay",
+    "WorkoutPlanExercise",
+    "WorkoutSession",
 ]

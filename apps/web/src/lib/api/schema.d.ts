@@ -690,10 +690,358 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workouts/exercises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Exercises */
+        get: operations["search_exercises_api_v1_workouts_exercises_get"];
+        put?: never;
+        /** Create Exercise */
+        post: operations["create_exercise_api_v1_workouts_exercises_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/muscle-groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Muscle Groups */
+        get: operations["muscle_groups_api_v1_workouts_muscle_groups_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/exercises/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Exercise */
+        get: operations["get_exercise_api_v1_workouts_exercises__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/exercises/{slug}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Exercise History
+         * @description Your sessions for this exercise (newest first) with estimated 1RM, and current records.
+         */
+        get: operations["exercise_history_api_v1_workouts_exercises__slug__history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Templates */
+        get: operations["templates_api_v1_workouts_templates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Plans */
+        get: operations["list_plans_api_v1_workouts_plans_get"];
+        put?: never;
+        /**
+         * Create Plan
+         * @description An empty weekly plan, or a copy of a template (or of one of your plans) to customise.
+         */
+        post: operations["create_plan_api_v1_workouts_plans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/plans/{plan_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Plan */
+        get: operations["get_plan_api_v1_workouts_plans__plan_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Plan */
+        delete: operations["delete_plan_api_v1_workouts_plans__plan_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Plan */
+        patch: operations["update_plan_api_v1_workouts_plans__plan_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/workouts/plans/{plan_id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Activate Plan */
+        post: operations["activate_plan_api_v1_workouts_plans__plan_id__activate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/plans/{plan_id}/days/{weekday}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Day
+         * @description Replaces one weekday (0 = Monday): its name, rest-day flag and exercise list.
+         */
+        put: operations["put_day_api_v1_workouts_plans__plan_id__days__weekday__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Today
+         * @description Today's planned day with suggestions, any workout in progress, and this week's stats.
+         */
+        get: operations["today_api_v1_workouts_today_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Session */
+        post: operations["start_session_api_v1_workouts_sessions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/sessions/active": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Active Session */
+        get: operations["active_session_api_v1_workouts_sessions_active_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Session */
+        get: operations["get_session_api_v1_workouts_sessions__session_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Session */
+        delete: operations["delete_session_api_v1_workouts_sessions__session_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Session */
+        patch: operations["update_session_api_v1_workouts_sessions__session_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/workouts/sessions/{session_id}/sets/{set_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upsert Set
+         * @description Create or update a set. `set_id` comes from the client so retries are safe.
+         */
+        put: operations["upsert_set_api_v1_workouts_sessions__session_id__sets__set_id__put"];
+        post?: never;
+        /** Delete Set */
+        delete: operations["delete_set_api_v1_workouts_sessions__session_id__sets__set_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/sessions/{session_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Complete Session
+         * @description Finishes the workout: totals volume, records new personal bests, unlocks achievements.
+         */
+        post: operations["complete_session_api_v1_workouts_sessions__session_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** History */
+        get: operations["history_api_v1_workouts_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Records */
+        get: operations["records_api_v1_workouts_records_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/achievements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Achievements */
+        get: operations["achievements_api_v1_achievements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AchievementOut */
+        AchievementOut: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Icon */
+            icon: string;
+            /** Threshold */
+            threshold: number;
+            /** Progress */
+            progress: number;
+            /** Unlocked At */
+            unlocked_at: string | null;
+        };
         /**
          * ActivityLevel
          * @enum {string}
@@ -736,6 +1084,11 @@ export interface components {
             date_of_birth?: string | null;
             sex_for_calculation: components["schemas"]["SexForCalculation"];
         };
+        /**
+         * BodyRegion
+         * @enum {string}
+         */
+        BodyRegion: "upper" | "lower" | "core" | "full";
         /** CategoryOut */
         CategoryOut: {
             /**
@@ -754,6 +1107,22 @@ export interface components {
             current_password: string;
             /** New Password */
             new_password: string;
+        };
+        /** CompletionOut */
+        CompletionOut: {
+            session: components["schemas"]["WorkoutSessionOut"];
+            /** Sets Count */
+            sets_count: number;
+            /**
+             * New Records
+             * @description Bests beaten (first-time baselines excluded).
+             */
+            new_records: components["schemas"]["RecordOut"][];
+            /**
+             * Achievements
+             * @description Unlocked by this workout.
+             */
+            achievements: components["schemas"]["AchievementOut"][];
         };
         /** CopyRequest */
         CopyRequest: {
@@ -776,6 +1145,20 @@ export interface components {
         CsrfResponse: {
             /** Csrf Token */
             csrf_token: string;
+        };
+        /** CustomExerciseCreate */
+        CustomExerciseCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Primary Muscle
+             * @description Muscle group slug
+             */
+            primary_muscle: string;
+            /** @default other */
+            equipment: components["schemas"]["Equipment"];
+            /** @default weight_reps */
+            tracking_type: components["schemas"]["TrackingType"];
         };
         /**
          * CustomFoodCreate
@@ -857,6 +1240,11 @@ export interface components {
          * @enum {string}
          */
         DietType: "vegan" | "veg" | "egg" | "non_veg";
+        /**
+         * Difficulty
+         * @enum {string}
+         */
+        Difficulty: "beginner" | "intermediate" | "advanced";
         /** EmailRequest */
         EmailRequest: {
             /**
@@ -891,6 +1279,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[CompletionOut] */
+        Envelope_CompletionOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["CompletionOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[CsrfResponse] */
         Envelope_CsrfResponse_: {
             /**
@@ -912,6 +1313,45 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["DiaryOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[ExerciseHistory] */
+        Envelope_ExerciseHistory_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExerciseHistory"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[ExerciseOut] */
+        Envelope_ExerciseOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExerciseOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[ExercisePage] */
+        Envelope_ExercisePage_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ExercisePage"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -969,6 +1409,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[HistoryPage] */
+        Envelope_HistoryPage_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["HistoryPage"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[MeOut] */
         Envelope_MeOut_: {
             /**
@@ -1021,6 +1474,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[PlanOut] */
+        Envelope_PlanOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PlanOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[ProfileOut] */
         Envelope_ProfileOut_: {
             /**
@@ -1029,6 +1495,19 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["ProfileOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[RecordsOut] */
+        Envelope_RecordsOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["RecordsOut"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -1047,6 +1526,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[SetResult] */
+        Envelope_SetResult_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SetResult"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[TdeeResponse] */
         Envelope_TdeeResponse_: {
             /**
@@ -1055,6 +1547,32 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["TdeeResponse"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[TodayOut] */
+        Envelope_TodayOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TodayOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[Union[WorkoutSessionOut, NoneType]] */
+        Envelope_Union_WorkoutSessionOut__NoneType__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["WorkoutSessionOut"] | null;
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -1073,6 +1591,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[WorkoutSessionOut] */
+        Envelope_WorkoutSessionOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["WorkoutSessionOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[dict[str, str]] */
         Envelope_dict_str__str__: {
             /**
@@ -1084,6 +1615,20 @@ export interface components {
             data: {
                 [key: string]: string;
             };
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[AchievementOut]] */
+        Envelope_list_AchievementOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["AchievementOut"][];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -1145,6 +1690,34 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[list[MuscleGroupOut]] */
+        Envelope_list_MuscleGroupOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["MuscleGroupOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[PlanOut]] */
+        Envelope_list_PlanOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["PlanOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[list[RecentFood]] */
         Envelope_list_RecentFood__: {
             /**
@@ -1186,6 +1759,113 @@ export interface components {
             meta?: {
                 [key: string]: unknown;
             } | null;
+        };
+        /**
+         * Equipment
+         * @enum {string}
+         */
+        Equipment: "barbell" | "dumbbell" | "machine" | "cable" | "bodyweight" | "kettlebell" | "band" | "smith_machine" | "cardio_machine" | "other";
+        /** ExerciseBrief */
+        ExerciseBrief: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            primary_muscle: components["schemas"]["MuscleGroupOut"];
+            equipment: components["schemas"]["Equipment"];
+            tracking_type: components["schemas"]["TrackingType"];
+            /** Is Custom */
+            is_custom: boolean;
+        };
+        /** ExerciseHistory */
+        ExerciseHistory: {
+            exercise: components["schemas"]["ExerciseOut"];
+            /**
+             * Sessions
+             * @description Newest first.
+             */
+            sessions: components["schemas"]["ExerciseSessionHistory"][];
+            /**
+             * Records
+             * @description Current best of each record type.
+             */
+            records: components["schemas"]["RecordOut"][];
+        };
+        /** ExerciseOut */
+        ExerciseOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            primary_muscle: components["schemas"]["MuscleGroupOut"];
+            equipment: components["schemas"]["Equipment"];
+            tracking_type: components["schemas"]["TrackingType"];
+            /** Is Custom */
+            is_custom: boolean;
+            /** Aliases */
+            aliases: string[];
+            /** Description */
+            description: string;
+            /** Secondary Muscles */
+            secondary_muscles: components["schemas"]["MuscleGroupOut"][];
+            difficulty: components["schemas"]["Difficulty"];
+            mechanic: components["schemas"]["Mechanic"];
+            /** Instructions */
+            instructions: string[];
+            /** Safety Notes */
+            safety_notes: string | null;
+            /** Video Url */
+            video_url: string | null;
+            /** Image Url */
+            image_url: string | null;
+            /** Default Increment Kg */
+            default_increment_kg: number;
+        };
+        /** ExercisePage */
+        ExercisePage: {
+            /** Items */
+            items: components["schemas"]["ExerciseOut"][];
+            /** Total */
+            total: number;
+        };
+        /** ExerciseRecords */
+        ExerciseRecords: {
+            exercise: components["schemas"]["ExerciseBrief"];
+            /** Records */
+            records: components["schemas"]["RecordOut"][];
+        };
+        /** ExerciseSessionHistory */
+        ExerciseSessionHistory: {
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Session Date
+             * Format: date
+             */
+            session_date: string;
+            /** Sets */
+            sets: components["schemas"]["SetOut"][];
+            /** Volume Kg */
+            volume_kg: number;
+            /** Best Weight Kg */
+            best_weight_kg: number | null;
+            /** Best Reps */
+            best_reps: number | null;
+            /** Est 1Rm */
+            est_1rm: number | null;
         };
         /**
          * FitnessGoal
@@ -1406,6 +2086,13 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** HistoryPage */
+        HistoryPage: {
+            /** Items */
+            items: components["schemas"]["SessionSummary"][];
+            /** Total */
+            total: number;
+        };
         /**
          * LogSource
          * @enum {string}
@@ -1441,6 +2128,11 @@ export interface components {
          * @enum {string}
          */
         MealType: "breakfast" | "lunch" | "dinner" | "snack";
+        /**
+         * Mechanic
+         * @enum {string}
+         */
+        Mechanic: "compound" | "isolation";
         /** Message */
         Message: {
             /** Message */
@@ -1456,6 +2148,19 @@ export interface components {
             suggested_targets: components["schemas"]["TargetsOut"];
             /** Disclaimer */
             disclaimer: string;
+        };
+        /** MuscleGroupOut */
+        MuscleGroupOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            region: components["schemas"]["BodyRegion"];
         };
         /** NutrientTotals */
         NutrientTotals: {
@@ -1530,6 +2235,151 @@ export interface components {
             macro_split: {
                 [key: string]: number;
             };
+        };
+        /**
+         * PRType
+         * @enum {string}
+         */
+        PRType: "max_weight" | "est_1rm" | "max_reps" | "max_set_volume" | "max_session_volume" | "max_duration" | "max_distance";
+        /** PlanCreate */
+        PlanCreate: {
+            /**
+             * Template Id
+             * @description Copy this template.
+             */
+            template_id?: string | null;
+            /** Name */
+            name?: string | null;
+            /**
+             * Activate
+             * @default true
+             */
+            activate: boolean;
+        };
+        /** PlanDayIn */
+        PlanDayIn: {
+            /** Name */
+            name: string;
+            /**
+             * Is Rest Day
+             * @default false
+             */
+            is_rest_day: boolean;
+            /** Exercises */
+            exercises?: components["schemas"]["PlanExerciseIn"][];
+        };
+        /** PlanDayOut */
+        PlanDayOut: {
+            /**
+             * Id
+             * @description Null for rest days a template doesn't store.
+             */
+            id: string | null;
+            /**
+             * Weekday
+             * @description 0 = Monday ... 6 = Sunday
+             */
+            weekday: number;
+            /** Name */
+            name: string;
+            /** Is Rest Day */
+            is_rest_day: boolean;
+            /** Exercises */
+            exercises: components["schemas"]["PlanExerciseOut"][];
+        };
+        /** PlanExerciseIn */
+        PlanExerciseIn: {
+            /**
+             * Exercise Id
+             * Format: uuid
+             */
+            exercise_id: string;
+            /**
+             * Target Sets
+             * @default 3
+             */
+            target_sets: number;
+            /**
+             * Target Reps Min
+             * @default 8
+             */
+            target_reps_min: number;
+            /**
+             * Target Reps Max
+             * @default 12
+             */
+            target_reps_max: number;
+            /**
+             * Rest Seconds
+             * @default 90
+             */
+            rest_seconds: number;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** PlanExerciseOut */
+        PlanExerciseOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            exercise: components["schemas"]["ExerciseBrief"];
+            /** Target Sets */
+            target_sets: number;
+            /** Target Reps Min */
+            target_reps_min: number;
+            /** Target Reps Max */
+            target_reps_max: number;
+            /** Rest Seconds */
+            rest_seconds: number;
+            /** Notes */
+            notes: string | null;
+        };
+        /** PlanOut */
+        PlanOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Is Template */
+            is_template: boolean;
+            /** Is Active */
+            is_active: boolean;
+            /** Training Days */
+            training_days: number;
+            /**
+             * Days
+             * @description Always 7 days, Monday first.
+             */
+            days: components["schemas"]["PlanDayOut"][];
+        };
+        /** PlanUpdate */
+        PlanUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Description */
+            description?: string | null;
+        };
+        /** PreviousPerformance */
+        PreviousPerformance: {
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Session Date
+             * Format: date
+             */
+            session_date: string;
+            /** Sets */
+            sets: components["schemas"]["SetOut"][];
         };
         /** ProfileIn */
         ProfileIn: {
@@ -1636,6 +2486,45 @@ export interface components {
             last_logged_at: string;
             /** Times Logged */
             times_logged: number;
+        };
+        /** RecordOut */
+        RecordOut: {
+            /**
+             * Exercise Id
+             * Format: uuid
+             */
+            exercise_id: string;
+            /** Exercise Name */
+            exercise_name: string;
+            record_type: components["schemas"]["PRType"];
+            /** Value */
+            value: number;
+            /** Previous Value */
+            previous_value: number | null;
+            /** Weight Kg */
+            weight_kg: number | null;
+            /** Reps */
+            reps: number | null;
+            /**
+             * Achieved At
+             * Format: date-time
+             */
+            achieved_at: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+        };
+        /** RecordsOut */
+        RecordsOut: {
+            /** Exercises */
+            exercises: components["schemas"]["ExerciseRecords"][];
+            /**
+             * Timeline
+             * @description Recent records beaten, newest first.
+             */
+            timeline: components["schemas"]["RecordOut"][];
         };
         /** RegisterRequest */
         RegisterRequest: {
@@ -1765,6 +2654,15 @@ export interface components {
             /** Is Default */
             is_default: boolean;
         };
+        /** SessionExercise */
+        SessionExercise: {
+            exercise: components["schemas"]["ExerciseBrief"];
+            target: components["schemas"]["Target"] | null;
+            previous: components["schemas"]["PreviousPerformance"] | null;
+            suggestion: components["schemas"]["SuggestionOut"];
+            /** Sets */
+            sets: components["schemas"]["SetOut"][];
+        };
         /** SessionOut */
         SessionOut: {
             /**
@@ -1784,11 +2682,163 @@ export interface components {
             /** Current */
             current: boolean;
         };
+        /** SessionStart */
+        SessionStart: {
+            /**
+             * Client Id
+             * Format: uuid
+             * @description Generated by the client; retries return the same session.
+             */
+            client_id: string;
+            /** Plan Day Id */
+            plan_day_id?: string | null;
+            /** Name */
+            name?: string | null;
+        };
+        /**
+         * SessionStatus
+         * @enum {string}
+         */
+        SessionStatus: "in_progress" | "completed";
+        /** SessionSummary */
+        SessionSummary: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            status: components["schemas"]["SessionStatus"];
+            /**
+             * Session Date
+             * Format: date
+             */
+            session_date: string;
+            /** Duration Seconds */
+            duration_seconds: number | null;
+            /** Total Volume Kg */
+            total_volume_kg: number | null;
+            /** Sets Count */
+            sets_count: number;
+            /** Exercise Names */
+            exercise_names: string[];
+            /** Records Count */
+            records_count: number;
+        };
+        /** SessionUpdate */
+        SessionUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /** Exercise Ids */
+            exercise_ids?: string[] | null;
+        };
+        /** SetOut */
+        SetOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Exercise Id
+             * Format: uuid
+             */
+            exercise_id: string;
+            /** Set Number */
+            set_number: number;
+            set_type: components["schemas"]["SetType"];
+            /** Weight Kg */
+            weight_kg: number | null;
+            /** Reps */
+            reps: number | null;
+            /** Duration Seconds */
+            duration_seconds: number | null;
+            /** Distance M */
+            distance_m: number | null;
+            /** Rpe */
+            rpe: number | null;
+            /** Notes */
+            notes: string | null;
+            /**
+             * Completed At
+             * Format: date-time
+             */
+            completed_at: string;
+        };
+        /** SetResult */
+        SetResult: {
+            set: components["schemas"]["SetOut"];
+            /**
+             * Beats
+             * @description Records this set would beat, based on past sessions.
+             */
+            beats: components["schemas"]["PRType"][];
+        };
+        /**
+         * SetType
+         * @enum {string}
+         */
+        SetType: "warmup" | "working" | "drop" | "failure";
+        /** SetUpsert */
+        SetUpsert: {
+            /**
+             * Exercise Id
+             * Format: uuid
+             */
+            exercise_id: string;
+            /** Set Number */
+            set_number: number;
+            /** @default working */
+            set_type: components["schemas"]["SetType"];
+            /** Weight Kg */
+            weight_kg?: number | string | null;
+            /** Reps */
+            reps?: number | null;
+            /** Duration Seconds */
+            duration_seconds?: number | null;
+            /** Distance M */
+            distance_m?: number | string | null;
+            /** Rpe */
+            rpe?: number | string | null;
+            /** Notes */
+            notes?: string | null;
+        };
         /**
          * SexForCalculation
          * @enum {string}
          */
         SexForCalculation: "male" | "female" | "unspecified";
+        /**
+         * SuggestionKind
+         * @enum {string}
+         */
+        SuggestionKind: "first_time" | "increase" | "add_reps" | "hold" | "not_applicable";
+        /** SuggestionOut */
+        SuggestionOut: {
+            kind: components["schemas"]["SuggestionKind"];
+            /** Weight Kg */
+            weight_kg: number | null;
+            /** Reps Min */
+            reps_min: number;
+            /** Reps Max */
+            reps_max: number;
+            /** Message */
+            message: string;
+        };
+        /** Target */
+        Target: {
+            /** Sets */
+            sets: number;
+            /** Reps Min */
+            reps_min: number;
+            /** Reps Max */
+            reps_max: number;
+            /** Rest Seconds */
+            rest_seconds: number;
+        };
         /** Targets */
         Targets: {
             /** Calories */
@@ -1860,11 +2910,39 @@ export interface components {
             /** Disclaimer */
             disclaimer: string;
         };
+        /** TodayOut */
+        TodayOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Weekday */
+            weekday: number;
+            plan: components["schemas"]["PlanOut"] | null;
+            day: components["schemas"]["PlanDayOut"] | null;
+            /**
+             * Exercises
+             * @description Today's planned exercises with suggestions.
+             */
+            exercises: components["schemas"]["SessionExercise"][];
+            active_session: components["schemas"]["SessionSummary"] | null;
+            /** Completed Today */
+            completed_today: components["schemas"]["SessionSummary"][];
+            week: components["schemas"]["WeekStats"];
+            /** Recent Records */
+            recent_records: components["schemas"]["RecordOut"][];
+        };
         /** TokenRequest */
         TokenRequest: {
             /** Token */
             token: string;
         };
+        /**
+         * TrackingType
+         * @enum {string}
+         */
+        TrackingType: "weight_reps" | "reps" | "duration" | "distance_duration";
         /**
          * UnitSystem
          * @enum {string}
@@ -1919,6 +2997,61 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** WeekStats */
+        WeekStats: {
+            /** Completed */
+            completed: number;
+            /** Target */
+            target: number;
+            /**
+             * Streak Weeks
+             * @description Weeks in a row that met the weekly target.
+             */
+            streak_weeks: number;
+        };
+        /** WorkoutSessionOut */
+        WorkoutSessionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Client Id
+             * Format: uuid
+             */
+            client_id: string;
+            /** Name */
+            name: string;
+            status: components["schemas"]["SessionStatus"];
+            /**
+             * Session Date
+             * Format: date
+             */
+            session_date: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Ended At */
+            ended_at: string | null;
+            /** Duration Seconds */
+            duration_seconds: number | null;
+            /** Total Volume Kg */
+            total_volume_kg: number | null;
+            /** Notes */
+            notes: string | null;
+            /** Plan Day Id */
+            plan_day_id: string | null;
+            /** Exercises */
+            exercises: components["schemas"]["SessionExercise"][];
+            /**
+             * Records
+             * @description Records set in this session (completed only).
+             */
+            records: components["schemas"]["RecordOut"][];
         };
     };
     responses: never;
@@ -3249,6 +4382,738 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_exercises_api_v1_workouts_exercises_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                /** @description Muscle group slug */
+                muscle?: string | null;
+                equipment?: components["schemas"]["Equipment"] | null;
+                difficulty?: components["schemas"]["Difficulty"] | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ExercisePage_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_exercise_api_v1_workouts_exercises_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CustomExerciseCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ExerciseOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    muscle_groups_api_v1_workouts_muscle_groups_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_MuscleGroupOut__"];
+                };
+            };
+        };
+    };
+    get_exercise_api_v1_workouts_exercises__slug__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ExerciseOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    exercise_history_api_v1_workouts_exercises__slug__history_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ExerciseHistory_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    templates_api_v1_workouts_templates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_PlanOut__"];
+                };
+            };
+        };
+    };
+    list_plans_api_v1_workouts_plans_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_PlanOut__"];
+                };
+            };
+        };
+    };
+    create_plan_api_v1_workouts_plans_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PlanOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_plan_api_v1_workouts_plans__plan_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PlanOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_plan_api_v1_workouts_plans__plan_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_plan_api_v1_workouts_plans__plan_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PlanOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    activate_plan_api_v1_workouts_plans__plan_id__activate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PlanOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_day_api_v1_workouts_plans__plan_id__days__weekday__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+                weekday: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanDayIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PlanOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    today_api_v1_workouts_today_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_TodayOut_"];
+                };
+            };
+        };
+    };
+    start_session_api_v1_workouts_sessions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionStart"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_WorkoutSessionOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    active_session_api_v1_workouts_sessions_active_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Union_WorkoutSessionOut__NoneType__"];
+                };
+            };
+        };
+    };
+    get_session_api_v1_workouts_sessions__session_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_WorkoutSessionOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_session_api_v1_workouts_sessions__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_session_api_v1_workouts_sessions__session_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_WorkoutSessionOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upsert_set_api_v1_workouts_sessions__session_id__sets__set_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+                set_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetUpsert"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SetResult_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_set_api_v1_workouts_sessions__session_id__sets__set_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+                set_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complete_session_api_v1_workouts_sessions__session_id__complete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CompletionOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    history_api_v1_workouts_history_get: {
+        parameters: {
+            query?: {
+                exercise_id?: string | null;
+                muscle?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_HistoryPage_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    records_api_v1_workouts_records_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_RecordsOut_"];
+                };
+            };
+        };
+    };
+    achievements_api_v1_achievements_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_AchievementOut__"];
                 };
             };
         };

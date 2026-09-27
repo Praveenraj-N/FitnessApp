@@ -1,15 +1,17 @@
 "use client";
 
-import { Dumbbell, Flame, Lightbulb, Soup, Trophy } from "lucide-react";
+import { Coffee, Dumbbell, Flame, Lightbulb, Play, Soup, Trophy } from "lucide-react";
 import Link from "next/link";
 
 import { NutritionSummary } from "@/components/nutrition/nutrition-summary";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/states";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { errorMessage } from "@/lib/api/client";
 import { useDiary } from "@/lib/api/nutrition";
 import { useMe, useMetrics } from "@/lib/api/queries";
+import { PR_LABELS, recordValue, useToday, WEEKDAYS } from "@/lib/api/workouts";
+import { useStartWorkout } from "@/lib/workouts/use-start-workout";
 import { hourIn, todayIn } from "@/lib/dates";
 import { mealForHour, mealLabel, type MealType } from "@/lib/meals";
 import { formatWeight, type UnitSystem } from "@/lib/units";
@@ -28,6 +30,7 @@ export default function DashboardPage() {
   const timezone = me.data?.profile?.timezone ?? "Asia/Kolkata";
   const today = me.data ? todayIn(timezone) : null;
   const diary = useDiary(today);
+  const workouts = useToday();
 
   if (me.isPending) return <PageSkeleton label="Loading your dashboard" />;
   if (me.error) return <ErrorState message={errorMessage(me.error)} onRetry={() => me.refetch()} />;
@@ -131,17 +134,7 @@ export default function DashboardPage() {
           )}
         </section>
 
-        <section aria-labelledby="workout-heading" className="rounded-xl border bg-card p-5">
-          <h2 id="workout-heading" className="mb-3 text-2xl">
-            Today&apos;s workout
-          </h2>
-          <EmptyState
-            icon={Dumbbell}
-            title="No workout plan yet"
-            description={`You said you train ${profile?.workout_days_per_week ?? 3} days a week. Pick a split and today's session appears here.`}
-            action={{ label: "Choose a plan", href: "/workouts/plans" }}
-          />
-        </section>
+        <TodayWorkoutCard />
 
         <section aria-labelledby="body-heading" className="rounded-xl border bg-card p-5">
           <h2 id="body-heading" className="mb-3 text-2xl">
@@ -187,14 +180,37 @@ export default function DashboardPage() {
             </li>
             <li className="flex items-center gap-3">
               <Dumbbell className="size-5 text-primary" aria-hidden />
-              <span className="text-muted-foreground">
-                Workout streaks start with your first logged workout.
+              <span>
+                <span className="numeric text-xl">{workouts.data?.week.completed ?? 0}</span> of{" "}
+                {workouts.data?.week.target ?? profile?.workout_days_per_week ?? 3} workouts this week
+                {workouts.data && workouts.data.week.streak_weeks > 0
+                  ? `, ${workouts.data.week.streak_weeks}-week streak`
+                  : ""}
               </span>
             </li>
-            <li className="flex items-center gap-3">
-              <Trophy className="size-5 text-brinjal" aria-hidden />
-              <span className="text-muted-foreground">Personal records appear after your first workout.</span>
-            </li>
+            {workouts.data?.recent_records.length ? (
+              workouts.data.recent_records.map((r) => (
+                <li
+                  key={`${r.session_id}-${r.exercise_id}-${r.record_type}`}
+                  className="flex items-center gap-3"
+                >
+                  <Trophy className="size-5 shrink-0 text-brinjal" aria-hidden />
+                  <span>
+                    <span className="font-semibold">{r.exercise_name}</span>{" "}
+                    <span className="text-sm text-muted-foreground">
+                      {PR_LABELS[r.record_type].toLowerCase()}: {recordValue(r)}
+                    </span>
+                  </span>
+                </li>
+              ))
+            ) : (
+              <li className="flex items-center gap-3">
+                <Trophy className="size-5 text-brinjal" aria-hidden />
+                <span className="text-muted-foreground">
+                  Personal records appear when you beat a best from an earlier workout.
+                </span>
+              </li>
+            )}
           </ul>
         </section>
       </div>
@@ -214,5 +230,72 @@ export default function DashboardPage() {
         </p>
       </section>
     </div>
+  );
+}
+
+function TodayWorkoutCard() {
+  const today = useToday();
+  const start = useStartWorkout();
+  const t = today.data;
+  const trainingDay = t?.day && !t.day.is_rest_day && t.day.exercises.length > 0;
+
+  return (
+    <section aria-labelledby="workout-heading" className="rounded-xl border bg-card p-5">
+      <h2 id="workout-heading" className="mb-3 text-2xl">
+        Today&apos;s workout
+      </h2>
+      {today.isPending ? (
+        <Skeleton className="h-24" />
+      ) : !t ? (
+        <p className="text-sm text-muted-foreground">Your workout didn&apos;t load.</p>
+      ) : t.active_session ? (
+        <div className="grid gap-3">
+          <p>
+            <span className="font-semibold">{t.active_session.name}</span> is in progress with{" "}
+            {t.active_session.sets_count} sets logged.
+          </p>
+          <Link
+            href={`/workouts/session/${t.active_session.id}`}
+            className={cn(buttonVariants(), "justify-self-start")}
+          >
+            Resume workout
+          </Link>
+        </div>
+      ) : !t.plan ? (
+        <EmptyState
+          icon={Dumbbell}
+          title="No workout plan yet"
+          description="Pick a weekly split and today's session appears here, with suggested weights."
+          action={{ label: "Choose a plan", href: "/workouts/plans" }}
+        />
+      ) : trainingDay ? (
+        <div className="grid gap-3">
+          <p>
+            <span className="font-semibold">{t.day!.name}</span>{" "}
+            <span className="text-sm text-muted-foreground">
+              {t.day!.exercises.map((e) => e.exercise.name).join(", ")}
+            </span>
+          </p>
+          {t.completed_today.length > 0 ? (
+            <p className="text-sm text-primary">Done for today. Nice work.</p>
+          ) : (
+            <Button
+              className="justify-self-start"
+              onClick={() => start.mutate({ planDayId: t.day!.id })}
+              disabled={start.isPending}
+            >
+              <Play aria-hidden /> Start workout
+            </Button>
+          )}
+        </div>
+      ) : (
+        <EmptyState
+          icon={Coffee}
+          title={`Rest day (${WEEKDAYS[t.weekday]})`}
+          description="Recovery is part of training. You can still start a workout from your plan."
+          action={{ label: "See today's options", href: "/workouts/today" }}
+        />
+      )}
+    </section>
   );
 }

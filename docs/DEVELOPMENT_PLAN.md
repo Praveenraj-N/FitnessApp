@@ -97,7 +97,25 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 
 **Exit:** a common food can be logged in ≤ 3 taps from the dashboard; totals match the entries.
 
-## Phase 4 — Workouts (P0)
+## Phase 4 — Workouts (P0) ✅
+
+**Status (2026-09-27):**
+* **Seed data:** 57 exercises (including Surya namaskar) with instructions and safety notes; 3, 4, 5 and 6-day weekly templates; 10 achievements.
+* **Live logger:**
+  * Rows are pre-filled from last time and the suggested progression.
+  * Tick to log. A set needs its weight and reps before it can be ticked.
+  * An automatic rest timer vibrates, beeps and sends a notification when in the background.
+  * A PR badge appears when a set beats an earlier best.
+  * A local draft plus retries keep sets through a lost connection, verified by an offline test; leaving the page with unsaved sets triggers a warning.
+* **After finishing:** volume, 🏆 records and achievements. There are also history, records, exercise detail with an estimated 1RM trend, and real dashboard data.
+* **Tests:** 134 backend tests pass (including your leg-press example: 2,050 kg), plus 23 Playwright tests including a set logged offline.
+
+**Deviations:**
+* Plans are weekly (weekday-based) rather than a rotation.
+* Workout streaks count weeks that meet the weekly target, since rest days are part of training.
+* Sets are drafted in localStorage rather than IndexedDB.
+* Achievements arrived in Phase 4 (planned for later).
+
 
 **Deliverables**
 - Migration: muscle groups, exercises, plans/days/exercises, sessions, sets, PRs, streaks, achievements
@@ -107,7 +125,7 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 - Session completion: volume, PR detection (weight, reps@weight, est. 1RM, set/session volume), PR toast, streaks, achievements
 - History, per-exercise history, PR page, progressive-overload suggestions
 
-**Tests:** volume/1RM/PR/suggestion unit tests (incl. the 50×15, 50×15, 55×10 example, which is 2,050 kg; the brief lists 1,850 kg, an arithmetic slip); idempotency tests; E2E "start plan day, log 3 sets, complete, see PR".
+**Tests:** volume, 1RM, PR and suggestion unit tests (including the 50×15, 50×15, 55×10 example, which is 2,050 kg; the brief lists 1,850 kg, an arithmetic slip); idempotency tests; E2E "start plan day, log 3 sets, complete, see PR".
 
 **Exit:** the brief's acceptance items for plans, sets, history, comparison, volume and PRs pass.
 
