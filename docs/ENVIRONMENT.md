@@ -40,6 +40,7 @@ Copy `.env.example` to `.env` (API) and `apps/web/.env.local` (web) for local de
 | `UPLOAD_MAX_BYTES` | no | `10485760` | Largest accepted photo upload (10 MB) |
 | `AI_VISION_PROVIDER` / `AI_LLM_PROVIDER` | yes | `mock` \| `anthropic` | |
 | `ANTHROPIC_API_KEY` | if anthropic | | AI provider key |
+| `ANTHROPIC_WORKSPACE_ID` | if the key has no workspace | `wrkspc_…` | Sent as the `anthropic-workspace-id` header. Not needed for keys created inside a workspace. |
 | `AI_VISION_MODEL` / `AI_COACH_MODEL` | no | `claude-opus-5` / `claude-opus-5` | Change models without a code change |
 | `AI_VISION_EFFORT` / `AI_COACH_EFFORT` | no | `medium` / `high` | Model effort level; lower is faster and cheaper |
 | `AI_VISION_TIMEOUT_S` / `AI_COACH_TURN_TIMEOUT_S` | no | `30` / `60` | Per scan call; per coach turn (all tool rounds) |

@@ -101,6 +101,8 @@ class Settings(BaseSettings):
     ai_vision_provider: AIProvider = AIProvider.MOCK
     ai_llm_provider: AIProvider = AIProvider.MOCK
     anthropic_api_key: str = ""
+    # Only for API keys that aren't scoped to a workspace (the API then asks for this header).
+    anthropic_workspace_id: str = ""
     ai_vision_model: str = "claude-opus-5"
     ai_coach_model: str = "claude-opus-5"
     # Food recognition is a perception task; "medium" keeps a scan well inside its timeout.

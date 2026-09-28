@@ -15,7 +15,16 @@ from app.core.config import AIProvider, get_settings
 
 @lru_cache
 def _anthropic_client() -> anthropic.AsyncAnthropic:
-    return anthropic.AsyncAnthropic(api_key=get_settings().anthropic_api_key, max_retries=2)
+    settings = get_settings()
+    # Keys created outside a workspace must name one on every request.
+    headers = (
+        {"anthropic-workspace-id": settings.anthropic_workspace_id}
+        if settings.anthropic_workspace_id
+        else None
+    )
+    return anthropic.AsyncAnthropic(
+        api_key=settings.anthropic_api_key, max_retries=2, default_headers=headers
+    )
 
 
 @lru_cache
