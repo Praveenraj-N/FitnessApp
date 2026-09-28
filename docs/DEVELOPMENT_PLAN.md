@@ -198,7 +198,33 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 
 **Tests:** see AI_ARCHITECTURE §7; cross-user tool isolation; safety case suite; E2E scan (mock) → edit → confirm → diary.
 
-## Phase 7 — Premium (P2)
+## Phase 7 — Premium (P2) ✅
+
+**Status (2026-09-28):**
+* **Billing:**
+  * Tables: `plans` (seeded from `seeds/plans.yaml`, with placeholder prices of ₹199 a month and ₹1,499 a year), `subscriptions`, `payments`, `payment_events` and `invoices` (payment receipts).
+  * A `PaymentProvider` Protocol with two adapters: Razorpay over its REST API (contract-tested with a mock transport), and a Razorpay simulator. The simulator signs its own checkout results and webhooks, so the real HMAC checks, parser and state machine run in development and tests.
+  * Checkout → verify (moves the subscription to `pending`, with "Activating…" in the UI) → webhook (the only thing that grants Premium) → receipt PDF.
+  * Cancel at period end. Daily `reconcile-subscriptions` expires abandoned checkouts and re-checks active subscriptions that are past their period.
+* **Entitlements:**
+  * Server-side `require_entitlement` guards meal photo scanning, FitCoach, training analytics, nutrition trends beyond 14 days, meal plans and reports.
+  * Admins get every feature so they can support users.
+  * The UI shows upsells instead of failing.
+* **Meal plans:**
+  * 5 Indian plans: South Indian vegetarian (free to view), North Indian vegetarian high-protein, eggetarian lighter plate, non-vegetarian muscle gain, and vegan.
+  * Built only from database foods and serving labels. Calories are computed by the loader, never typed in; it refuses unknown foods.
+  * Follow a plan, swap a food, and log a planned meal to the diary.
+* **Reports:** weekly or monthly, as PDF or CSV (nutrition by day against targets, workouts and volume, records, weigh-ins), generated in the background.
+* **Pages:** premium page (live prices, test checkout dialog), Settings → Billing (plan, cancel, payments, receipts), meal plans list, detail and today's plan, Progress → Reports. The marketing pricing pages now read `/billing/plans`.
+* **Tests:** 229 backend tests pass, including webhook signature, duplicate, out-of-order and terminal-state cases, cancel, halted renewal, reconciliation, and a regression test for a webhook-vs-verify race found by E2E. 34 Vitest tests and 29 Playwright tests pass; Playwright covers the full test-mode purchase, receipt, meal plan logging, report download and cancel.
+
+**Deviations:**
+* The free tier is "no active subscription" rather than a `free` row in `plans`.
+* Receipts are payment receipts, not GST tax invoices; a tax invoice needs the business's GSTIN and address.
+* Premium meal plans can't be previewed without Premium (the free plan shows the format).
+* Razorpay checkout in live or test mode hasn't been exercised against Razorpay itself; that needs the owner's Razorpay test keys and plan IDs (manual check in the plan).
+* No LLM-phrased weekly summary yet; reports are built only from logged data.
+
 
 **Deliverables**
 - `plans`, `subscriptions`, `payments`, `payment_events`, `invoices` migrations; plan seeds

@@ -4,7 +4,16 @@ from app.models.achievements import Achievement, UserAchievement
 from app.models.ai import AIConversation, AIMessage, AIUsageEvent, FoodScan, FoodScanItem
 from app.models.audit import AuditLog
 from app.models.auth import AuthToken, UserSession
+from app.models.billing import Invoice, Payment, PaymentEvent, Plan, Subscription
 from app.models.goal import Goal
+from app.models.meal_plans import (
+    MealPlan,
+    MealPlanDay,
+    MealPlanItem,
+    Report,
+    UserMealPlan,
+    UserMealPlanSubstitution,
+)
 from app.models.nutrition import (
     FoodCategory,
     FoodItem,
@@ -44,14 +53,25 @@ __all__ = [
     "FoodScanItem",
     "FoodServing",
     "Goal",
+    "Invoice",
+    "MealPlan",
+    "MealPlanDay",
+    "MealPlanItem",
     "MuscleGroup",
+    "Payment",
+    "PaymentEvent",
     "PersonalRecord",
+    "Plan",
     "ProgressPhoto",
+    "Report",
     "SavedMeal",
     "SavedMealItem",
+    "Subscription",
     "User",
     "UserAchievement",
     "UserFavoriteFood",
+    "UserMealPlan",
+    "UserMealPlanSubstitution",
     "UserProfile",
     "UserSession",
     "WorkoutPlan",

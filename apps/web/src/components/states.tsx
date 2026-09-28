@@ -47,7 +47,7 @@ export function ErrorState({
 }) {
   return (
     <div role="alert" className="grid gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-4">
-      <p className="font-semibold text-destructive">{title}</p>
+      <p className="font-semibold">{title}</p>
       <p className="text-sm">{message}</p>
       {onRetry && (
         <button

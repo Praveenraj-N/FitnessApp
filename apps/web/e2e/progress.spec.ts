@@ -58,7 +58,8 @@ test("log weigh-ins and measurements, see the trend", async ({ page }) => {
 
   await page.goto("/progress/analytics");
   await expect(page.getByRole("heading", { name: "Body" })).toBeVisible();
-  await expect(page.getByText("No workouts in this period")).toBeVisible();
+  // Training trends are Premium; free accounts see what they'd get.
+  await expect(page.getByRole("heading", { name: "Training trends with Premium" })).toBeVisible();
   await noSeriousA11yViolations(page);
 });
 

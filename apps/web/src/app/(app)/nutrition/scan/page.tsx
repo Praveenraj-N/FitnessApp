@@ -8,6 +8,7 @@ import { toast } from "sonner";
 
 import { NativeSelect } from "@/components/forms/field";
 import { PageHeader } from "@/components/layout/page-header";
+import { PremiumGate } from "@/components/premium/premium-gate";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { PrivateImage } from "@/components/progress/private-image";
 import { ScanReview } from "@/components/scan/scan-review";
@@ -57,15 +58,21 @@ function ScanFlow() {
       )}
 
       {!scanId ? (
-        <Capture
-          remaining={quota?.remaining}
-          limit={quota?.daily_limit}
-          needsVerification={status.data?.requires_verified_email ?? false}
-          onStarted={(id, url) => {
-            setPreview(url);
-            router.replace(`/nutrition/scan?id=${id}`);
-          }}
-        />
+        <PremiumGate
+          feature="ai_food_scan"
+          title="Scan your plate with Premium"
+          description="Photograph a meal and FitTrack finds the foods and portions for you to check. Nutrition still comes from the food database, and nothing is saved until you confirm."
+        >
+          <Capture
+            remaining={quota?.remaining}
+            limit={quota?.daily_limit}
+            needsVerification={status.data?.requires_verified_email ?? false}
+            onStarted={(id, url) => {
+              setPreview(url);
+              router.replace(`/nutrition/scan?id=${id}`);
+            }}
+          />
+        </PremiumGate>
       ) : scan.isPending ? (
         <PageSkeleton label="Loading scan" />
       ) : scan.error ? (

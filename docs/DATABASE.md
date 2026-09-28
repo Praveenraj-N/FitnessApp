@@ -539,7 +539,7 @@ erDiagram
     }
     plans {
         uuid id PK
-        text code UK "free, premium_monthly, premium_yearly"
+        text code UK "premium_monthly, premium_yearly (free = no subscription)"
         text name
         integer price_minor
         char currency
@@ -559,7 +559,8 @@ erDiagram
         timestamptz current_period_end
         boolean cancel_at_period_end
         timestamptz cancelled_at
-        timestamptz last_event_at
+        timestamptz checkout_verified_at
+        timestamptz last_event_at "newest applied provider event"
     }
     payments {
         uuid id PK
@@ -589,22 +590,25 @@ erDiagram
         uuid user_id FK
         uuid subscription_id FK
         uuid payment_id FK
-        text invoice_number UK
-        text provider_invoice_id
+        text invoice_number UK "FT-YYYYMM-XXXXXXXX"
         integer amount_minor
         integer tax_minor
         char currency
-        invoice_status status
+        text description
+        text storage_key "receipt PDF"
         timestamptz issued_at
     }
     reports {
         uuid id PK
         uuid user_id FK
-        report_type type
+        report_type type "weekly|monthly"
+        report_format format "pdf|csv"
         date period_start
         date period_end
         job_status status
         text storage_key
+        text error
+        timestamptz completed_at
     }
 ```
 
@@ -636,6 +640,10 @@ erDiagram
 | `photo_pose` | front, side, back |
 | `subscription_status` | created, pending, active, halted, cancelled, completed, expired |
 | `payment_status` | created, authorized, captured, failed, refunded |
+| `billing_interval` | month, year |
+| `report_type` | weekly, monthly |
+| `report_format` | pdf, csv |
+| `job_status` | pending, running, completed, failed |
 | `notification_type` | meal_reminder, workout_reminder, water_reminder, goal_reminder, pr, streak, achievement, subscription, system |
 | `notification_channel` | in_app, email, push |
 

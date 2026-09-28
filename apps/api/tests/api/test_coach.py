@@ -18,7 +18,7 @@ from app.core.config import get_settings
 from app.database.session import SessionFactory
 from app.models.ai import AIMessage
 from app.repositories import users
-from tests.conftest import API, PROFILE, ClientFactory, signed_in
+from tests.conftest import API, PROFILE, ClientFactory, make_premium, signed_in
 
 C = f"{API}/ai/conversations"
 
@@ -37,6 +37,7 @@ def parse_sse(body: str) -> list[dict[str, Any]]:
 
 async def member(make_client: ClientFactory, email: str = "coachee@example.com") -> AsyncClient:
     client = await signed_in(make_client, email)
+    await make_premium(email)
     assert (await client.put(f"{API}/users/me/profile", json=PROFILE)).status_code == 200
     assert (
         await client.post(f"{API}/users/me/goals", json={"source": "calculated"})

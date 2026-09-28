@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, File, UploadFile, status
 from fastapi.responses import Response
 
 from app.ai import food_scan_service as svc
-from app.api.deps import AIUser, AppSettings, CurrentUser, DbSession, Limiter
+from app.api.deps import AppSettings, CurrentUser, DbSession, Limiter, ScanUser
 from app.api.uploads import read_upload
 from app.integrations.storage.base import ObjectStorage
 from app.integrations.storage.service import get_storage
@@ -20,7 +20,7 @@ Queue = Annotated[InProcessQueue, Depends(get_job_queue)]
 
 @router.post("", status_code=status.HTTP_202_ACCEPTED, response_model=Envelope[ScanOut])
 async def create_scan(
-    user: AIUser,
+    user: ScanUser,
     db: DbSession,
     storage: Storage,
     queue: Queue,

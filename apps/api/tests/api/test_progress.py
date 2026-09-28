@@ -8,7 +8,7 @@ import pytest
 from httpx import AsyncClient
 from PIL import Image
 
-from tests.conftest import API, PROFILE, ClientFactory, signed_in
+from tests.conftest import API, PROFILE, ClientFactory, make_premium, signed_in
 
 P = f"{API}/progress"
 
@@ -150,6 +150,7 @@ async def test_photo_upload_rejections(make_client: ClientFactory) -> None:
 
 async def test_workout_analytics(make_client: ClientFactory) -> None:
     client = await member(make_client)
+    await make_premium("tracker@example.com")
     squat = (await client.get(f"{API}/workouts/exercises", params={"q": "back squat"})).json()[
         "data"
     ]["items"][0]

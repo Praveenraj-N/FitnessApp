@@ -1,0 +1,26 @@
+# Paid plans. The free tier is simply having no active subscription.
+#
+# Prices are in paise (INR minor units) and are PLACEHOLDERS for the owner to set.
+# provider_plan_id is the Razorpay plan ID (plan_...) created in the Razorpay dashboard for the
+# same price and interval; it differs between test and live mode, so it's read from the
+# environment variable named in provider_plan_env when set.
+
+- code: premium_monthly
+  name: Premium monthly
+  description: Everything in Premium, billed every month. Cancel any time.
+  price_minor: 19900
+  currency: INR
+  interval: month
+  provider_plan_env: RAZORPAY_PLAN_PREMIUM_MONTHLY
+  sort_order: 1
+  entitlements: [ai_food_scan, ai_coach, advanced_analytics, meal_plans, reports]
+
+- code: premium_yearly
+  name: Premium yearly
+  description: Everything in Premium, billed once a year.
+  price_minor: 149900
+  currency: INR
+  interval: year
+  provider_plan_env: RAZORPAY_PLAN_PREMIUM_YEARLY
+  sort_order: 2
+  entitlements: [ai_food_scan, ai_coach, advanced_analytics, meal_plans, reports]

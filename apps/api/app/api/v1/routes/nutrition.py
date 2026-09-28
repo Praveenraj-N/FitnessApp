@@ -4,7 +4,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Query, status
 
-from app.api.deps import CurrentUser, DbSession
+from app.api.deps import CurrentUser, DbSession, ensure_entitlement
 from app.models.enums import DietPreference
 from app.schemas.common import Envelope, Message, ok
 from app.schemas.nutrition import (
@@ -25,8 +25,10 @@ from app.schemas.nutrition import (
     SavedMealLog,
     SavedMealOut,
 )
+from app.services import entitlements
 from app.services import nutrition_service as svc
 
+FREE_ANALYTICS_DAYS = 14
 router = APIRouter(prefix="/nutrition", tags=["nutrition"])
 
 
@@ -214,5 +216,8 @@ async def analytics(
     start: date,
     end: date,
 ) -> Envelope[NutritionAnalytics]:
-    """Daily totals against targets, averages and macro split (up to 92 days)."""
+    """Daily totals against targets, averages and macro split. Free: up to 14 days;
+    Premium: up to 92 days."""
+    if (end - start).days + 1 > FREE_ANALYTICS_DAYS:
+        await ensure_entitlement(db, user, entitlements.ADVANCED_ANALYTICS)
     return ok(await svc.analytics(db, user, start, end))

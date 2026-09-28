@@ -1,10 +1,11 @@
 "use client";
 
-import { ChartLine } from "lucide-react";
+import { ChartLine, Crown } from "lucide-react";
 import dynamic from "next/dynamic";
 import { Suspense, useState } from "react";
 
 import { PageHeader } from "@/components/layout/page-header";
+import { PremiumUpsell } from "@/components/premium/premium-gate";
 import type { DailyPoint } from "@/components/nutrition/daily-bar-chart";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/states";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -12,6 +13,7 @@ import { errorMessage, type Schemas } from "@/lib/api/client";
 import { useNutritionAnalytics } from "@/lib/api/nutrition";
 import { addDays } from "@/lib/dates";
 import { useDiaryContext } from "@/lib/use-diary-context";
+import { useEntitlement } from "@/lib/api/premium";
 import { cn } from "@/lib/utils";
 
 const DailyBarChart = dynamic(() => import("@/components/nutrition/daily-bar-chart"), {
@@ -31,6 +33,8 @@ const shortDay = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "shor
 function Analytics() {
   const { today } = useDiaryContext();
   const [days, setDays] = useState<(typeof RANGES)[number]["days"]>(7);
+  const advanced = useEntitlement("advanced_analytics");
+  const [upsell, setUpsell] = useState(false);
   const start = today ? addDays(today, -(days - 1)) : null;
   const analytics = useNutritionAnalytics(start, today);
 
@@ -46,7 +50,11 @@ function Analytics() {
                 key={r.days}
                 type="button"
                 aria-pressed={days === r.days}
-                onClick={() => setDays(r.days)}
+                onClick={() => {
+                  if (r.days > 14 && !advanced.allowed) return setUpsell(true);
+                  setUpsell(false);
+                  setDays(r.days);
+                }}
                 className={cn(
                   "rounded-md px-3 py-1.5 text-sm",
                   days === r.days
@@ -55,11 +63,21 @@ function Analytics() {
                 )}
               >
                 {r.label}
+                {r.days > 14 && !advanced.allowed && !advanced.loading && (
+                  <Crown className="ml-1 inline size-3.5 text-turmeric" aria-label="Premium" />
+                )}
               </button>
             ))}
           </div>
         }
       />
+      {upsell && (
+        <PremiumUpsell
+          className="mb-6"
+          title="Longer trends with Premium"
+          description="See 30 and 90 days of calories, protein and macro split to spot patterns a single week hides."
+        />
+      )}
       {analytics.isPending ? (
         <PageSkeleton label="Loading trends" />
       ) : analytics.error ? (

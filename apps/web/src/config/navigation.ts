@@ -7,10 +7,10 @@ import {
   ClipboardList,
   Crown,
   Dumbbell,
+  FileText,
   History,
   House,
   Images,
-  type LucideIcon,
   Plus,
   Ruler,
   Salad,
@@ -20,6 +20,7 @@ import {
   Trophy,
   Utensils,
   UtensilsCrossed,
+  type LucideIcon,
 } from "lucide-react";
 
 export interface NavItem {
@@ -63,6 +64,7 @@ export const navSections: NavSection[] = [
       { label: "Measurements", href: "/progress/measurements", icon: Ruler },
       { label: "Progress photos", href: "/progress/photos", icon: Images },
       { label: "Progress trends", href: "/progress/analytics", icon: ChartLine },
+      { label: "Reports", href: "/progress/reports", icon: FileText },
     ],
   },
   {

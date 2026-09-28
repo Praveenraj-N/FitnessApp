@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { PageHeader } from "@/components/layout/page-header";
+import { PremiumGate } from "@/components/premium/premium-gate";
 import type { DailyPoint } from "@/components/nutrition/daily-bar-chart";
 import { RangeToggle } from "@/components/progress/range-toggle";
 import { EmptyState, ErrorState } from "@/components/states";
@@ -16,6 +17,7 @@ import { useProgressSummary, useTrainingAnalytics } from "@/lib/api/progress";
 import { addDays } from "@/lib/dates";
 import { describeRate, FIELD_LABELS, formatMeasurement, type MeasurementField } from "@/lib/progress";
 import type { UnitSystem } from "@/lib/units";
+import { useEntitlement } from "@/lib/api/premium";
 import { useProgressContext } from "@/lib/use-progress-context";
 
 const chartLoading = () => <Skeleton className="h-[220px] w-full" />;
@@ -51,7 +53,13 @@ export default function ProgressAnalyticsPage() {
       />
       <div className="grid gap-10">
         <BodySection units={units} />
-        <TrainingSection weeks={weeks} setWeeks={setWeeks} />
+        <PremiumGate
+          feature="advanced_analytics"
+          title="Training trends with Premium"
+          description="See workouts per week against your target, weekly volume, sets for each muscle and estimated strength on your main lifts."
+        >
+          <TrainingSection weeks={weeks} setWeeks={setWeeks} />
+        </PremiumGate>
         {today && <NutritionSection today={today} />}
       </div>
     </>
@@ -309,7 +317,13 @@ function TrainingReport({ data }: { data: Schemas["WorkoutAnalytics"] }) {
 }
 
 function NutritionSection({ today }: { today: string }) {
-  const nutrition = useNutritionAnalytics(addDays(today, -29), today);
+  // Free accounts get 14 days of nutrition trends; Premium gets 30.
+  const advanced = useEntitlement("advanced_analytics");
+  const period = advanced.allowed ? 30 : 14;
+  const nutrition = useNutritionAnalytics(
+    advanced.loading ? null : addDays(today, -(period - 1)),
+    advanced.loading ? null : today,
+  );
   const link = (
     <Link
       href="/nutrition/analytics"
@@ -321,7 +335,7 @@ function NutritionSection({ today }: { today: string }) {
   const d = nutrition.data;
   return (
     <section aria-labelledby="nutrition-heading">
-      <SectionHeading id="nutrition-heading" title="Eating, last 30 days" action={link} />
+      <SectionHeading id="nutrition-heading" title={`Eating, last ${period} days`} action={link} />
       {nutrition.isPending ? (
         <Skeleton className="h-28 rounded-xl" />
       ) : nutrition.error ? (
@@ -329,7 +343,7 @@ function NutritionSection({ today }: { today: string }) {
       ) : !d || d.days_logged === 0 ? (
         <div className="rounded-xl border bg-card p-5">
           <EmptyState
-            title="No food logged in the last 30 days"
+            title={`No food logged in the last ${period} days`}
             description="Log meals for a few days to see your averages next to your weight trend."
             action={{ label: "Log food", href: "/nutrition/add" }}
           />
@@ -346,7 +360,7 @@ function NutritionSection({ today }: { today: string }) {
             value={`${Math.round(d.average.protein_g)} g`}
             note="On logged days"
           />
-          <Stat label="Days logged" value={`${d.days_logged} of 30`} />
+          <Stat label="Days logged" value={`${d.days_logged} of ${period}`} />
           <Stat label="Protein target reached" value={`${d.protein_target_days} days`} />
         </dl>
       )}

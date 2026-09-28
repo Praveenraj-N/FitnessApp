@@ -3,7 +3,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Query, Response, status
 
-from app.api.deps import CurrentUser, DbSession
+from app.api.deps import AnalyticsUser, CurrentUser, DbSession
 from app.models.enums import Difficulty, Equipment
 from app.schemas.common import Envelope, Message, ok
 from app.schemas.workouts import (
@@ -235,9 +235,9 @@ async def records(user: CurrentUser, db: DbSession) -> Envelope[RecordsOut]:
 
 @router.get("/analytics", response_model=Envelope[WorkoutAnalytics])
 async def analytics(
-    user: CurrentUser, db: DbSession, weeks: Annotated[int, Query(ge=4, le=52)] = 12
+    user: AnalyticsUser, db: DbSession, weeks: Annotated[int, Query(ge=4, le=52)] = 12
 ) -> Envelope[WorkoutAnalytics]:
-    """Weekly workouts, sets and volume; sets per muscle group; estimated 1RM trends."""
+    """Premium. Weekly workouts, sets and volume; sets per muscle group; estimated 1RM trends."""
     return ok(await svc.analytics(db, user, weeks))
 
 

@@ -7,6 +7,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { PremiumUpsell } from "@/components/premium/premium-gate";
 import { ErrorState, PageSkeleton } from "@/components/states";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -20,6 +21,7 @@ import {
   useConversations,
 } from "@/lib/api/ai";
 import { errorMessage, type Schemas } from "@/lib/api/client";
+import { useEntitlement } from "@/lib/api/premium";
 import { cn } from "@/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -60,6 +62,7 @@ function Coach() {
   const conversations = useConversations();
   const conversation = useConversation(conversationId);
   const status = useAIStatus();
+  const coach = useEntitlement("ai_coach");
   const [pending, setPending] = useState<Pending | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
@@ -209,7 +212,14 @@ function Coach() {
           ) : conversation.error ? (
             <ErrorState message={errorMessage(conversation.error)} onRetry={() => conversation.refetch()} />
           ) : messages.length === 0 && !pending ? (
-            <Suggestions onPick={send} />
+            coach.allowed || coach.loading ? (
+              <Suggestions onPick={send} />
+            ) : (
+              <PremiumUpsell
+                title="Ask FitCoach with Premium"
+                description="FitCoach answers questions about your own meals, workouts and progress by looking up your logs, like how your protein is going or whether your leg press is improving."
+              />
+            )
           ) : (
             <Thread messages={messages} pending={pending} />
           )}
@@ -221,6 +231,7 @@ function Coach() {
           remaining={quota?.remaining}
           limit={quota?.daily_limit}
           needsVerification={status.data?.requires_verified_email ?? false}
+          locked={!coach.loading && !coach.allowed}
         />
       </section>
 
@@ -345,16 +356,18 @@ function Composer({
   remaining,
   limit,
   needsVerification,
+  locked = false,
 }: {
   onSend: (text: string) => void;
   busy: boolean;
   remaining?: number;
   limit?: number;
   needsVerification: boolean;
+  locked?: boolean;
 }) {
   const [text, setText] = useState("");
   const out = remaining === 0;
-  const disabled = busy || out || needsVerification;
+  const disabled = busy || out || needsVerification || locked;
 
   function submit(event?: React.FormEvent) {
     event?.preventDefault();

@@ -17,6 +17,7 @@ from app.integrations.email.service import get_email_sender
 from app.models.enums import AccountStatus, UserRole
 from app.models.user import User
 from app.repositories import sessions, users
+from app.services import entitlements
 from app.services.audit_service import RequestContext
 
 DbSession = Annotated[AsyncSession, Depends(get_db)]
@@ -72,15 +73,6 @@ async def require_verified_email(user: CurrentUser) -> User:
 VerifiedUser = Annotated[User, Depends(require_verified_email)]
 
 
-async def require_ai_access(user: VerifiedUser, settings: AppSettings) -> User:
-    """AI features cost money per call: a verified email always, and premium once it exists."""
-    if settings.ai_require_premium:
-        raise AppError("PREMIUM_REQUIRED", "This feature is part of FitTrack Premium.", 403)
-    return user
-
-
-AIUser = Annotated[User, Depends(require_ai_access)]
-
 _ROLE_RANK = {UserRole.USER: 0, UserRole.ADMIN: 1, UserRole.SUPER_ADMIN: 2}
 
 
@@ -91,3 +83,34 @@ def require_role(minimum: UserRole):  # type: ignore[no-untyped-def]
         return user
 
     return _check
+
+
+async def ensure_entitlement(db: AsyncSession, user: User, feature: str) -> None:
+    """Premium features are checked here on the server, never only in the UI."""
+    if not await entitlements.has(db, user, feature):
+        raise AppError("PREMIUM_REQUIRED", "This feature is part of FitTrack Premium.", 403)
+
+
+def require_entitlement(feature: str):  # type: ignore[no-untyped-def]
+    async def _check(user: CurrentUser, db: DbSession) -> User:
+        await ensure_entitlement(db, user, feature)
+        return user
+
+    return _check
+
+
+async def _scan_user(user: VerifiedUser, db: DbSession) -> User:
+    await ensure_entitlement(db, user, entitlements.AI_FOOD_SCAN)
+    return user
+
+
+async def _coach_user(user: VerifiedUser, db: DbSession) -> User:
+    await ensure_entitlement(db, user, entitlements.AI_COACH)
+    return user
+
+
+# AI features cost money per call: a verified email and the matching premium entitlement.
+ScanUser = Annotated[User, Depends(_scan_user)]
+CoachUser = Annotated[User, Depends(_coach_user)]
+AnalyticsUser = Annotated[User, Depends(require_entitlement(entitlements.ADVANCED_ANALYTICS))]
+ReportsUser = Annotated[User, Depends(require_entitlement(entitlements.REPORTS))]

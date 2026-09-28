@@ -45,9 +45,10 @@ Copy `.env.example` to `.env` (API) and `apps/web/.env.local` (web) for local de
 | `SCAN_RETENTION_DAYS` | no | `30` | `python -m app.cli purge-scans` deletes older scan images (run daily) |
 
 With `mock` providers the whole pipeline runs (tools, database nutrition, streaming) and the UI says it's demo mode. `anthropic` requires `ANTHROPIC_API_KEY`; the app refuses to start without it.
-| `PAYMENT_PROVIDER` | yes | `mock` \| `razorpay` | |
+| `PAYMENT_PROVIDER` | yes | `mock` \| `razorpay` | `mock` simulates Razorpay (signed checkout and webhooks, no money moves) and is refused in production |
 | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | if razorpay | test keys outside prod | |
-| `RAZORPAY_WEBHOOK_SECRET` | if razorpay | | Webhook HMAC |
+| `RAZORPAY_WEBHOOK_SECRET` | if razorpay | | Webhook HMAC. The API refuses to start with `razorpay` unless all three Razorpay secrets are set. |
+| `RAZORPAY_PLAN_PREMIUM_MONTHLY` / `RAZORPAY_PLAN_PREMIUM_YEARLY` | if razorpay | `plan_...` | Razorpay plan IDs (differ between test and live mode), read by `python -m app.cli seed-plans`. Prices themselves are in `seeds/plans.yaml`. |
 | `SENTRY_DSN` | no | | Error monitoring |
 
 ## Frontend (`apps/web`)
@@ -56,7 +57,7 @@ With `mock` providers the whole pipeline runs (tools, database nutrition, stream
 |---|---|---|---|
 | `API_INTERNAL_URL` | yes | `http://localhost:8000` | Rewrite target for `/api/v1/*` (server-side only). Read at **build time**, so set it before `next build`. |
 | `NEXT_PUBLIC_APP_URL` | yes | `http://localhost:3000` | Canonical URLs and metadata |
-| `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Phase 7 | | Public checkout key (not a secret) |
+| `NEXT_PUBLIC_RAZORPAY_KEY_ID` | no | | Not needed: the API returns the public key with each checkout |
 | `NEXT_PUBLIC_SENTRY_DSN` | no | | Browser error reporting |
 
 Only `NEXT_PUBLIC_*` variables reach the browser, and none of them may contain secrets.

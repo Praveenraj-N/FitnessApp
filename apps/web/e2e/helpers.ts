@@ -77,3 +77,22 @@ export async function noSeriousA11yViolations(page: Page) {
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 }
+
+/** Registers, onboards and verifies email: the starting point for anything that needs checkout. */
+export async function verifiedMember(page: Page, tag: string): Promise<string> {
+  const email = uniqueEmail(tag);
+  await register(page, email);
+  await completeOnboarding(page);
+  await page.goto(await linkFromEmail(email, /Verify your email/));
+  await expect(page.getByRole("heading", { name: "Email verified" })).toBeVisible();
+  return email;
+}
+
+/** Buys Premium through the test-mode checkout: signed mock payment, then the signed webhook. */
+export async function buyPremium(page: Page, plan = "Premium monthly") {
+  await page.goto("/premium");
+  await page.getByRole("button", { name: `Get ${plan}` }).click();
+  const dialog = page.getByRole("dialog", { name: "Test payment" });
+  await dialog.getByRole("button", { name: "Pay (test)" }).click();
+  await expect(page.getByText("You have Premium")).toBeVisible({ timeout: 15_000 });
+}

@@ -17,7 +17,7 @@ from app.database.session import SessionFactory
 from app.integrations.storage.service import get_storage
 from app.jobs.queue import get_job_queue
 from app.repositories import users
-from tests.conftest import API, PROFILE, ClientFactory, signed_in
+from tests.conftest import API, PROFILE, ClientFactory, make_premium, signed_in
 
 S = f"{API}/nutrition/scans"
 
@@ -43,6 +43,7 @@ def photo_for_plate(index: int) -> bytes:
 
 async def member(make_client: ClientFactory, email: str = "scanner@example.com") -> AsyncClient:
     client = await signed_in(make_client, email)
+    await make_premium(email)
     assert (await client.put(f"{API}/users/me/profile", json=PROFILE)).status_code == 200
     return client
 

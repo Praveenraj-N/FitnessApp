@@ -9,7 +9,7 @@ from app.ai.insights import service as insights_service
 from app.ai.insights.rules import Insight
 from app.ai.providers import get_llm_provider
 from app.ai.usage import quota
-from app.api.deps import AIUser, AppSettings, CurrentUser, DbSession, Limiter
+from app.api.deps import AppSettings, CoachUser, CurrentUser, DbSession, Limiter
 from app.core.config import AIProvider
 from app.database.session import SessionFactory
 from app.models.enums import AIFeature
@@ -52,7 +52,7 @@ async def list_conversations(user: CurrentUser, db: DbSession) -> Envelope[list[
     status_code=status.HTTP_201_CREATED,
     response_model=Envelope[ConversationOut],
 )
-async def create_conversation(user: AIUser, db: DbSession) -> Envelope[ConversationOut]:
+async def create_conversation(user: CoachUser, db: DbSession) -> Envelope[ConversationOut]:
     return ok(await agent.create_conversation(db, user))
 
 
@@ -77,7 +77,7 @@ async def delete_conversation(
     responses={200: {"content": {"text/event-stream": {}}, "description": "Server-sent events"}},
 )
 async def send_message(
-    conversation_id: UUID, data: MessageCreate, user: AIUser, db: DbSession, limiter: Limiter
+    conversation_id: UUID, data: MessageCreate, user: CoachUser, db: DbSession, limiter: Limiter
 ) -> StreamingResponse:
     """Streams the reply as server-sent events: `delta` (text), `tool` (what the coach is
     checking), then `done` with the saved message, or `error`."""

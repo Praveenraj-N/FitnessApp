@@ -13,12 +13,13 @@ os.environ["JWT_SECRET"] = "test-only-jwt-secret-" + "x" * 40
 import asyncio
 import re
 from collections.abc import AsyncIterator, Awaitable, Callable
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 from alembic.config import Config
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy import text
+from sqlalchemy import select, text
 
 from alembic import command
 from app.core.rate_limit import get_rate_limiter
@@ -27,8 +28,13 @@ from app.integrations.email.adapters import MemoryEmailSender
 from app.integrations.email.base import EmailMessage
 from app.integrations.email.service import get_email_sender
 from app.main import app
+from app.models.billing import Plan, Subscription
+from app.models.enums import SubscriptionStatus
+from app.repositories import users
+from app.services import billing_service, meal_plan_service
 from app.services.food_seed import seed_foods
 from app.services.workout_seed import seed_workouts
+from app.utils.ids import uuid7
 
 API = "/api/v1"
 PASSWORD = "correct-horse-battery"
@@ -49,6 +55,8 @@ async def _seed_foods() -> None:
     async with SessionFactory() as session:
         await seed_foods(session)
         await seed_workouts(session)
+        await billing_service.seed_plans(session)
+        await meal_plan_service.seed_meal_plans(session)
 
 
 @pytest.fixture(autouse=True)
@@ -148,3 +156,25 @@ PROFILE = {
     "allergies": ["peanuts"],
     "timezone": "Asia/Kolkata",
 }
+
+
+async def make_premium(email: str) -> None:
+    """Gives an account an active Premium subscription directly (billing flows are tested
+    separately through signed webhooks)."""
+    async with SessionFactory() as db:
+        user = await users.get_by_email(db, email)
+        assert user is not None
+        plan = (await db.execute(select(Plan).where(Plan.code == "premium_monthly"))).scalar_one()
+        now = datetime.now(UTC)
+        db.add(
+            Subscription(
+                user_id=user.id,
+                plan_id=plan.id,
+                provider="mock",
+                provider_subscription_id=f"sub_test_{uuid7().hex[-12:]}",
+                status=SubscriptionStatus.ACTIVE,
+                current_period_start=now,
+                current_period_end=now + timedelta(days=30),
+            )
+        )
+        await db.commit()

@@ -1,0 +1,181 @@
+# Sample Indian meal plans built only from foods in the FitTrack database.
+#
+# Each item names a food exactly as in seeds/data/foods.csv and either a serving label from
+# servings.csv (with qty) or a weight in grams. Calories and macros are never typed here: the
+# loader computes them from the database, and the plan's daily target is the computed average.
+# A plan lists a few day menus; the 7-day week rotates through them.
+#
+# These are general examples for healthy adults, not medical nutrition therapy.
+
+- slug: south-indian-veg-balanced
+  name: South Indian vegetarian, balanced
+  description: >-
+    Idli, dosa, sambar, rice and curd, with fruit and peanuts for snacks. A familiar everyday
+    pattern with steady protein from dal and sambar.
+  diet_type: veg
+  tags: [south_indian, vegetarian, balanced, maintenance]
+  is_premium: false
+  sort_order: 1
+  days:
+    - - {meal: breakfast, food: Idli, serving: 1 piece, qty: 4}
+      - {meal: breakfast, food: Sambar, serving: 1 katori (150 ml), qty: 1}
+      - {meal: breakfast, food: Chai (tea with milk and sugar), serving: 1 tea cup (100 ml), qty: 1}
+      - {meal: lunch, food: "Rice, white, cooked", grams: 180}
+      - {meal: lunch, food: Sambar, serving: 1 katori (150 ml), qty: 1}
+      - {meal: lunch, food: Vegetable curry, serving: 1 katori (150 ml), qty: 1}
+      - {meal: lunch, food: Curd (plain yogurt), serving: 1 katori (150 g), qty: 1}
+      - {meal: snack, food: Banana, grams: 118}
+      - {meal: snack, food: "Peanuts, dry roasted", grams: 30}
+      - {meal: dinner, food: Plain dosa, serving: 1 medium, qty: 2}
+      - {meal: dinner, food: Dal, serving: 1 katori (150 ml), qty: 1}
+      - {meal: dinner, food: "Green beans, cooked", serving: 1 katori (150 g), qty: 1}
+    - - {meal: breakfast, food: Upma, serving: "1 cup, cooked", qty: 1}
+      - {meal: breakfast, food: Curd (plain yogurt), serving: 1 katori (150 g), qty: 1}
+      - {meal: breakfast, food: Chai (tea with milk and sugar), serving: 1 tea cup (100 ml), qty: 1}
+      - {meal: lunch, food: "Rice, parboiled, cooked", serving: 1 katori (150 g), qty: 1}
+      - {meal: lunch, food: "Toor dal (pigeon peas), cooked", serving: 1 katori (150 g), qty: 1}
+      - {meal: lunch, food: "Okra, cooked", grams: 100}
+      - {meal: lunch, food: Buttermilk (cultured), serving: 1 glass (200 ml), qty: 1}
+      - {meal: snack, food: Guava, grams: 110}
+      - {meal: snack, food: Moong sprouts, grams: 100}
+      - {meal: dinner, food: Chapati, serving: 1 medium chappatti or roti (7"), qty: 3}
+      - {meal: dinner, food: Chana saag, serving: 1 katori (150 ml), qty: 1}
+      - {meal: dinner, food: Curd (plain yogurt), grams: 100}
+
+- slug: north-indian-veg-high-protein
+  name: North Indian vegetarian, high protein
+  description: >-
+    Paneer, dal, chana, curd and soya spread across the day. For vegetarians building or
+    keeping muscle without eggs.
+  diet_type: veg
+  tags: [north_indian, vegetarian, high_protein, muscle_gain]
+  is_premium: true
+  sort_order: 2
+  days:
+    - - {meal: breakfast, food: Paratha, serving: 1 paratha, qty: 2}
+      - {meal: breakfast, food: Curd (plain yogurt), serving: 1 katori (150 g), qty: 1}
+      - {meal: breakfast, food: "Milk, reduced fat (2%)", serving: 1 glass (200 ml), qty: 1}
+      - {meal: lunch, food: Chapati, serving: 1 medium chappatti or roti (7"), qty: 3}
+      - {meal: lunch, food: Palak paneer, serving: 1 katori (150 ml), qty: 1}
+      - {meal: lunch, food: Dal, serving: 1 katori (150 ml), qty: 1}
+      - {meal: lunch, food: Cucumber, grams: 100}
+      - {meal: snack, food: Moong sprouts, grams: 120}
+      - {meal: snack, food: "Peanuts, dry roasted", grams: 30}
+      - {meal: dinner, food: "Rice, white, cooked", grams: 150}
+      - {meal: dinner, food: "Kidney beans, cooked", grams: 150}
+      - {meal: dinner, food: Paneer, grams: 75}
+      - {meal: dinner, food: Curd (plain yogurt), grams: 100}
+    - - {meal: breakfast, food: "Oats, dry", grams: 50}
+      - {meal: breakfast, food: "Milk, reduced fat (2%)", serving: 1 glass (200 ml), qty: 1}
+      - {meal: breakfast, food: Banana, grams: 118}
+      - {meal: breakfast, food: Almonds, grams: 15}
+      - {meal: lunch, food: Chapati, serving: 1 medium chappatti or roti (7"), qty: 3}
+      - {meal: lunch, food: "Chickpeas, cooked", grams: 164}
+      - {meal: lunch, food: Curd (plain yogurt), serving: 1 katori (150 g), qty: 1}
+      - {meal: snack, food: "Soya chunks, dry", grams: 30}
+      - {meal: snack, food: Guava, grams: 110}
+      - {meal: dinner, food: Chapati, serving: 1 medium chappatti or roti (7"), qty: 2}
+      - {meal: dinner, food: Dal, serving: 1 katori (150 ml), qty: 1}
+      - {meal: dinner, food: Paneer, grams: 75}
+      - {meal: dinner, food: "Cauliflower, cooked", grams: 120}
+
+- slug: eggetarian-weight-loss
+  name: Eggetarian, lighter plate
+  description: >-
+    Eggs, dal and plenty of vegetables with measured rice and roti. A lighter day that keeps
+    protein up, for steady weight loss.
+  diet_type: egg
+  tags: [eggetarian, weight_loss, high_protein]
+  is_premium: true
+  sort_order: 3
+  days:
+    - - {meal: breakfast, food: Boiled egg, serving: 1 egg, qty: 2}
+      - {meal: breakfast, food: Whole wheat bread, grams: 60}
+      - {meal: breakfast, food: "Black tea, unsweetened", grams: 200}
+      - {meal: lunch, food: Chapati, serving: 1 medium chappatti or roti (7"), qty: 2}
+      - {meal: lunch, food: Dal, serving: 1 katori (150 ml), qty: 1}
+      - {meal: lunch, food: "Cabbage, cooked", grams: 120}
+      - {meal: lunch, food: Buttermilk (cultured), serving: 1 glass (200 ml), qty: 1}
+      - {meal: snack, food: Papaya, grams: 145}
+      - {meal: snack, food: "Peanuts, dry roasted", grams: 25}
+      - {meal: dinner, food: "Egg white omelette, no added fat", serving: 1 egg white, qty: 4}
+      - {meal: dinner, food: "Rice, white, cooked", grams: 100}
+      - {meal: dinner, food: Vegetable curry, serving: 1 katori (150 ml), qty: 1}
+    - - {meal: breakfast, food: Idli, serving: 1 piece, qty: 3}
+      - {meal: breakfast, food: Sambar, serving: 1 katori (150 ml), qty: 1}
+      - {meal: breakfast, food: Boiled egg, serving: 1 egg, qty: 1}
+      - {meal: lunch, food: "Rice, parboiled, cooked", grams: 120}
+      - {meal: lunch, food: "Toor dal (pigeon peas), cooked", serving: 1 katori (150 g), qty: 1}
+      - {meal: lunch, food: "Spinach, cooked", grams: 100}
+      - {meal: lunch, food: Curd (plain yogurt), grams: 100}
+      - {meal: snack, food: Apple, grams: 150}
+      - {meal: snack, food: Buttermilk (cultured), serving: 1 glass (200 ml), qty: 1}
+      - {meal: dinner, food: Chapati, serving: 1 medium chappatti or roti (7"), qty: 2}
+      - {meal: dinner, food: Omelette, serving: 1 egg, qty: 2}
+      - {meal: dinner, food: "Green beans, cooked", serving: 1 katori (150 g), qty: 1}
+
+- slug: non-veg-muscle-gain
+  name: Non-vegetarian, muscle gain
+  description: >-
+    Chicken, fish and eggs with rice and roti, and milk between meals. More food for training
+    days, with protein at every meal.
+  diet_type: non_veg
+  tags: [non_vegetarian, muscle_gain, high_protein]
+  is_premium: true
+  sort_order: 4
+  days:
+    - - {meal: breakfast, food: Omelette, serving: 1 egg, qty: 3}
+      - {meal: breakfast, food: Whole wheat bread, grams: 80}
+      - {meal: breakfast, food: "Milk, whole", serving: 1 glass (200 ml), qty: 1}
+      - {meal: lunch, food: "Rice, white, cooked", grams: 250}
+      - {meal: lunch, food: Chicken curry, serving: 1 katori (150 ml), qty: 2}
+      - {meal: lunch, food: Dal, serving: 1 katori (150 ml), qty: 1}
+      - {meal: lunch, food: Curd (plain yogurt), serving: 1 katori (150 g), qty: 1}
+      - {meal: snack, food: Banana, grams: 236}
+      - {meal: snack, food: Peanut butter, grams: 32}
+      - {meal: dinner, food: Chapati, serving: 1 medium chappatti or roti (7"), qty: 4}
+      - {meal: dinner, food: Fish curry, serving: 1 katori (150 ml), qty: 2}
+      - {meal: dinner, food: "Green beans, cooked", serving: 1 katori (150 g), qty: 1}
+    - - {meal: breakfast, food: Masala dosa, serving: 1 medium, qty: 1}
+      - {meal: breakfast, food: Boiled egg, serving: 1 egg, qty: 3}
+      - {meal: breakfast, food: "Milk, whole", serving: 1 glass (200 ml), qty: 1}
+      - {meal: lunch, food: Chicken biryani, serving: 1 cup, qty: 2}
+      - {meal: lunch, food: Curd (plain yogurt), serving: 1 katori (150 g), qty: 1}
+      - {meal: lunch, food: Cucumber, grams: 100}
+      - {meal: snack, food: "Oats, dry", grams: 50}
+      - {meal: snack, food: "Milk, whole", serving: 1 glass (200 ml), qty: 1}
+      - {meal: dinner, food: "Rice, parboiled, cooked", serving: 1 katori (150 g), qty: 1}
+      - {meal: dinner, food: Chicken curry, serving: 1 katori (150 ml), qty: 1}
+      - {meal: dinner, food: Dal, serving: 1 katori (150 ml), qty: 1}
+
+- slug: vegan-balanced
+  name: Vegan, balanced
+  description: >-
+    Tofu, soya, chana and toor dal with rice, roti and seasonal fruit. Fully plant-based, with
+    protein from legumes at every main meal.
+  diet_type: vegan
+  tags: [vegan, balanced, maintenance]
+  is_premium: true
+  sort_order: 5
+  days:
+    - - {meal: breakfast, food: "Oats, dry", grams: 50}
+      - {meal: breakfast, food: Banana, grams: 118}
+      - {meal: breakfast, food: "Peanuts, dry roasted", grams: 20}
+      - {meal: lunch, food: "Rice, white, cooked", grams: 180}
+      - {meal: lunch, food: "Toor dal (pigeon peas), cooked", serving: 1 katori (150 g), qty: 1}
+      - {meal: lunch, food: "Okra, cooked", grams: 100}
+      - {meal: snack, food: "Chickpeas, cooked", grams: 100}
+      - {meal: snack, food: Orange, grams: 131}
+      - {meal: dinner, food: Chapati, serving: 1 medium chappatti or roti (7"), qty: 3}
+      - {meal: dinner, food: "Tofu, firm", grams: 126}
+      - {meal: dinner, food: "Spinach, cooked", grams: 120}
+    - - {meal: breakfast, food: Idli, serving: 1 piece, qty: 4}
+      - {meal: breakfast, food: Sambar, serving: 1 katori (150 ml), qty: 1}
+      - {meal: lunch, food: Chapati, serving: 1 medium chappatti or roti (7"), qty: 3}
+      - {meal: lunch, food: "Kidney beans, cooked", grams: 177}
+      - {meal: lunch, food: Cucumber, grams: 100}
+      - {meal: snack, food: "Soya chunks, dry", grams: 30}
+      - {meal: snack, food: Papaya, grams: 145}
+      - {meal: dinner, food: "Rice, parboiled, cooked", serving: 1 katori (150 g), qty: 1}
+      - {meal: dinner, food: Sambar, serving: 1 katori (150 ml), qty: 1}
+      - {meal: dinner, food: "Cabbage, cooked", grams: 120}

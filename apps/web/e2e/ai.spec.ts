@@ -1,20 +1,13 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import path from "node:path";
 
-import { completeOnboarding, linkFromEmail, register, uniqueEmail, noSeriousA11yViolations } from "./helpers";
+import { buyPremium, noSeriousA11yViolations, verifiedMember } from "./helpers";
 
 const MEAL_PHOTO = path.join(__dirname, "fixtures", "progress-front.jpg");
 
-async function verifiedMember(page: Page, tag: string) {
-  const email = uniqueEmail(tag);
-  await register(page, email);
-  await completeOnboarding(page);
-  await page.goto(await linkFromEmail(email, /Verify your email/));
-  await expect(page.getByRole("heading", { name: "Email verified" })).toBeVisible();
-}
-
 test("scan a meal, fix what the scan got wrong, save it to the diary", async ({ page }) => {
   await verifiedMember(page, "scan");
+  await buyPremium(page);
   await page.goto("/nutrition/scan");
   await expect(page.getByText(/Demo mode: detections are simulated/)).toBeVisible();
   await expect(page.getByText(/scans left today/)).toBeVisible();
@@ -63,6 +56,7 @@ test("scan a meal, fix what the scan got wrong, save it to the diary", async ({ 
 
 test("FitCoach answers from the person's own data and handles a crisis message safely", async ({ page }) => {
   await verifiedMember(page, "coach");
+  await buyPremium(page);
   await page.goto("/coach");
   await expect(
     page.getByText("General fitness guidance, not medical advice.", { exact: false }),

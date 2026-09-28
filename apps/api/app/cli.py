@@ -5,6 +5,8 @@
     uv run python -m app.cli seed-foods
     uv run python -m app.cli seed-workouts   # exercises, plan templates, achievements
     uv run python -m app.cli purge-scans     # food scan images past retention (run daily)
+    uv run python -m app.cli seed-plans      # billing plans from seeds/plans.yaml
+    uv run python -m app.cli reconcile-subscriptions  # catch missed payment webhooks (daily)
 
 Roles are never granted through the public API; this is the bootstrap path for the first admin.
 """
@@ -16,10 +18,11 @@ import sys
 from app.ai import food_scan_service
 from app.core.config import get_settings
 from app.database.session import SessionFactory, engine
+from app.integrations.payments.service import get_payment_provider
 from app.integrations.storage.service import get_storage
 from app.models.enums import UserRole
 from app.repositories import users
-from app.services import audit_service
+from app.services import audit_service, billing_service, meal_plan_service
 from app.services.audit_service import RequestContext
 from app.services.food_seed import seed_foods
 from app.services.workout_seed import seed_workouts
@@ -70,6 +73,19 @@ async def purge_scans() -> str:
     return f"Purged {count} food scans older than {days} days."
 
 
+async def seed_plans() -> str:
+    async with SessionFactory() as db:
+        count = await billing_service.seed_plans(db)
+        meal_plans = await meal_plan_service.seed_meal_plans(db)
+    return f"Billing plans: {count} loaded. Meal plans: {meal_plans} created."
+
+
+async def reconcile() -> str:
+    async with SessionFactory() as db:
+        count = await billing_service.reconcile(db, get_payment_provider())
+    return f"Reconciled {count} subscriptions with the payment provider."
+
+
 async def _main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -80,6 +96,8 @@ async def _main(argv: list[str]) -> int:
     commands.add_parser("seed-workouts", help="Load exercises, plan templates and achievements")
     commands.add_parser("seed", help="Load all bundled reference data")
     commands.add_parser("purge-scans", help="Delete food scan images past retention")
+    commands.add_parser("seed-plans", help="Load billing plans")
+    commands.add_parser("reconcile-subscriptions", help="Sync stuck subscriptions")
     args = parser.parse_args(argv)
 
     try:
@@ -87,11 +105,16 @@ async def _main(argv: list[str]) -> int:
             print(await seed())
         elif args.command == "seed-workouts":
             print(await seed_training())
+        elif args.command == "seed-plans":
+            print(await seed_plans())
+        elif args.command == "reconcile-subscriptions":
+            print(await reconcile())
         elif args.command == "purge-scans":
             print(await purge_scans())
         elif args.command == "seed":
             print(await seed())
             print(await seed_training())
+            print(await seed_plans())
         else:
             print(await set_role(args.email, UserRole(args.role)))
     finally:

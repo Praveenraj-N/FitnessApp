@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
-import { formatInr, plans } from "@/config/plans";
+import { formatInr, getPlans } from "@/config/plans";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Pricing" };
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const plans = await getPlans();
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 md:px-8 md:py-20">
       <h1 className="text-5xl md:text-6xl">Pricing</h1>
@@ -17,11 +18,18 @@ export default function PricingPage() {
         photo scanning and the AI coach.
       </p>
 
+      {plans === null && (
+        <p className="mt-8 rounded-lg border bg-card p-4">
+          Prices couldn&apos;t be loaded just now. Refresh the page to try again.
+        </p>
+      )}
       <div className="mt-12 grid gap-4 md:grid-cols-2">
-        {plans.map((plan) => {
+        {(plans ?? []).map((plan) => {
           const premium = plan.code === "premium";
           const yearlySaving =
-            plan.yearlyPriceInr !== null ? plan.monthlyPriceInr * 12 - plan.yearlyPriceInr : 0;
+            plan.yearlyPriceInr !== null && plan.monthlyPriceInr !== null
+              ? plan.monthlyPriceInr * 12 - plan.yearlyPriceInr
+              : 0;
           return (
             <section
               key={plan.code}
@@ -41,10 +49,10 @@ export default function PricingPage() {
               </div>
               <div>
                 <p className="numeric text-5xl">
-                  {plan.monthlyPriceInr === 0 ? "₹0" : formatInr(plan.monthlyPriceInr)}
+                  {plan.monthlyPriceInr === 0 ? "₹0" : formatInr(plan.monthlyPriceInr ?? 0)}
                   <span className="ml-1 font-sans text-base font-normal opacity-80">per month</span>
                 </p>
-                {plan.yearlyPriceInr !== null && (
+                {plan.yearlyPriceInr !== null && yearlySaving > 0 && (
                   <p className="mt-1 text-sm opacity-85">
                     or {formatInr(plan.yearlyPriceInr)} a year (save {formatInr(yearlySaving)})
                   </p>
@@ -74,8 +82,8 @@ export default function PricingPage() {
 
       <div className="mt-12 grid max-w-2xl gap-3 text-muted-foreground">
         <p>
-          Prices are in Indian rupees and include applicable taxes. Payments are handled by a licensed payment
-          provider; FitTrack never sees your card details.
+          Prices are in Indian rupees. Payments are handled by Razorpay, a licensed payment provider; FitTrack
+          never sees your card or UPI details.
         </p>
         <p>You can cancel Premium at any time and keep it until the end of the period you paid for.</p>
       </div>

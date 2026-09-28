@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from httpx import AsyncClient
 
-from tests.conftest import API, PROFILE, ClientFactory, signed_in
+from tests.conftest import API, PROFILE, ClientFactory, make_premium, signed_in
 
 N = f"{API}/nutrition"
 
@@ -446,6 +446,8 @@ async def test_saved_meal_from_diary_and_log_it(make_client: ClientFactory) -> N
 
 async def test_analytics(make_client: ClientFactory) -> None:
     client = await onboarded(make_client)
+    # Ranges past 14 days are Premium (tested in test_billing); this covers the maths.
+    await make_premium((await client.get(f"{API}/users/me")).json()["data"]["user"]["email"])
     rice = await find(client, "chawal")
     for days_ago in (0, 2):
         await log(

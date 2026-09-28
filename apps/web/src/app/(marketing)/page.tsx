@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { DiaryDemo } from "@/components/marketing/diary-demo";
 import { buttonVariants } from "@/components/ui/button";
-import { formatInr, plans } from "@/config/plans";
+import { formatInr, getPlans } from "@/config/plans";
 import { cn } from "@/lib/utils";
 
 const LEG_PRESS = [
@@ -36,7 +36,8 @@ const faqs = [
   },
 ];
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const plans = (await getPlans()) ?? [];
   return (
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-16 md:grid-cols-[1.1fr_1fr] md:gap-16 md:px-8 md:pt-20 md:pb-24">
@@ -169,7 +170,11 @@ export default function LandingPage() {
             >
               <h3 className="text-2xl">{plan.name}</h3>
               <p className="numeric text-4xl">
-                {plan.monthlyPriceInr === 0 ? "₹0" : `${formatInr(plan.monthlyPriceInr)}/month`}
+                {plan.monthlyPriceInr === null
+                  ? "Premium"
+                  : plan.monthlyPriceInr === 0
+                    ? "₹0"
+                    : `${formatInr(plan.monthlyPriceInr)}/month`}
               </p>
               <p className={plan.code === "premium" ? "opacity-85" : "text-muted-foreground"}>
                 {plan.summary}

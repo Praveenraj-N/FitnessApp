@@ -819,7 +819,8 @@ export interface paths {
         };
         /**
          * Analytics
-         * @description Daily totals against targets, averages and macro split (up to 92 days).
+         * @description Daily totals against targets, averages and macro split. Free: up to 14 days;
+         *     Premium: up to 92 days.
          */
         get: operations["analytics_api_v1_nutrition_analytics_get"];
         put?: never;
@@ -1153,7 +1154,7 @@ export interface paths {
         };
         /**
          * Analytics
-         * @description Weekly workouts, sets and volume; sets per muscle group; estimated 1RM trends.
+         * @description Premium. Weekly workouts, sets and volume; sets per muscle group; estimated 1RM trends.
          */
         get: operations["analytics_api_v1_workouts_analytics_get"];
         put?: never;
@@ -1411,6 +1412,351 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/billing/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Plans
+         * @description Public pricing: plans and prices come from the database, never from the client.
+         */
+        get: operations["plans_api_v1_billing_plans_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Subscription */
+        get: operations["subscription_api_v1_billing_subscription_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Checkout
+         * @description Creates the provider subscription and returns what Razorpay Checkout needs.
+         */
+        post: operations["checkout_api_v1_billing_checkout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Verify
+         * @description Checks the checkout signature. It does not grant Premium; the payment webhook does.
+         */
+        post: operations["verify_api_v1_billing_verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel
+         * @description Cancels at the end of the current period; Premium stays until then.
+         */
+        post: operations["cancel_api_v1_billing_cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payments */
+        get: operations["payments_api_v1_billing_payments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/receipts/{receipt_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Receipt
+         * @description The receipt PDF, generated once and then served from private storage.
+         */
+        get: operations["receipt_api_v1_billing_receipts__receipt_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/mock/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mock Complete
+         * @description Test checkout, available only with the mock provider (never in production): returns what
+         *     Razorpay Checkout would, and sends the signed webhooks Razorpay would.
+         */
+        post: operations["mock_complete_api_v1_billing_mock_complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/webhooks/razorpay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Razorpay Webhook
+         * @description Verifies the HMAC over the raw body, stores the event once, then applies it.
+         */
+        post: operations["razorpay_webhook_api_v1_webhooks_razorpay_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Plans
+         * @description All plans with their computed average day. Premium plans are listed but locked.
+         */
+        get: operations["list_plans_api_v1_meal_plans_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/following": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Following */
+        get: operations["following_api_v1_meal_plans_following_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Plan */
+        get: operations["get_plan_api_v1_meal_plans__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{slug}/follow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Follow
+         * @description Premium. Following a new plan replaces the current one.
+         */
+        post: operations["follow_api_v1_meal_plans__slug__follow_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/following/{following_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Unfollow */
+        delete: operations["unfollow_api_v1_meal_plans_following__following_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/following/{following_id}/substitutions/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Substitute
+         * @description Swap a planned food for another; totals are recalculated from the food database.
+         */
+        put: operations["substitute_api_v1_meal_plans_following__following_id__substitutions__item_id__put"];
+        post?: never;
+        /** Undo Substitution */
+        delete: operations["undo_substitution_api_v1_meal_plans_following__following_id__substitutions__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/following/{following_id}/log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Log Meal
+         * @description Adds one planned meal (with swaps) to the diary.
+         */
+        post: operations["log_meal_api_v1_meal_plans_following__following_id__log_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Reports */
+        get: operations["list_reports_api_v1_reports_get"];
+        put?: never;
+        /**
+         * Create Report
+         * @description Premium. Generates in the background; poll the list until it's `completed`.
+         */
+        post: operations["create_report_api_v1_reports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/{report_id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download */
+        get: operations["download_api_v1_reports__report_id__download_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1450,6 +1796,46 @@ export interface components {
          * @enum {string}
          */
         ActivityLevel: "sedentary" | "light" | "moderate" | "very_active" | "extra_active";
+        /**
+         * BillingInterval
+         * @enum {string}
+         */
+        BillingInterval: "month" | "year";
+        /** BillingPlanOut */
+        BillingPlanOut: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string | null;
+            /**
+             * Price Minor
+             * @description Price in paise.
+             */
+            price_minor: number;
+            /** Currency */
+            currency: string;
+            interval: components["schemas"]["BillingInterval"];
+            /** Monthly Equivalent Minor */
+            monthly_equivalent_minor: number;
+            /** Features */
+            features: components["schemas"]["Feature"][];
+        };
+        /** BillingStatus */
+        BillingStatus: {
+            /** Is Premium */
+            is_premium: boolean;
+            /** Entitlements */
+            entitlements: string[];
+            /** @description The active subscription, else the newest one awaiting payment confirmation. */
+            subscription: components["schemas"]["SubscriptionOut"] | null;
+            /**
+             * Activating
+             * @description Checkout verified; waiting for the payment webhook.
+             */
+            activating: boolean;
+        };
         /** BmiOut */
         BmiOut: {
             /** Bmi */
@@ -1562,6 +1948,28 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+        };
+        /** CheckoutIn */
+        CheckoutIn: {
+            /** Plan Code */
+            plan_code: string;
+        };
+        /** CheckoutOut */
+        CheckoutOut: {
+            /** Provider */
+            provider: string;
+            /** Key Id */
+            key_id: string;
+            /** Subscription Id */
+            subscription_id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Prefill Email */
+            prefill_email: string;
+            /** Prefill Name */
+            prefill_name: string | null;
         };
         /** CompletionOut */
         CompletionOut: {
@@ -1749,6 +2157,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[BillingStatus] */
+        Envelope_BillingStatus_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["BillingStatus"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[BmiOut] */
         Envelope_BmiOut_: {
             /**
@@ -1770,6 +2191,19 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["BmrOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[CheckoutOut] */
+        Envelope_CheckoutOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["CheckoutOut"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -1879,6 +2313,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[FollowingOut] */
+        Envelope_FollowingOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["FollowingOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[FoodLogOut] */
         Envelope_FoodLogOut_: {
             /**
@@ -1952,6 +2399,19 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["MeOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[MealPlanDetail] */
+        Envelope_MealPlanDetail_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["MealPlanDetail"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -2035,6 +2495,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[PlansOut] */
+        Envelope_PlansOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["PlansOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[ProfileOut] */
         Envelope_ProfileOut_: {
             /**
@@ -2069,6 +2542,19 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["RecordsOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[ReportOut] */
+        Envelope_ReportOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ReportOut"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -2134,6 +2620,19 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["TodayOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[Union[FollowingOut, NoneType]] */
+        Envelope_Union_FollowingOut__NoneType__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["FollowingOut"] | null;
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -2318,6 +2817,20 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[list[MealPlanSummary]] */
+        Envelope_list_MealPlanSummary__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["MealPlanSummary"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[list[MeasurementOut]] */
         Envelope_list_MeasurementOut__: {
             /**
@@ -2341,6 +2854,20 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["MuscleGroupOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[PaymentOut]] */
+        Envelope_list_PaymentOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["PaymentOut"][];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -2383,6 +2910,20 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["RecentFood"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[ReportOut]] */
+        Envelope_list_ReportOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["ReportOut"][];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -2537,11 +3078,37 @@ export interface components {
             /** Est 1Rm */
             est_1rm: number | null;
         };
+        /** Feature */
+        Feature: {
+            /** Code */
+            code: string;
+            /** Label */
+            label: string;
+        };
         /**
          * FitnessGoal
          * @enum {string}
          */
         FitnessGoal: "weight_loss" | "maintenance" | "muscle_gain" | "general_fitness";
+        /** FollowingOut */
+        FollowingOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Started On
+             * Format: date
+             */
+            started_on: string;
+            /**
+             * Today Index
+             * @description Which plan day today is (0-6).
+             */
+            today_index: number;
+            detail: components["schemas"]["MealPlanDetail"];
+        };
         /** FoodBrief */
         FoodBrief: {
             /**
@@ -2798,6 +3365,11 @@ export interface components {
                 [key: string]: number | string | null;
             };
         };
+        /**
+         * JobStatus
+         * @enum {string}
+         */
+        JobStatus: "pending" | "running" | "completed" | "failed";
         /** LiftPoint */
         LiftPoint: {
             /**
@@ -2814,6 +3386,17 @@ export interface components {
             /** Points */
             points: components["schemas"]["LiftPoint"][];
         };
+        /** LogPlannedMeal */
+        LogPlannedMeal: {
+            /** Day Index */
+            day_index: number;
+            meal_type: components["schemas"]["MealType"];
+            /**
+             * Log Date
+             * Format: date
+             */
+            log_date: string;
+        };
         /**
          * LogSource
          * @enum {string}
@@ -2829,6 +3412,29 @@ export interface components {
             /** Password */
             password: string;
         };
+        /** MacroTotals */
+        MacroTotals: {
+            /**
+             * Calories
+             * @default 0
+             */
+            calories: number;
+            /**
+             * Protein G
+             * @default 0
+             */
+            protein_g: number;
+            /**
+             * Carbs G
+             * @default 0
+             */
+            carbs_g: number;
+            /**
+             * Fat G
+             * @default 0
+             */
+            fat_g: number;
+        };
         /** MeOut */
         MeOut: {
             user: components["schemas"]["UserOut"];
@@ -2843,6 +3449,72 @@ export interface components {
             /** Entries */
             entries: components["schemas"]["FoodLogOut"][];
             totals: components["schemas"]["NutrientTotals"];
+        };
+        /** MealPlanDayOut */
+        MealPlanDayOut: {
+            /** Day Index */
+            day_index: number;
+            /** Items */
+            items: components["schemas"]["MealPlanItemOut"][];
+            totals: components["schemas"]["MacroTotals"];
+        };
+        /** MealPlanDetail */
+        MealPlanDetail: {
+            plan: components["schemas"]["MealPlanSummary"];
+            /** Days */
+            days: components["schemas"]["MealPlanDayOut"][];
+        };
+        /** MealPlanItemOut */
+        MealPlanItemOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            meal_type: components["schemas"]["MealType"];
+            food: components["schemas"]["PlanFood"];
+            /** Serving Label */
+            serving_label: string | null;
+            /** Quantity */
+            quantity: number;
+            /** Grams */
+            grams: number;
+            /** Calories */
+            calories: number;
+            /** Protein G */
+            protein_g: number;
+            /** Carbs G */
+            carbs_g: number;
+            /** Fat G */
+            fat_g: number;
+            /**
+             * Swapped From
+             * @description The plan's original food, when swapped.
+             */
+            swapped_from: string | null;
+        };
+        /** MealPlanSummary */
+        MealPlanSummary: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Tags */
+            tags: string[];
+            diet_type: components["schemas"]["DietType"];
+            /** Days */
+            days: number;
+            /** @description Average day, computed from the food database. */
+            average: components["schemas"]["MacroTotals"];
+            /** Is Premium */
+            is_premium: boolean;
+            /**
+             * Locked
+             * @description Premium plan and the person doesn't have Premium.
+             */
+            locked: boolean;
         };
         /**
          * MealType
@@ -2941,6 +3613,11 @@ export interface components {
             suggested_targets: components["schemas"]["TargetsOut"];
             /** Disclaimer */
             disclaimer: string;
+        };
+        /** MockCheckoutIn */
+        MockCheckoutIn: {
+            /** Subscription Id */
+            subscription_id: string;
         };
         /** MuscleGroupOut */
         MuscleGroupOut: {
@@ -3046,6 +3723,39 @@ export interface components {
          * @enum {string}
          */
         PRType: "max_weight" | "est_1rm" | "max_reps" | "max_set_volume" | "max_session_volume" | "max_duration" | "max_distance";
+        /** PaymentOut */
+        PaymentOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Amount Minor */
+            amount_minor: number;
+            /** Currency */
+            currency: string;
+            status: components["schemas"]["PaymentStatus"];
+            /** Method */
+            method: string | null;
+            /** Failure Reason */
+            failure_reason: string | null;
+            /** Paid At */
+            paid_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Receipt Id */
+            receipt_id: string | null;
+            /** Receipt Number */
+            receipt_number: string | null;
+        };
+        /**
+         * PaymentStatus
+         * @enum {string}
+         */
+        PaymentStatus: "created" | "authorized" | "captured" | "failed" | "refunded";
         /** PhotoOut */
         PhotoOut: {
             /**
@@ -3180,6 +3890,16 @@ export interface components {
             /** Notes */
             notes: string | null;
         };
+        /** PlanFood */
+        PlanFood: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
         /** PlanOut */
         PlanOut: {
             /**
@@ -3209,6 +3929,17 @@ export interface components {
             name?: string | null;
             /** Description */
             description?: string | null;
+        };
+        /** PlansOut */
+        PlansOut: {
+            /** Free Features */
+            free_features: string[];
+            /** Plans */
+            plans: components["schemas"]["BillingPlanOut"][];
+            /** Provider */
+            provider: string;
+            /** Is Test Mode */
+            is_test_mode: boolean;
         };
         /** PreviousPerformance */
         PreviousPerformance: {
@@ -3404,6 +4135,57 @@ export interface components {
              */
             health_data_consent: true;
         };
+        /** ReportCreate */
+        ReportCreate: {
+            type: components["schemas"]["ReportType"];
+            /** @default pdf */
+            format: components["schemas"]["ReportFormat"];
+            /**
+             * Period Start
+             * @description Any date in the week or month to report on (default: the last full one).
+             */
+            period_start?: string | null;
+        };
+        /**
+         * ReportFormat
+         * @enum {string}
+         */
+        ReportFormat: "pdf" | "csv";
+        /** ReportOut */
+        ReportOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            type: components["schemas"]["ReportType"];
+            format: components["schemas"]["ReportFormat"];
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /**
+             * Period End
+             * Format: date
+             */
+            period_end: string;
+            status: components["schemas"]["JobStatus"];
+            /** Error */
+            error: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Completed At */
+            completed_at: string | null;
+        };
+        /**
+         * ReportType
+         * @enum {string}
+         */
+        ReportType: "weekly" | "monthly";
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
             /** Token */
@@ -3801,6 +4583,46 @@ export interface components {
          * @enum {string}
          */
         SexForCalculation: "male" | "female" | "unspecified";
+        /** SubscriptionOut */
+        SubscriptionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            plan: components["schemas"]["BillingPlanOut"];
+            status: components["schemas"]["SubscriptionStatus"];
+            /** Provider */
+            provider: string;
+            /** Current Period Start */
+            current_period_start: string | null;
+            /** Current Period End */
+            current_period_end: string | null;
+            /** Cancel At Period End */
+            cancel_at_period_end: boolean;
+            /** Cancelled At */
+            cancelled_at: string | null;
+        };
+        /**
+         * SubscriptionStatus
+         * @enum {string}
+         */
+        SubscriptionStatus: "created" | "pending" | "active" | "halted" | "cancelled" | "completed" | "expired";
+        /** SubstitutionIn */
+        SubstitutionIn: {
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /** Serving Id */
+            serving_id?: string | null;
+            /**
+             * Quantity
+             * @description Servings, or grams when no serving.
+             */
+            quantity: number | string;
+        };
         /**
          * SuggestionKind
          * @enum {string}
@@ -4001,6 +4823,15 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** VerifyIn */
+        VerifyIn: {
+            /** Razorpay Payment Id */
+            razorpay_payment_id: string;
+            /** Razorpay Subscription Id */
+            razorpay_subscription_id: string;
+            /** Razorpay Signature */
+            razorpay_signature: string;
         };
         /** WeekStats */
         WeekStats: {
@@ -6965,6 +7796,576 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_list_Insight__"];
+                };
+            };
+        };
+    };
+    plans_api_v1_billing_plans_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_PlansOut_"];
+                };
+            };
+        };
+    };
+    subscription_api_v1_billing_subscription_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_BillingStatus_"];
+                };
+            };
+        };
+    };
+    checkout_api_v1_billing_checkout_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckoutIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_CheckoutOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verify_api_v1_billing_verify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_BillingStatus_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_api_v1_billing_cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_BillingStatus_"];
+                };
+            };
+        };
+    };
+    payments_api_v1_billing_payments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_PaymentOut__"];
+                };
+            };
+        };
+    };
+    receipt_api_v1_billing_receipts__receipt_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                receipt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mock_complete_api_v1_billing_mock_complete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MockCheckoutIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_dict_str__str__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    razorpay_webhook_api_v1_webhooks_razorpay_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-razorpay-signature"?: string;
+                "x-razorpay-event-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_plans_api_v1_meal_plans_get: {
+        parameters: {
+            query?: {
+                tag?: string | null;
+                diet?: components["schemas"]["DietType"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_MealPlanSummary__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    following_api_v1_meal_plans_following_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Union_FollowingOut__NoneType__"];
+                };
+            };
+        };
+    };
+    get_plan_api_v1_meal_plans__slug__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_MealPlanDetail_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    follow_api_v1_meal_plans__slug__follow_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FollowingOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unfollow_api_v1_meal_plans_following__following_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                following_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    substitute_api_v1_meal_plans_following__following_id__substitutions__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                following_id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubstitutionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FollowingOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    undo_substitution_api_v1_meal_plans_following__following_id__substitutions__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                following_id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_FollowingOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    log_meal_api_v1_meal_plans_following__following_id__log_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                following_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LogPlannedMeal"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_FoodLogOut__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_reports_api_v1_reports_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_ReportOut__"];
+                };
+            };
+        };
+    };
+    create_report_api_v1_reports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ReportOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_api_v1_reports__report_id__download_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

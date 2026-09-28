@@ -28,6 +28,11 @@ class AIProvider(StrEnum):
     MOCK = "mock"
 
 
+class PaymentProvider(StrEnum):
+    MOCK = "mock"
+    RAZORPAY = "razorpay"
+
+
 class EmailProvider(StrEnum):
     CONSOLE = "console"
     MEMORY = "memory"
@@ -99,9 +104,16 @@ class Settings(BaseSettings):
     ai_coach_turn_timeout_s: float = 60
     ai_scan_daily_limit: int = 30
     ai_coach_daily_limit: int = 60
-    # Premium arrives in Phase 7; until then AI features need only a verified email.
-    ai_require_premium: bool = False
     scan_retention_days: int = 30
+
+    # Payments. "mock" simulates Razorpay (signed checkout and webhooks) and is refused in
+    # production. Secrets come from the environment only.
+    payment_provider: PaymentProvider = PaymentProvider.MOCK
+    razorpay_key_id: str = ""
+    razorpay_key_secret: str = ""
+    razorpay_webhook_secret: str = ""
+    razorpay_api_base: str = "https://api.razorpay.com/v1"
+    mock_payment_secret: str = "mock-payment-secret-for-development-only"  # noqa: S105
 
     @field_validator("cors_origins", mode="before")
     @classmethod
@@ -119,6 +131,15 @@ class Settings(BaseSettings):
             if self.email_provider in (EmailProvider.CONSOLE, EmailProvider.MEMORY):
                 raise ValueError("A real EMAIL_PROVIDER is required in production")
             self.cookie_secure = True
+            if self.payment_provider is PaymentProvider.MOCK:
+                raise ValueError("PAYMENT_PROVIDER=mock is not allowed in production")
+        if self.payment_provider is PaymentProvider.RAZORPAY and not (
+            self.razorpay_key_id and self.razorpay_key_secret and self.razorpay_webhook_secret
+        ):
+            raise ValueError(
+                "RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET and RAZORPAY_WEBHOOK_SECRET are required "
+                "when PAYMENT_PROVIDER=razorpay"
+            )
         uses_anthropic = AIProvider.ANTHROPIC in (self.ai_vision_provider, self.ai_llm_provider)
         if uses_anthropic and not self.anthropic_api_key:
             raise ValueError("ANTHROPIC_API_KEY is required when an AI provider is 'anthropic'")

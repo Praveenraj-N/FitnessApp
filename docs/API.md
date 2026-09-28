@@ -165,27 +165,41 @@ Foods hold nutrients **per 100 g**. Diary entries store a snapshot of the nutrie
 | GET | `/ai/insights` | 🔐 | Up to 4 rule-based insights (`kind`: attention, suggestion or positive) with the numbers behind each and a link. No model call. |
 
 ### Meal plans — `/meal-plans`
-| GET | `/meal-plans?tag=&diet=` | 🔐 | Premium plans are listed but locked |
+⭐ = Premium entitlement, checked on the server (403 `PREMIUM_REQUIRED` otherwise).
+
+| Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET | `/meal-plans/{slug}` | 🔐 / ⭐ premium plans | Computed totals |
-| POST | `/meal-plans/{slug}/follow` | 🔐⭐ | |
-| PUT | `/meal-plans/following/{id}/substitutions/{item_id}` | 🔐⭐ | Food swap; totals are recomputed |
-| POST | `/meal-plans/following/{id}/log?day=&meal_type=` | 🔐⭐ | Log a planned meal to the diary |
+| GET | `/meal-plans?tag=&diet=` | 🔐 | All published plans with the average day computed from the food database; premium plans are listed with `locked: true` |
+| GET | `/meal-plans/{slug}` | 🔐 / ⭐ premium plans | 7 days of meals with per-item and per-day nutrition |
+| GET | `/meal-plans/following` | 🔐 | The plan being followed (with swaps applied) and today's day index, or `null` |
+| POST | `/meal-plans/{slug}/follow` | 🔐⭐ | Follow a plan (replaces the current one) |
+| DELETE | `/meal-plans/following/{id}` | 🔐 | Stop following |
+| PUT / DELETE | `/meal-plans/following/{id}/substitutions/{item_id}` | 🔐⭐ | `{food_id, serving_id?, quantity}`: swap a planned food; totals are recalculated. DELETE undoes it. |
+| POST | `/meal-plans/following/{id}/log` | 🔐⭐ | `{day_index, meal_type, log_date}`: adds that planned meal (with swaps) to the diary as `source: "meal_plan"` |
+
+### Reports — `/reports`
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/reports` | 🔐 | Your reports and their status |
+| POST | `/reports` | 🔐⭐ | `{type: weekly\|monthly, format: pdf\|csv, period_start?}`. Defaults to the last full week (Mon-Sun) or month. Generated in the background (`202`); 20 per hour. |
+| GET | `/reports/{id}/download` | 🔐 | The PDF or CSV (owner only) |
 
 ### Billing — `/billing`
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET | `/billing/plans` | 🔓 | Central plan configuration (pricing page) |
-| GET | `/billing/subscription` | 🔐 | Current plan, status, dates |
-| POST | `/billing/checkout` | 🔐✉️ | Creates the provider subscription and returns checkout parameters |
-| POST | `/billing/verify` | 🔐 | Checks the checkout signature. It **does not** activate the subscription. |
-| POST | `/billing/cancel` | 🔐 | Cancels at period end |
-| GET | `/billing/payments` | 🔐 | Payment history |
-| GET | `/billing/invoices/{id}` | 🔐 | Presigned invoice PDF |
+| GET | `/billing/plans` | 🔓 | Plans and prices from the `plans` table, the free tier's features, the provider and whether it's test mode. The pricing pages read this; prices are never hard-coded. |
+| GET | `/billing/subscription` | 🔐 | `is_premium`, `entitlements`, the subscription (plan, status, period, `cancel_at_period_end`), and `activating` while a verified checkout waits for its webhook |
+| POST | `/billing/checkout` | 🔐✉️ | `{plan_code}`. Creates the provider subscription and returns what Razorpay Checkout needs. 409 `ALREADY_SUBSCRIBED`; 10 per hour. |
+| POST | `/billing/verify` | 🔐 | Razorpay's `{razorpay_payment_id, razorpay_subscription_id, razorpay_signature}`. Checks the HMAC and moves `created` → `pending` (conditional update, so it never undoes an activation that a faster webhook already applied). It **does not** grant Premium. |
+| POST | `/billing/cancel` | 🔐 | Cancels at the end of the period; Premium stays until then |
+| GET | `/billing/payments` | 🔐 | Payment history with receipt numbers |
+| GET | `/billing/receipts/{id}` | 🔐 | Receipt PDF (generated once, then served from private storage). A payment receipt, not a GST tax invoice. |
+| POST | `/billing/mock/complete` | 🔐, mock provider only | Test mode: returns what Razorpay Checkout would and queues the signed webhooks Razorpay would send. 404 with a real provider; the mock provider is refused in production. |
 
 ### Webhooks — `/webhooks`
-| POST | `/webhooks/razorpay` | signature | Verifies HMAC over the raw body, stores the event idempotently, applies state. Exempt from CSRF and cookie auth. |
+| Method | Path | Access | Purpose |
 |---|---|---|---|
+| POST | `/webhooks/razorpay` | signature | HMAC-SHA256 of the raw body with `RAZORPAY_WEBHOOK_SECRET` (`X-Razorpay-Signature`); 400 if invalid. The event is stored once per `X-Razorpay-Event-Id` (a replay returns `duplicate`), then applied under a row lock: subscription status by an explicit state machine (older events never overwrite newer state; finished subscriptions never reopen), payments upserted, a receipt issued for each captured payment. Exempt from CSRF and cookie auth. |
 
 ### Notifications — `/notifications`
 | GET | `/notifications?unread=` | 🔐 | |

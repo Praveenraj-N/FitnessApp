@@ -175,3 +175,43 @@ class AIFeature(StrEnum):
     FOOD_SCAN = "food_scan"
     COACH = "coach"
     INSIGHT = "insight"
+
+
+class BillingInterval(StrEnum):
+    MONTH = "month"
+    YEAR = "year"
+
+
+class SubscriptionStatus(StrEnum):
+    CREATED = "created"  # checkout started, nothing paid
+    PENDING = "pending"  # checkout signature verified; waiting for the webhook
+    ACTIVE = "active"
+    HALTED = "halted"  # renewal failed after retries
+    CANCELLED = "cancelled"
+    COMPLETED = "completed"
+    EXPIRED = "expired"
+
+
+class PaymentStatus(StrEnum):
+    CREATED = "created"
+    AUTHORIZED = "authorized"
+    CAPTURED = "captured"
+    FAILED = "failed"
+    REFUNDED = "refunded"
+
+
+class ReportType(StrEnum):
+    WEEKLY = "weekly"
+    MONTHLY = "monthly"
+
+
+class ReportFormat(StrEnum):
+    PDF = "pdf"
+    CSV = "csv"
+
+
+class JobStatus(StrEnum):
+    PENDING = "pending"
+    RUNNING = "running"
+    COMPLETED = "completed"
+    FAILED = "failed"
