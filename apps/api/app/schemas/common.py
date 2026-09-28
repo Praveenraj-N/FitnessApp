@@ -19,3 +19,8 @@ def ok[T](data: T, meta: dict[str, Any] | None = None) -> Envelope[T]:
 
 class ORMModel(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+
+
+class Page[T](BaseModel):
+    items: list[T]
+    total: int

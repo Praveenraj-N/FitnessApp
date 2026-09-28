@@ -6,6 +6,7 @@ import {
   Dumbbell,
   Flame,
   Lightbulb,
+  Megaphone,
   Play,
   Soup,
   Sparkles,
@@ -17,6 +18,7 @@ import { NutritionSummary } from "@/components/nutrition/nutrition-summary";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/states";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAnnouncements } from "@/lib/api/admin";
 import { useInsights } from "@/lib/api/ai";
 import { errorMessage } from "@/lib/api/client";
 import { useDiary } from "@/lib/api/nutrition";
@@ -70,6 +72,8 @@ export default function DashboardPage() {
           {firstName ? `, ${firstName}` : ""}
         </h1>
       </header>
+
+      <Announcements />
 
       {diary.isPending ? (
         <Skeleton className="h-64 rounded-2xl" />
@@ -377,6 +381,32 @@ function InsightsCard() {
           })}
         </ul>
       )}
+    </section>
+  );
+}
+
+function Announcements() {
+  const notes = useAnnouncements();
+  if (!notes.data?.length) return null;
+  return (
+    <section aria-label="Announcements" className="grid gap-2">
+      {notes.data.map((a) => (
+        <div key={a.id} className="flex gap-3 rounded-xl border border-brinjal/30 bg-brinjal/5 p-4">
+          <Megaphone className="mt-0.5 size-5 shrink-0 text-brinjal" aria-hidden />
+          <div className="grid gap-0.5">
+            <p className="font-semibold">{a.title}</p>
+            <p className="text-sm">{a.body}</p>
+            {a.link_href && a.link_label && (
+              <Link
+                href={a.link_href}
+                className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                {a.link_label}
+              </Link>
+            )}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }

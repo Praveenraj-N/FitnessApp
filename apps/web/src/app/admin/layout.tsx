@@ -2,6 +2,7 @@
 
 import { ShieldX } from "lucide-react";
 
+import { AdminNav } from "@/components/admin/admin-ui";
 import { AppShell } from "@/components/layout/app-shell";
 import { AuthGate } from "@/components/layout/auth-gate";
 import { EmptyState } from "@/components/states";
@@ -13,7 +14,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {(me) => (
         <AppShell user={me.user}>
           {me.user.role === "admin" || me.user.role === "super_admin" ? (
-            children
+            <>
+              <h1 className="mb-4 text-3xl md:text-4xl">Admin</h1>
+              <AdminNav />
+              {children}
+            </>
           ) : (
             <EmptyState
               icon={ShieldX}

@@ -207,16 +207,31 @@ Foods hold nutrients **per 100 g**. Diary entries store a snapshot of the nutrie
 | POST | `/notifications/{id}/read`, `/notifications/read-all` | 🔐 | |
 | GET/PUT | `/notifications/preferences` | 🔐 | |
 
-### Admin — `/admin` (all 🛡️; every mutation is audit-logged)
-| Area | Endpoints |
-|---|---|
-| Metrics | `GET /admin/metrics/overview` (users, active, premium, revenue, logs, scans, sessions, DAU/MAU, conversions), `GET /admin/metrics/timeseries?metric=` |
-| Users | `GET /admin/users`, `GET /admin/users/{id}`, `PATCH /admin/users/{id}` (status, role — super_admin only) |
-| Foods | CRUD `/admin/foods`, `POST /admin/foods/{id}/verify`, `POST /admin/foods/import` (CSV) |
-| Exercises | CRUD `/admin/exercises` |
-| Meal plans / content | CRUD `/admin/meal-plans`, `/admin/content` |
-| Billing | `GET /admin/payments`, `GET /admin/subscriptions`, `GET /admin/payment-events` |
-| Ops | `GET /admin/audit-logs`, `GET /admin/system/health` (DB, Redis, queue depth, provider status, error rates) |
+### Admin — `/admin`
+🛡️ = role `admin` or `super_admin`, enforced on the router, so every route below has it. A test walks the OpenAPI schema and checks every admin operation returns 401 without a session and 403 for a normal account. Every change writes an audit entry (`admin.*`) with before/after values.
+
+| Area | Method | Path | Notes |
+|---|---|---|---|
+| Metrics | GET | `/admin/metrics/overview` | Accounts, verified, new (7/30 days), active (1/7/30 days: logged food, a workout, a weigh-in or used AI), Premium, conversion, MRR (yearly plans spread over 12 months), revenue collected in 30 days, food entries, workouts, scans, coach messages, AI cost |
+| | GET | `/admin/metrics/timeseries?metric=&days=` | Daily values (India time) for `signups`, `active_users`, `food_logs`, `workouts`, `scans`, `revenue`; 7 to 90 days |
+| Users | GET | `/admin/users?q=&role=&status=&limit=&offset=` | Search by email or name |
+| | GET | `/admin/users/{id}` | Account, profile summary and activity counts (not the logs themselves), subscription, signed-in devices |
+| | PATCH | `/admin/users/{id}` | `{status?, role?, current_password?, reason?}`. Suspending signs the person out everywhere at once. Only a `super_admin` can change roles, and must re-enter their password (`REAUTH_REQUIRED`). Nobody can change their own account or one of equal or higher rank. |
+| Foods | GET / POST | `/admin/foods`, `/admin/foods/{id}` | The shared database only (people's custom foods aren't admin data). New foods have source `admin`; calories are checked against the macros. |
+| | PATCH | `/admin/foods/{id}` | Names, aliases, category, diet, portions, `is_active` (foods are hidden, never deleted). Nutrients of dataset foods (USDA, INDB) are locked (`NUTRIENTS_LOCKED`); only `admin` foods' nutrients can be edited. |
+| | POST | `/admin/foods/{id}/verify?verified=` | |
+| | POST | `/admin/foods/import?dry_run=` | UTF-8 CSV up to 2 MB and 2,000 rows: `ref, name, aliases (\| separated), category, diet_type, calories, protein_g, carbs_g, fat_g, fiber_g, sugar_g, sodium_mg, serving_label, serving_grams, source` (per 100 g). Existing `ref`s update. Dry run by default; any row error saves nothing. |
+| Exercises | GET / POST / PATCH | `/admin/exercises`, `/admin/exercises/{id}` | Library exercises; hide with `is_active: false` |
+| Meal plans | GET / PATCH | `/admin/meal-plans`, `/admin/meal-plans/{slug}` | Followers count; publish, unpublish, free or Premium, name and description. Plan contents come from `seeds/meal_plans.yaml`. |
+| Content | GET / POST / PUT / DELETE | `/admin/announcements`, `/admin/announcements/{id}` | Dashboard notices: title, body, optional link (app path or https only), date window, published |
+| Billing | GET | `/admin/payments`, `/admin/subscriptions`, `/admin/payment-events?failed_only=` | Read-only |
+| Ops | GET | `/admin/audit-logs?action=&actor=&target_id=` | `action` is a prefix, e.g. `admin.` |
+| | GET | `/admin/system/health` | Database and migrations, a storage write/read probe, provider modes, failures in the last 24 hours (scans, AI calls, reports, webhooks, stuck webhooks), running jobs |
+
+### Content — `/announcements`
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/announcements` | 🔐 | Published announcements for today (up to 3), shown on the dashboard |
 
 ### Health
 | GET | `/health/live`, `/health/ready` | 🔓 | Liveness, and readiness (DB and Redis ping) |

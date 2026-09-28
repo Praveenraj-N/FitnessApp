@@ -1,9 +1,11 @@
 from fastapi import APIRouter
 
 from app.api.v1.routes import (
+    admin,
     ai,
     auth,
     billing,
+    content,
     health,
     meal_plans,
     nutrition,
@@ -30,3 +32,5 @@ api_router.include_router(billing.router)
 api_router.include_router(billing.webhooks)
 api_router.include_router(meal_plans.router)
 api_router.include_router(reports.router)
+api_router.include_router(content.router)
+api_router.include_router(admin.router)

@@ -237,7 +237,24 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 
 **Tests:** webhook signature/duplicate/out-of-order tests; entitlement tests for every premium route; E2E premium purchase with Razorpay test mode (manual) and mock provider (CI).
 
-## Phase 8 — Admin (P2)
+## Phase 8 — Admin (P2) ✅
+
+**Status (2026-09-28):**
+* **Admin API:** role checked on the router; every change audit-logged with before/after values.
+  * Metrics overview and daily time series.
+  * Users: search, detail with activity counts (not the logs themselves), suspend or reactivate (signs the person out everywhere at once).
+  * Roles: `super_admin` only, with password re-entry.
+  * Food database: create, edit, hide and verify. Dataset nutrients stay locked. CSV import with a dry run, where any error saves nothing.
+  * Exercises, meal-plan publishing and pricing tier, and dashboard announcements (the "content" area).
+  * Payments, subscriptions and webhook events, the audit log, and system health.
+* **Admin UI:** `/admin` with an overview (stats and a daily chart per metric), users, foods (add, edit, verify, hide, import CSV), exercises, meal plans, announcements, payments (three tabs), audit log (filters and details) and system health (auto-refreshing).
+* **Tests:** 240 backend tests pass, including a test that walks every admin operation in the OpenAPI schema and checks 401 without a session and 403 for a normal account, plus audit checks for each kind of change. 30 Playwright tests pass, including an admin journey: promote via CLI, suspend (the member is signed out), add and verify a food, publish an announcement, check the audit log and system health.
+
+**Deviations:**
+* "Content" means dashboard announcements.
+* Meal plan contents are still edited in the seed file (admins manage publishing and tier).
+* Admin foods and exercises can't be deleted, only hidden, because diary entries and workouts point to them.
+
 
 **Deliverables:** admin shell, metrics overview + time series, user management, food DB management (incl. CSV import and verify), exercises, meal plans, content, payments/subscriptions/events views, audit log viewer, system health.
 

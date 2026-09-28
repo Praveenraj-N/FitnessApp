@@ -1757,6 +1757,365 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/announcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Active
+         * @description Published announcements for today, newest first (at most 3).
+         */
+        get: operations["active_api_v1_announcements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/metrics/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Overview */
+        get: operations["overview_api_v1_admin_metrics_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/metrics/timeseries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Timeseries */
+        get: operations["timeseries_api_v1_admin_metrics_timeseries_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Users */
+        get: operations["users_api_v1_admin_users_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/users/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** User */
+        get: operations["user_api_v1_admin_users__user_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update User
+         * @description Suspend or reactivate (admins), or change a role (super admins, with their password).
+         */
+        patch: operations["update_user_api_v1_admin_users__user_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/foods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Foods */
+        get: operations["foods_api_v1_admin_foods_get"];
+        put?: never;
+        /** Create Food */
+        post: operations["create_food_api_v1_admin_foods_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/foods/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import Foods
+         * @description Creates or updates admin foods keyed by `ref`. Dry run by default; any row error saves
+         *     nothing.
+         */
+        post: operations["import_foods_api_v1_admin_foods_import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/foods/{food_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Food */
+        get: operations["food_api_v1_admin_foods__food_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Food
+         * @description Deactivate with `is_active: false` (foods are never deleted: diary entries point to them).
+         */
+        patch: operations["update_food_api_v1_admin_foods__food_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/foods/{food_id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify Food */
+        post: operations["verify_food_api_v1_admin_foods__food_id__verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/exercises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exercises */
+        get: operations["exercises_api_v1_admin_exercises_get"];
+        put?: never;
+        /** Create Exercise */
+        post: operations["create_exercise_api_v1_admin_exercises_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/exercises/{exercise_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Exercise */
+        patch: operations["update_exercise_api_v1_admin_exercises__exercise_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/meal-plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Meal Plans */
+        get: operations["meal_plans_api_v1_admin_meal_plans_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/meal-plans/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Meal Plan */
+        patch: operations["update_meal_plan_api_v1_admin_meal_plans__slug__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/announcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Announcements */
+        get: operations["announcements_api_v1_admin_announcements_get"];
+        put?: never;
+        /** Create Announcement */
+        post: operations["create_announcement_api_v1_admin_announcements_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/announcements/{announcement_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Announcement */
+        put: operations["update_announcement_api_v1_admin_announcements__announcement_id__put"];
+        post?: never;
+        /** Delete Announcement */
+        delete: operations["delete_announcement_api_v1_admin_announcements__announcement_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payments */
+        get: operations["payments_api_v1_admin_payments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/subscriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Subscriptions */
+        get: operations["subscriptions_api_v1_admin_subscriptions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/payment-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payment Events */
+        get: operations["payment_events_api_v1_admin_payment_events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Audit Logs */
+        get: operations["audit_logs_api_v1_admin_audit_logs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/system/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** System Health */
+        get: operations["system_health_api_v1_admin_system_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1774,6 +2133,11 @@ export interface components {
             /** Quotas */
             quotas: components["schemas"]["UsageQuota"][];
         };
+        /**
+         * AccountStatus
+         * @enum {string}
+         */
+        AccountStatus: "active" | "suspended" | "pending_deletion" | "deleted";
         /** AchievementOut */
         AchievementOut: {
             /** Code */
@@ -1796,6 +2160,512 @@ export interface components {
          * @enum {string}
          */
         ActivityLevel: "sedentary" | "light" | "moderate" | "very_active" | "extra_active";
+        /** AdminExerciseIn */
+        AdminExerciseIn: {
+            /** Name */
+            name: string;
+            /** Aliases */
+            aliases?: string[];
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Primary Muscle Slug */
+            primary_muscle_slug: string;
+            equipment: components["schemas"]["Equipment"];
+            difficulty: components["schemas"]["Difficulty"];
+            mechanic: components["schemas"]["Mechanic"];
+            tracking_type: components["schemas"]["TrackingType"];
+            /** Instructions */
+            instructions?: string[];
+            /** Safety Notes */
+            safety_notes?: string | null;
+            /** Video Url */
+            video_url?: string | null;
+        };
+        /** AdminExerciseRow */
+        AdminExerciseRow: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Primary Muscle */
+            primary_muscle: string;
+            equipment: components["schemas"]["Equipment"];
+            difficulty: components["schemas"]["Difficulty"];
+            /** Is Active */
+            is_active: boolean;
+            /** Is Custom */
+            is_custom: boolean;
+        };
+        /** AdminExerciseUpdate */
+        AdminExerciseUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Aliases */
+            aliases?: string[] | null;
+            /** Description */
+            description?: string | null;
+            difficulty?: components["schemas"]["Difficulty"] | null;
+            /** Instructions */
+            instructions?: string[] | null;
+            /** Safety Notes */
+            safety_notes?: string | null;
+            /** Video Url */
+            video_url?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
+        };
+        /** AdminFoodCreate */
+        AdminFoodCreate: {
+            /** Calories Per 100 */
+            calories_per_100: number | string;
+            /** Protein Per 100 */
+            protein_per_100: number | string;
+            /** Carbs Per 100 */
+            carbs_per_100: number | string;
+            /** Fat Per 100 */
+            fat_per_100: number | string;
+            /** Fiber Per 100 */
+            fiber_per_100?: number | string | null;
+            /** Sugar Per 100 */
+            sugar_per_100?: number | string | null;
+            /** Sodium Mg Per 100 */
+            sodium_mg_per_100?: number | string | null;
+            /** Name */
+            name: string;
+            /** Aliases */
+            aliases?: string[];
+            /** Category Slug */
+            category_slug?: string | null;
+            /** Cuisine */
+            cuisine?: string | null;
+            diet_type: components["schemas"]["DietType"];
+            /** Servings */
+            servings?: components["schemas"]["AdminServing-Input"][];
+            /** Source Description */
+            source_description?: string | null;
+            /**
+             * Verified
+             * @default false
+             */
+            verified: boolean;
+        };
+        /** AdminFoodDetail */
+        AdminFoodDetail: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Aliases */
+            aliases: string[];
+            /** Category */
+            category: string | null;
+            diet_type: components["schemas"]["DietType"];
+            /** Calories Per 100 */
+            calories_per_100: number;
+            /** Protein Per 100 */
+            protein_per_100: number;
+            /** Carbs Per 100 */
+            carbs_per_100: number;
+            /** Fat Per 100 */
+            fat_per_100: number;
+            source: components["schemas"]["FoodSource"];
+            /** Verified */
+            verified: boolean;
+            /** Is Active */
+            is_active: boolean;
+            /** Servings */
+            servings: number;
+            /** Category Slug */
+            category_slug: string | null;
+            /** Cuisine */
+            cuisine: string | null;
+            /** Fiber Per 100 */
+            fiber_per_100: number | null;
+            /** Sugar Per 100 */
+            sugar_per_100: number | null;
+            /** Sodium Mg Per 100 */
+            sodium_mg_per_100: number | null;
+            /** Source Ref */
+            source_ref: string | null;
+            /** Source Description */
+            source_description: string | null;
+            /** Serving List */
+            serving_list: components["schemas"]["AdminServing-Output"][];
+            /**
+             * Nutrients Editable
+             * @description Nutrients of foods from external datasets are locked to keep their provenance.
+             */
+            nutrients_editable: boolean;
+        };
+        /** AdminFoodRow */
+        AdminFoodRow: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Aliases */
+            aliases: string[];
+            /** Category */
+            category: string | null;
+            diet_type: components["schemas"]["DietType"];
+            /** Calories Per 100 */
+            calories_per_100: number;
+            /** Protein Per 100 */
+            protein_per_100: number;
+            /** Carbs Per 100 */
+            carbs_per_100: number;
+            /** Fat Per 100 */
+            fat_per_100: number;
+            source: components["schemas"]["FoodSource"];
+            /** Verified */
+            verified: boolean;
+            /** Is Active */
+            is_active: boolean;
+            /** Servings */
+            servings: number;
+        };
+        /**
+         * AdminFoodUpdate
+         * @description Only the fields sent change. Nutrient changes are refused for dataset foods.
+         */
+        AdminFoodUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Aliases */
+            aliases?: string[] | null;
+            /** Category Slug */
+            category_slug?: string | null;
+            /** Cuisine */
+            cuisine?: string | null;
+            diet_type?: components["schemas"]["DietType"] | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Calories Per 100 */
+            calories_per_100?: number | string | null;
+            /** Protein Per 100 */
+            protein_per_100?: number | string | null;
+            /** Carbs Per 100 */
+            carbs_per_100?: number | string | null;
+            /** Fat Per 100 */
+            fat_per_100?: number | string | null;
+            /** Fiber Per 100 */
+            fiber_per_100?: number | string | null;
+            /** Sugar Per 100 */
+            sugar_per_100?: number | string | null;
+            /** Sodium Mg Per 100 */
+            sodium_mg_per_100?: number | string | null;
+            /** Servings */
+            servings?: components["schemas"]["AdminServing-Input"][] | null;
+        };
+        /** AdminMealPlanRow */
+        AdminMealPlanRow: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            diet_type: components["schemas"]["DietType"];
+            /** Target Calories */
+            target_calories: number;
+            /** Is Premium */
+            is_premium: boolean;
+            /** Is Published */
+            is_published: boolean;
+            /** Followers */
+            followers: number;
+        };
+        /** AdminMealPlanUpdate */
+        AdminMealPlanUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Is Premium */
+            is_premium?: boolean | null;
+            /** Is Published */
+            is_published?: boolean | null;
+        };
+        /** AdminPaymentEventRow */
+        AdminPaymentEventRow: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Provider */
+            provider: string;
+            /** Provider Event Id */
+            provider_event_id: string;
+            /** Event Type */
+            event_type: string;
+            /**
+             * Received At
+             * Format: date-time
+             */
+            received_at: string;
+            /** Processed At */
+            processed_at: string | null;
+            /** Processing Error */
+            processing_error: string | null;
+        };
+        /** AdminPaymentRow */
+        AdminPaymentRow: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** User Email */
+            user_email: string | null;
+            /** Amount Minor */
+            amount_minor: number;
+            /** Currency */
+            currency: string;
+            status: components["schemas"]["PaymentStatus"];
+            /** Method */
+            method: string | null;
+            /** Provider */
+            provider: string;
+            /** Provider Payment Id */
+            provider_payment_id: string;
+            /** Failure Reason */
+            failure_reason: string | null;
+            /** Paid At */
+            paid_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** AdminServing */
+        "AdminServing-Input": {
+            /** Label */
+            label: string;
+            /** Grams */
+            grams: number | string;
+            /**
+             * Is Default
+             * @default false
+             */
+            is_default: boolean;
+        };
+        /** AdminServing */
+        "AdminServing-Output": {
+            /** Label */
+            label: string;
+            /** Grams */
+            grams: string;
+            /**
+             * Is Default
+             * @default false
+             */
+            is_default: boolean;
+        };
+        /** AdminSubscriptionRow */
+        AdminSubscriptionRow: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** User Email */
+            user_email: string | null;
+            /** Plan */
+            plan: string;
+            status: components["schemas"]["SubscriptionStatus"];
+            /** Provider */
+            provider: string;
+            /** Provider Subscription Id */
+            provider_subscription_id: string;
+            /** Current Period End */
+            current_period_end: string | null;
+            /** Cancel At Period End */
+            cancel_at_period_end: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** AdminUserDetail */
+        AdminUserDetail: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Email */
+            email: string;
+            /** Name */
+            name: string | null;
+            role: components["schemas"]["UserRole"];
+            status: components["schemas"]["AccountStatus"];
+            /** Email Verified */
+            email_verified: boolean;
+            /** Is Premium */
+            is_premium: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Last Login At */
+            last_login_at: string | null;
+            /** Onboarded */
+            onboarded: boolean;
+            /** Goal */
+            goal: string | null;
+            /** Diet */
+            diet: string | null;
+            /** Food Logs */
+            food_logs: number;
+            /** Workouts */
+            workouts: number;
+            /** Weigh Ins */
+            weigh_ins: number;
+            /** Scans */
+            scans: number;
+            /** Coach Messages */
+            coach_messages: number;
+            /** Active Sessions */
+            active_sessions: number;
+            subscription_status: components["schemas"]["SubscriptionStatus"] | null;
+            /** Subscription Plan */
+            subscription_plan: string | null;
+            /** Subscription Period End */
+            subscription_period_end: string | null;
+        };
+        /** AdminUserRow */
+        AdminUserRow: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Email */
+            email: string;
+            /** Name */
+            name: string | null;
+            role: components["schemas"]["UserRole"];
+            status: components["schemas"]["AccountStatus"];
+            /** Email Verified */
+            email_verified: boolean;
+            /** Is Premium */
+            is_premium: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Last Login At */
+            last_login_at: string | null;
+        };
+        /** AdminUserUpdate */
+        AdminUserUpdate: {
+            /** Status */
+            status?: ("active" | "suspended") | null;
+            role?: components["schemas"]["UserRole"] | null;
+            /**
+             * Current Password
+             * @description Your own password; required to change someone's role.
+             */
+            current_password?: string | null;
+            /** Reason */
+            reason?: string | null;
+        };
+        /** AnnouncementIn */
+        AnnouncementIn: {
+            /** Title */
+            title: string;
+            /** Body */
+            body: string;
+            /** Link Href */
+            link_href?: string | null;
+            /** Link Label */
+            link_label?: string | null;
+            /** Starts On */
+            starts_on?: string | null;
+            /** Ends On */
+            ends_on?: string | null;
+            /**
+             * Is Published
+             * @default false
+             */
+            is_published: boolean;
+        };
+        /** AnnouncementOut */
+        AnnouncementOut: {
+            /** Title */
+            title: string;
+            /** Body */
+            body: string;
+            /** Link Href */
+            link_href?: string | null;
+            /** Link Label */
+            link_label?: string | null;
+            /** Starts On */
+            starts_on?: string | null;
+            /** Ends On */
+            ends_on?: string | null;
+            /**
+             * Is Published
+             * @default false
+             */
+            is_published: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** AuditRow */
+        AuditRow: {
+            /** Id */
+            id: number;
+            /** Action */
+            action: string;
+            /** Actor Email */
+            actor_email: string | null;
+            /** Target Type */
+            target_type: string | null;
+            /** Target Id */
+            target_id: string | null;
+            /** Ip */
+            ip: string | null;
+            /** Metadata */
+            metadata: {
+                [key: string]: unknown;
+            };
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /**
          * BillingInterval
          * @enum {string}
@@ -1883,6 +2753,14 @@ export interface components {
             /**
              * File
              * @description Meal photo: JPEG, PNG, WebP or HEIC, up to 10 MB
+             */
+            file: string;
+        };
+        /** Body_import_foods_api_v1_admin_foods_import_post */
+        Body_import_foods_api_v1_admin_foods_import_post: {
+            /**
+             * File
+             * @description UTF-8 CSV, up to 2 MB and 2,000 rows
              */
             file: string;
         };
@@ -2157,6 +3035,71 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[AdminExerciseRow] */
+        Envelope_AdminExerciseRow_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["AdminExerciseRow"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[AdminFoodDetail] */
+        Envelope_AdminFoodDetail_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["AdminFoodDetail"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[AdminMealPlanRow] */
+        Envelope_AdminMealPlanRow_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["AdminMealPlanRow"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[AdminUserDetail] */
+        Envelope_AdminUserDetail_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["AdminUserDetail"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[AnnouncementOut] */
+        Envelope_AnnouncementOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["AnnouncementOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[BillingStatus] */
         Envelope_BillingStatus_: {
             /**
@@ -2391,6 +3334,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[ImportResult] */
+        Envelope_ImportResult_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ImportResult"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[MeOut] */
         Envelope_MeOut_: {
             /**
@@ -2464,6 +3420,110 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["NutritionAnalytics"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[Overview] */
+        Envelope_Overview_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["Overview"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[Page[AdminExerciseRow]] */
+        Envelope_Page_AdminExerciseRow__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["Page_AdminExerciseRow_"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[Page[AdminFoodRow]] */
+        Envelope_Page_AdminFoodRow__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["Page_AdminFoodRow_"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[Page[AdminPaymentEventRow]] */
+        Envelope_Page_AdminPaymentEventRow__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["Page_AdminPaymentEventRow_"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[Page[AdminPaymentRow]] */
+        Envelope_Page_AdminPaymentRow__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["Page_AdminPaymentRow_"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[Page[AdminSubscriptionRow]] */
+        Envelope_Page_AdminSubscriptionRow__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["Page_AdminSubscriptionRow_"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[Page[AdminUserRow]] */
+        Envelope_Page_AdminUserRow__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["Page_AdminUserRow_"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[Page[AuditRow]] */
+        Envelope_Page_AuditRow__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["Page_AuditRow_"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -2599,6 +3659,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[SystemHealth] */
+        Envelope_SystemHealth_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["SystemHealth"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[TdeeResponse] */
         Envelope_TdeeResponse_: {
             /**
@@ -2607,6 +3680,19 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["TdeeResponse"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[TimeSeries] */
+        Envelope_TimeSeries_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["TimeSeries"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -2728,6 +3814,34 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["AchievementOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[AdminMealPlanRow]] */
+        Envelope_list_AdminMealPlanRow__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["AdminMealPlanRow"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[AnnouncementOut]] */
+        Envelope_list_AnnouncementOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["AnnouncementOut"][];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -3335,12 +4449,56 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** HealthCheck */
+        HealthCheck: {
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "degraded" | "down" | "info";
+            /** Detail */
+            detail: string;
+            /** Latency Ms */
+            latency_ms?: number | null;
+        };
         /** HistoryPage */
         HistoryPage: {
             /** Items */
             items: components["schemas"]["SessionSummary"][];
             /** Total */
             total: number;
+        };
+        /** ImportResult */
+        ImportResult: {
+            /** Dry Run */
+            dry_run: boolean;
+            /** Created */
+            created: number;
+            /** Updated */
+            updated: number;
+            /** Errors */
+            errors: number;
+            /** Rows */
+            rows: components["schemas"]["ImportRowResult"][];
+        };
+        /** ImportRowResult */
+        ImportRowResult: {
+            /** Row */
+            row: number;
+            /** Name */
+            name: string | null;
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "create" | "update" | "error";
+            /**
+             * Errors
+             * @default []
+             */
+            errors: string[];
         };
         /** Insight */
         Insight: {
@@ -3718,11 +4876,109 @@ export interface components {
                 [key: string]: number;
             };
         };
+        /** Overview */
+        Overview: {
+            /** Users Total */
+            users_total: number;
+            /** Users Verified */
+            users_verified: number;
+            /** New Users 7D */
+            new_users_7d: number;
+            /** New Users 30D */
+            new_users_30d: number;
+            /**
+             * Active 1D
+             * @description People who logged food, a workout, a weigh-in or used AI.
+             */
+            active_1d: number;
+            /** Active 7D */
+            active_7d: number;
+            /** Active 30D */
+            active_30d: number;
+            /** Premium Active */
+            premium_active: number;
+            /**
+             * Conversion Pct
+             * @description Active Premium as a share of verified accounts.
+             */
+            conversion_pct: number;
+            /**
+             * Mrr Minor
+             * @description Monthly recurring revenue, yearly plans spread over 12 months.
+             */
+            mrr_minor: number;
+            /** Revenue 30D Minor */
+            revenue_30d_minor: number;
+            /**
+             * Currency
+             * @default INR
+             */
+            currency: string;
+            /** Food Logs 7D */
+            food_logs_7d: number;
+            /** Workouts 7D */
+            workouts_7d: number;
+            /** Scans 7D */
+            scans_7d: number;
+            /** Coach Messages 7D */
+            coach_messages_7d: number;
+            /** Ai Cost 30D Usd */
+            ai_cost_30d_usd: number;
+        };
         /**
          * PRType
          * @enum {string}
          */
         PRType: "max_weight" | "est_1rm" | "max_reps" | "max_set_volume" | "max_session_volume" | "max_duration" | "max_distance";
+        /** Page[AdminExerciseRow] */
+        Page_AdminExerciseRow_: {
+            /** Items */
+            items: components["schemas"]["AdminExerciseRow"][];
+            /** Total */
+            total: number;
+        };
+        /** Page[AdminFoodRow] */
+        Page_AdminFoodRow_: {
+            /** Items */
+            items: components["schemas"]["AdminFoodRow"][];
+            /** Total */
+            total: number;
+        };
+        /** Page[AdminPaymentEventRow] */
+        Page_AdminPaymentEventRow_: {
+            /** Items */
+            items: components["schemas"]["AdminPaymentEventRow"][];
+            /** Total */
+            total: number;
+        };
+        /** Page[AdminPaymentRow] */
+        Page_AdminPaymentRow_: {
+            /** Items */
+            items: components["schemas"]["AdminPaymentRow"][];
+            /** Total */
+            total: number;
+        };
+        /** Page[AdminSubscriptionRow] */
+        Page_AdminSubscriptionRow_: {
+            /** Items */
+            items: components["schemas"]["AdminSubscriptionRow"][];
+            /** Total */
+            total: number;
+        };
+        /** Page[AdminUserRow] */
+        Page_AdminUserRow_: {
+            /** Items */
+            items: components["schemas"]["AdminUserRow"][];
+            /** Total */
+            total: number;
+        };
+        /** Page[AuditRow] */
+        Page_AuditRow_: {
+            /** Items */
+            items: components["schemas"]["AuditRow"][];
+            /** Total */
+            total: number;
+        };
         /** PaymentOut */
         PaymentOut: {
             /**
@@ -4640,6 +5896,31 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** SystemHealth */
+        SystemHealth: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "degraded" | "down";
+            /** Checks */
+            checks: components["schemas"]["HealthCheck"][];
+            /** Counts 24H */
+            counts_24h: {
+                [key: string]: number;
+            };
+            /** Jobs */
+            jobs: {
+                [key: string]: number;
+            };
+            /**
+             * Report Status
+             * @default {}
+             */
+            report_status: {
+                [key: string]: number;
+            };
+        };
         /** Target */
         Target: {
             /** Sets */
@@ -4721,6 +6002,26 @@ export interface components {
             suggested_targets: components["schemas"]["TargetsOut"];
             /** Disclaimer */
             disclaimer: string;
+        };
+        /** TimePoint */
+        TimePoint: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Value */
+            value: number;
+        };
+        /** TimeSeries */
+        TimeSeries: {
+            /**
+             * Metric
+             * @enum {string}
+             */
+            metric: "signups" | "active_users" | "food_logs" | "workouts" | "scans" | "revenue";
+            /** Points */
+            points: components["schemas"]["TimePoint"][];
         };
         /** TodayOut */
         TodayOut: {
@@ -8366,6 +9667,812 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    active_api_v1_announcements_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_AnnouncementOut__"];
+                };
+            };
+        };
+    };
+    overview_api_v1_admin_metrics_overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Overview_"];
+                };
+            };
+        };
+    };
+    timeseries_api_v1_admin_metrics_timeseries_get: {
+        parameters: {
+            query: {
+                metric: "signups" | "active_users" | "food_logs" | "workouts" | "scans" | "revenue";
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_TimeSeries_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    users_api_v1_admin_users_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                role?: components["schemas"]["UserRole"] | null;
+                status?: components["schemas"]["AccountStatus"] | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminUserRow__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    user_api_v1_admin_users__user_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminUserDetail_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_user_api_v1_admin_users__user_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminUserUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminUserDetail_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    foods_api_v1_admin_foods_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                source?: components["schemas"]["FoodSource"] | null;
+                verified?: boolean | null;
+                active?: boolean | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminFoodRow__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_food_api_v1_admin_foods_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminFoodCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminFoodDetail_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_foods_api_v1_admin_foods_import_post: {
+        parameters: {
+            query?: {
+                dry_run?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_foods_api_v1_admin_foods_import_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ImportResult_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    food_api_v1_admin_foods__food_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                food_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminFoodDetail_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_food_api_v1_admin_foods__food_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                food_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminFoodUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminFoodDetail_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verify_food_api_v1_admin_foods__food_id__verify_post: {
+        parameters: {
+            query?: {
+                verified?: boolean;
+            };
+            header?: never;
+            path: {
+                food_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminFoodDetail_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    exercises_api_v1_admin_exercises_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                active?: boolean | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminExerciseRow__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_exercise_api_v1_admin_exercises_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminExerciseIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminExerciseRow_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_exercise_api_v1_admin_exercises__exercise_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminExerciseUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminExerciseRow_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    meal_plans_api_v1_admin_meal_plans_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_AdminMealPlanRow__"];
+                };
+            };
+        };
+    };
+    update_meal_plan_api_v1_admin_meal_plans__slug__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminMealPlanUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AdminMealPlanRow_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    announcements_api_v1_admin_announcements_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_AnnouncementOut__"];
+                };
+            };
+        };
+    };
+    create_announcement_api_v1_admin_announcements_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnnouncementIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AnnouncementOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_announcement_api_v1_admin_announcements__announcement_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                announcement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnnouncementIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AnnouncementOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_announcement_api_v1_admin_announcements__announcement_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                announcement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    payments_api_v1_admin_payments_get: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["PaymentStatus"] | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminPaymentRow__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    subscriptions_api_v1_admin_subscriptions_get: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["SubscriptionStatus"] | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminSubscriptionRow__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    payment_events_api_v1_admin_payment_events_get: {
+        parameters: {
+            query?: {
+                failed_only?: boolean;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AdminPaymentEventRow__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    audit_logs_api_v1_admin_audit_logs_get: {
+        parameters: {
+            query?: {
+                action?: string | null;
+                actor?: string | null;
+                target_id?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Page_AuditRow__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    system_health_api_v1_admin_system_health_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_SystemHealth_"];
                 };
             };
         };

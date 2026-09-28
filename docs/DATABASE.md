@@ -598,6 +598,17 @@ erDiagram
         text storage_key "receipt PDF"
         timestamptz issued_at
     }
+    announcements {
+        uuid id PK
+        text title
+        text body
+        text link_href "app path or https URL"
+        text link_label
+        date starts_on
+        date ends_on
+        boolean is_published
+        uuid created_by_user_id FK
+    }
     reports {
         uuid id PK
         uuid user_id FK

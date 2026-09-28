@@ -5,6 +5,7 @@ from app.models.ai import AIConversation, AIMessage, AIUsageEvent, FoodScan, Foo
 from app.models.audit import AuditLog
 from app.models.auth import AuthToken, UserSession
 from app.models.billing import Invoice, Payment, PaymentEvent, Plan, Subscription
+from app.models.content import Announcement
 from app.models.goal import Goal
 from app.models.meal_plans import (
     MealPlan,
@@ -41,6 +42,7 @@ __all__ = [
     "AIMessage",
     "AIUsageEvent",
     "Achievement",
+    "Announcement",
     "AuditLog",
     "AuthToken",
     "BodyMeasurement",
