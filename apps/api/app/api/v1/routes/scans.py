@@ -9,13 +9,13 @@ from app.api.deps import AppSettings, CurrentUser, DbSession, Limiter, ScanUser
 from app.api.uploads import read_upload
 from app.integrations.storage.base import ObjectStorage
 from app.integrations.storage.service import get_storage
-from app.jobs.queue import InProcessQueue, get_job_queue
+from app.jobs.queue import JobQueue, get_job_queue
 from app.schemas.ai import ScanConfirm, ScanItemCreate, ScanItemUpdate, ScanOut
 from app.schemas.common import Envelope, Message, ok
 
 router = APIRouter(prefix="/nutrition/scans", tags=["food scan"])
 Storage = Annotated[ObjectStorage, Depends(get_storage)]
-Queue = Annotated[InProcessQueue, Depends(get_job_queue)]
+Queue = Annotated[JobQueue, Depends(get_job_queue)]
 
 
 @router.post("", status_code=status.HTTP_202_ACCEPTED, response_model=Envelope[ScanOut])

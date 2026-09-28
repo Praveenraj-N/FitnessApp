@@ -1,5 +1,8 @@
 # Local infrastructure for machines that can run Docker (this repo's primary dev machine uses
 # the portable setup in scripts/dev-services.ps1 instead). Development credentials only.
+#
+#   docker compose up -d                    # Postgres + Mailpit for `pnpm api:dev` / `pnpm dev`
+#   docker compose --profile stack up -d    # also the production images: api, worker, web
 services:
   postgres:
     image: postgres:17
@@ -22,10 +25,47 @@ services:
       - "1025:1025" # SMTP
       - "8025:8025" # web inbox
 
-  redis:
-    image: redis:7-alpine
-    ports: ["6379:6379"]
-    profiles: ["full"] # not needed until background jobs (Phase 6)
+  # --- The production images, wired like production (profile "stack") ------------------------
+  migrate:
+    profiles: ["stack"]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file: [{ path: .env.stack, required: false }] # copy from .env.stack.example
+    command: ["sh", "-c", "alembic upgrade head && python -m app.cli seed"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    profiles: ["stack"]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file: [{ path: .env.stack, required: false }] # copy from .env.stack.example
+    environment:
+      # Only reachable from the web container on this network.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes: [storage:/data/storage]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    profiles: ["stack"]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file: [{ path: .env.stack, required: false }] # copy from .env.stack.example
+    command: ["python", "-m", "app.worker"]
+    # The worker writes reports the API serves, so they share one storage volume.
+    volumes: [storage:/data/storage]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    profiles: ["stack"]
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: http://localhost:3000
+        API_INTERNAL_URL: http://api:8000
+    ports: ["3000:3000"]
+    depends_on: [api]
 
 volumes:
   pgdata:
+  storage:

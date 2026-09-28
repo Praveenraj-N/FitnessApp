@@ -1,11 +1,19 @@
 from datetime import date
+from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Response, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Response, status
 
-from app.api.deps import Auth, CurrentUser, DbSession, Limiter, ReqCtx
+from app.api.deps import AppSettings, Auth, CurrentUser, DbSession, Limiter, Mailer, ReqCtx
+from app.core.cookies import clear_session_cookies
+from app.integrations.email.base import EmailMessage
+from app.integrations.email.service import deliver
+from app.integrations.payments.base import PaymentProvider
+from app.integrations.payments.service import get_payment_provider
 from app.schemas.common import Envelope, Message, ok
 from app.schemas.user import (
+    DeleteAccountRequest,
+    DeletionScheduled,
     GoalCreate,
     GoalOut,
     GoalResult,
@@ -17,9 +25,11 @@ from app.schemas.user import (
     UserOut,
     UserUpdate,
 )
-from app.services import audit_service, export_service, user_service
+from app.services import account_service, audit_service, export_service, user_service
 
 router = APIRouter(prefix="/users/me", tags=["users"])
+
+Provider = Annotated[PaymentProvider, Depends(get_payment_provider)]
 
 
 @router.get("", response_model=Envelope[MeOut])
@@ -91,4 +101,37 @@ async def export_data(user: CurrentUser, db: DbSession, limiter: Limiter, ctx: R
         content=data,
         media_type="application/zip",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.delete("", response_model=Envelope[DeletionScheduled])
+async def delete_account(
+    data: DeleteAccountRequest,
+    user: CurrentUser,
+    response: Response,
+    background: BackgroundTasks,
+    db: DbSession,
+    settings: AppSettings,
+    provider: Provider,
+    limiter: Limiter,
+    mailer: Mailer,
+    ctx: ReqCtx,
+) -> Envelope[DeletionScheduled]:
+    """Signs out everywhere and deletes everything after a grace period (see DATABASE.md §7).
+
+    An emailed link restores the account until then. Premium stops renewing straight away.
+    """
+    await limiter.check("5/15minutes", "delete-account:user", str(user.id))
+    emails: list[EmailMessage] = []
+    when = await account_service.request_deletion(
+        db, settings, provider, ctx, user, data.password, emails
+    )
+    for message in emails:
+        background.add_task(deliver, mailer, message)
+    clear_session_cookies(response, settings)
+    return ok(
+        DeletionScheduled(
+            delete_on=when,
+            message="Your account will be deleted. We've emailed you a link to restore it.",
+        )
     )

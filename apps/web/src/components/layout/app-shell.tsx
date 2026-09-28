@@ -23,6 +23,7 @@ import { mobileTabs, navSections, primaryNav, quickAddActions, type NavItem } fr
 import { api, errorMessage, type Schemas, unwrap } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 
+import { NotificationBell } from "./notification-bell";
 import { VerifyEmailBanner } from "./verify-email-banner";
 
 function isActive(pathname: string, href: string): boolean {
@@ -183,8 +184,9 @@ export function AppShell({ user, children }: { user: Schemas["UserOut"]; childre
       </a>
 
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-sidebar md:flex">
-        <div className="px-4 pt-4 pb-3">
+        <div className="flex items-center justify-between px-4 pt-4 pb-3">
           <Logo href="/dashboard" />
+          <NotificationBell />
         </div>
         <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 pb-4">
           <SidebarLink item={primaryNav} pathname={pathname} />
@@ -207,7 +209,10 @@ export function AppShell({ user, children }: { user: Schemas["UserOut"]; childre
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background/90 px-4 backdrop-blur md:hidden">
           <Logo href="/dashboard" />
-          <AccountMenu user={user} compact />
+          <div className="flex items-center gap-1">
+            <NotificationBell />
+            <AccountMenu user={user} compact />
+          </div>
         </header>
 
         {!user.email_verified && <VerifyEmailBanner />}

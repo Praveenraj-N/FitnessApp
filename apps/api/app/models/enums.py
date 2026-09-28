@@ -18,6 +18,16 @@ class TokenPurpose(StrEnum):
     EMAIL_VERIFY = "email_verify"
     PASSWORD_RESET = "password_reset"  # noqa: S105 - enum label, not a secret
     EMAIL_CHANGE = "email_change"
+    ACCOUNT_RESTORE = "account_restore"
+
+
+class NotificationType(StrEnum):
+    MEAL_REMINDER = "meal_reminder"  # nothing logged today by the chosen time
+    WORKOUT_REMINDER = "workout_reminder"  # a planned training day with no workout yet
+    WEIGH_IN_REMINDER = "weigh_in_reminder"  # weekly, when there's no weigh-in for 7 days
+    PR = "pr"
+    ACHIEVEMENT = "achievement"
+    SUBSCRIPTION = "subscription"
 
 
 class SexForCalculation(StrEnum):

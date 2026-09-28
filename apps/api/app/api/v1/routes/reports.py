@@ -7,14 +7,14 @@ from fastapi.responses import Response
 from app.api.deps import CurrentUser, DbSession, Limiter, ReportsUser
 from app.integrations.storage.base import ObjectStorage
 from app.integrations.storage.service import get_storage
-from app.jobs.queue import InProcessQueue, get_job_queue
+from app.jobs.queue import JobQueue, get_job_queue
 from app.schemas.common import Envelope, ok
 from app.schemas.reports import ReportCreate, ReportOut
 from app.services import report_service as svc
 
 router = APIRouter(prefix="/reports", tags=["reports"])
 Storage = Annotated[ObjectStorage, Depends(get_storage)]
-Queue = Annotated[InProcessQueue, Depends(get_job_queue)]
+Queue = Annotated[JobQueue, Depends(get_job_queue)]
 
 
 @router.get("", response_model=Envelope[list[ReportOut]])

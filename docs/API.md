@@ -60,7 +60,8 @@ REST over JSON, versioned under `/api/v1`. FastAPI serves the OpenAPI spec at `/
 | POST | `/auth/forgot-password` | 🔓 | Always returns 202 |
 | POST | `/auth/reset-password` | 🔓 | `{token, new_password}`; revokes all sessions |
 | POST | `/auth/change-password` | 🔐 | `{current_password, new_password}` |
-| POST | `/auth/change-email` | 🔐✉️ | Sends confirmation to the new address. *Planned for Phase 9 (account settings).* |
+| POST | `/auth/change-email` | 🔐✉️ | Sends confirmation to the new address. *Not built yet (deferred after Phase 9); to change an email today, contact support.* |
+| POST | `/auth/restore-account` | 🔓 | `{token}` from the deletion email. Cancels a pending deletion; then log in as usual. 30 per hour per IP. |
 | GET | `/auth/csrf` | 🔓 | Issues the `ft_csrf` cookie. Clients call this once before any unsafe request. |
 
 ### Users and profile — `/users`
@@ -76,7 +77,7 @@ REST over JSON, versioned under `/api/v1`. FastAPI serves the OpenAPI spec at `/
 | GET | `/users/me/sessions` | 🔐 | Active devices. `id` is the session ID, `current` marks this device, `last_active_at` is the last token refresh. |
 | DELETE | `/users/me/sessions/{id}` | 🔐 | Revoke a device |
 | GET | `/users/me/export` | 🔐 | A ZIP of CSV files (profile, targets, food log, workout sets, measurements, records, photo list) with a README. Built on request; 5 per hour; audit-logged. |
-| DELETE | `/users/me` | 🔐 | `{password, confirmation: "DELETE"}` starts the deletion grace period |
+| DELETE | `/users/me` | 🔐 | `{password, confirmation: "DELETE"}` starts the 14-day deletion grace period: signs out everywhere, stops Premium renewal at the provider (503 `PAYMENTS_UNAVAILABLE` and nothing changes if that fails), emails a restore link, returns `{delete_on}`. 409 `SUPER_ADMIN_DELETION` for a super admin. While pending, login with the right password returns 403 `ACCOUNT_PENDING_DELETION` and emails a fresh restore link. Retention: DATABASE.md §7. |
 
 ### Calculators — `/tools` (public)
 | POST | `/tools/bmi`, `/tools/bmr`, `/tools/tdee` | 🔓 | Stateless calculators for the marketing pages. Rate limited. |
@@ -202,10 +203,13 @@ Foods hold nutrients **per 100 g**. Diary entries store a snapshot of the nutrie
 | POST | `/webhooks/razorpay` | signature | HMAC-SHA256 of the raw body with `RAZORPAY_WEBHOOK_SECRET` (`X-Razorpay-Signature`); 400 if invalid. The event is stored once per `X-Razorpay-Event-Id` (a replay returns `duplicate`), then applied under a row lock: subscription status by an explicit state machine (older events never overwrite newer state; finished subscriptions never reopen), payments upserted, a receipt issued for each captured payment. Exempt from CSRF and cookie auth. |
 
 ### Notifications — `/notifications`
-| GET | `/notifications?unread=` | 🔐 | |
+| Method | Path | Access | Purpose |
 |---|---|---|---|
-| POST | `/notifications/{id}/read`, `/notifications/read-all` | 🔐 | |
-| GET/PUT | `/notifications/preferences` | 🔐 | |
+| GET | `/notifications?limit=&offset=` | 🔐 | Newest first (`Page`). Types: `meal_reminder`, `workout_reminder`, `weigh_in_reminder`, `pr`, `achievement`, `subscription`; each has a title, body and optional app `link`. |
+| GET | `/notifications/unread-count` | 🔐 | `{unread}` for the bell (polled every minute) |
+| POST | `/notifications/{id}/read`, `/notifications/read-all` | 🔐 | Someone else's id is 404 |
+| GET | `/notifications/preferences` | 🔐 | One row per type: `in_app`, `email`, `local_time`, `is_reminder`. Defaults: meal 20:00 and workout 18:00 reminders in the app; weekly weigh-in off; nothing emailed. |
+| PUT | `/notifications/preferences` | 🔐 | `{preferences: [{type, in_app, email?, local_time?}]}`; only the types sent change. Email is only possible for reminders and needs a verified address. |
 
 ### Admin — `/admin`
 🛡️ = role `admin` or `super_admin`, enforced on the router, so every route below has it. A test walks the OpenAPI schema and checks every admin operation returns 401 without a session and 403 for a normal account. Every change writes an audit entry (`admin.*`) with before/after values.
@@ -234,7 +238,7 @@ Foods hold nutrients **per 100 g**. Diary entries store a snapshot of the nutrie
 | GET | `/announcements` | 🔐 | Published announcements for today (up to 3), shown on the dashboard |
 
 ### Health
-| GET | `/health/live`, `/health/ready` | 🔓 | Liveness, and readiness (DB and Redis ping) |
+| GET | `/health/live`, `/health/ready` | 🔓 | Liveness, and readiness (database ping) |
 |---|---|---|---|
 
 ## 3. Rate limits (defaults, configurable)

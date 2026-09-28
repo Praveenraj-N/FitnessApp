@@ -9,7 +9,7 @@ from app.integrations.payments.base import PaymentProvider
 from app.integrations.payments.service import get_payment_provider
 from app.integrations.storage.base import ObjectStorage
 from app.integrations.storage.service import get_storage
-from app.jobs.queue import InProcessQueue, get_job_queue
+from app.jobs.queue import JobQueue, get_job_queue
 from app.models.billing import Payment
 from app.schemas.billing import (
     BillingStatus,
@@ -28,7 +28,7 @@ router = APIRouter(prefix="/billing", tags=["billing"])
 webhooks = APIRouter(prefix="/webhooks", tags=["webhooks"])
 Provider = Annotated[PaymentProvider, Depends(get_payment_provider)]
 Storage = Annotated[ObjectStorage, Depends(get_storage)]
-Queue = Annotated[InProcessQueue, Depends(get_job_queue)]
+Queue = Annotated[JobQueue, Depends(get_job_queue)]
 
 
 @router.get("/plans", response_model=Envelope[PlansOut])

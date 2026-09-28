@@ -10,7 +10,14 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError, not_found
-from app.models.enums import Difficulty, Equipment, Mechanic, SessionStatus, TrackingType
+from app.models.enums import (
+    Difficulty,
+    Equipment,
+    Mechanic,
+    NotificationType,
+    SessionStatus,
+    TrackingType,
+)
 from app.models.user import User
 from app.models.workouts import (
     Exercise,
@@ -61,7 +68,7 @@ from app.schemas.workouts import (
     WorkoutAnalytics,
     WorkoutSessionOut,
 )
-from app.services import achievement_service, streaks, training_math
+from app.services import achievement_service, notification_service, streaks, training_math
 from app.services.nutrition_math import search_text_for
 from app.services.training_math import SetData
 from app.services.user_service import user_today
@@ -770,6 +777,18 @@ async def complete_session(db: AsyncSession, user: User, session_id: UUID) -> Co
             )
             db.add(record)
             new_records.append(record)
+    if new_records:
+        names = sorted({exercises[r.exercise_id].name for r in new_records})
+        count = len(new_records)
+        await notification_service.notify(
+            db,
+            user.id,
+            NotificationType.PR,
+            title="New personal record" if count == 1 else f"{count} new personal records",
+            body=f"In today's workout: {', '.join(names)}.",
+            link="/workouts/records",
+            dedupe_key=f"pr:{session.id}",
+        )
     await db.commit()
 
     unlocked = await achievement_service.evaluate(db, user, achievement_service.WORKOUT_METRICS)

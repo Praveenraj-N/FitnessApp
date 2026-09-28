@@ -45,7 +45,7 @@ Provider selection is done by environment variable: `AI_VISION_PROVIDER=anthropi
 
 **As built in Phase 6 (differences from the design above):**
 
-* The job queue is a Protocol with an in-process implementation. Scans interrupted by a restart are re-queued at startup. The ARQ + Redis adapter is wired in with deployment (Phase 9).
+* The job queue is a Protocol. Development uses the in-process implementation, and scans interrupted by a restart are re-queued at startup. Production uses the Postgres-backed queue and worker added in Phase 9 (ARCHITECTURE.md §11), so scans survive restarts and failed scans are retried.
 * Scan items can change food and grams; macros can't be typed in, so every number on a confirmed scan still comes from the database. Foods the database doesn't know (a chutney, for example) stay unmatched until the user picks a food or removes the item.
 * Conversations are stored and replayed exactly as exchanged with the model, thinking blocks included, which keeps the prompt cache warm and satisfies thinking-block binding. Instead of trimming history with a running summary, which would rewrite earlier turns, a conversation holds up to 40 questions and then asks the person to start a new one.
 * The system prompt is static (no date or name), so it caches; per-turn facts (today's date in the user's timezone, units, first name) travel as a labelled context line in each user message.

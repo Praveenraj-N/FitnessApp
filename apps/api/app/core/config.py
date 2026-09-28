@@ -40,6 +40,11 @@ class EmailProvider(StrEnum):
     RESEND = "resend"
 
 
+class JobQueueKind(StrEnum):
+    IN_PROCESS = "in_process"
+    POSTGRES = "postgres"
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         # Later files win; real environment variables always win over files.
@@ -68,6 +73,7 @@ class Settings(BaseSettings):
     session_absolute_ttl_days: int = 90
     email_verify_token_ttl_hours: int = 24
     password_reset_token_ttl_min: int = 30
+    account_deletion_grace_days: int = 14
     cookie_secure: bool = False
     cors_origins: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: ["http://localhost:3000"]
@@ -106,6 +112,15 @@ class Settings(BaseSettings):
     ai_coach_daily_limit: int = 60
     scan_retention_days: int = 30
 
+    # Background jobs. Production uses Postgres rows run by `python -m app.worker`.
+    job_queue: JobQueueKind = JobQueueKind.IN_PROCESS
+    worker_concurrency: int = 4
+    worker_poll_seconds: float = 2.0
+    job_timeout_seconds: int = 300
+    # Optional error reporting (Sentry). Empty disables it.
+    sentry_dsn: str = ""
+    sentry_traces_sample_rate: float = 0.0
+
     # Payments. "mock" simulates Razorpay (signed checkout and webhooks) and is refused in
     # production. Secrets come from the environment only.
     payment_provider: PaymentProvider = PaymentProvider.MOCK
@@ -123,6 +138,16 @@ class Settings(BaseSettings):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
 
+    @field_validator("database_url", "test_database_url", mode="before")
+    @classmethod
+    def _asyncpg_driver(cls, value: object) -> object:
+        # Hosts hand out postgres:// or postgresql:// URLs; the app needs the asyncpg driver.
+        if isinstance(value, str):
+            for prefix in ("postgres://", "postgresql://"):
+                if value.startswith(prefix):
+                    return "postgresql+asyncpg://" + value.removeprefix(prefix)
+        return value
+
     @model_validator(mode="after")
     def _enforce_production_safety(self) -> "Settings":
         if self.app_env is Environment.PRODUCTION:
@@ -133,6 +158,14 @@ class Settings(BaseSettings):
             self.cookie_secure = True
             if self.payment_provider is PaymentProvider.MOCK:
                 raise ValueError("PAYMENT_PROVIDER=mock is not allowed in production")
+            if self.storage_provider is not StorageProvider.S3:
+                # The API and the worker run on separate machines; local disks aren't shared.
+                raise ValueError("STORAGE_PROVIDER=s3 is required in production")
+            if self.job_queue is not JobQueueKind.POSTGRES:
+                # In-process jobs are lost on restart and never run the scheduled tasks.
+                raise ValueError(
+                    "JOB_QUEUE=postgres (with a worker running) is required in production"
+                )
         if self.payment_provider is PaymentProvider.RAZORPAY and not (
             self.razorpay_key_id and self.razorpay_key_secret and self.razorpay_webhook_secret
         ):

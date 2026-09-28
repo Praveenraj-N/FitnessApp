@@ -1,0 +1,7 @@
+{{ title }}
+
+{{ body }}
+
+Open {{ app_name }}: {{ link }}
+
+You asked for this reminder by email. Change or turn off reminders at {{ app_url }}/settings/notifications

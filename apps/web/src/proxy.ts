@@ -28,6 +28,41 @@ function hasSession(request: NextRequest): boolean {
   );
 }
 
+/**
+ * A fresh nonce per request. Next.js adds it to its own scripts when it sees the policy on the
+ * request; `strict-dynamic` then lets those scripts load others (Razorpay Checkout).
+ * Styles allow inline because Next.js, Recharts and Motion set style attributes.
+ */
+function contentSecurityPolicy(nonce: string): string {
+  const dev = process.env.NODE_ENV === "development";
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' blob: data: https://*.razorpay.com",
+    "font-src 'self'",
+    "connect-src 'self' https://*.razorpay.com",
+    "frame-src https://api.razorpay.com https://checkout.razorpay.com",
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    ...(dev ? [] : ["upgrade-insecure-requests"]),
+  ].join("; ");
+}
+
+function withCsp(request: NextRequest): NextResponse {
+  const nonce = btoa(crypto.randomUUID());
+  const policy = contentSecurityPolicy(nonce);
+  const headers = new Headers(request.headers);
+  headers.set("x-nonce", nonce);
+  headers.set("Content-Security-Policy", policy);
+  const response = NextResponse.next({ request: { headers } });
+  response.headers.set("Content-Security-Policy", policy);
+  return response;
+}
+
 function matches(pathname: string, prefixes: string[]): boolean {
   return prefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
@@ -44,7 +79,7 @@ export function proxy(request: NextRequest) {
   if (signedIn && matches(pathname, SIGNED_OUT_ONLY)) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
-  return NextResponse.next();
+  return withCsp(request);
 }
 
 export const config = {

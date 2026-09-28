@@ -1,7 +1,7 @@
 """Plans, checkout and the subscription state machine.
 
 Only a verified provider webhook changes what someone can use. The browser's checkout result
-moves a subscription to "pending" (the UI shows "Activatingâ€¦") and nothing more.
+moves a subscription to "pending" (the UI shows "Activating…") and nothing more.
 """
 
 import hashlib
@@ -31,7 +31,12 @@ from app.integrations.payments.razorpay import PaymentProviderError
 from app.integrations.payments.service import get_payment_provider
 from app.jobs.queue import JobQueue, job
 from app.models.billing import Invoice, Payment, PaymentEvent, Plan, Subscription
-from app.models.enums import BillingInterval, PaymentStatus, SubscriptionStatus
+from app.models.enums import (
+    BillingInterval,
+    NotificationType,
+    PaymentStatus,
+    SubscriptionStatus,
+)
 from app.models.user import User
 from app.schemas.billing import (
     BillingPlanOut,
@@ -43,7 +48,7 @@ from app.schemas.billing import (
     SubscriptionOut,
     VerifyIn,
 )
-from app.services import audit_service, entitlements
+from app.services import audit_service, entitlements, notification_service
 from app.services.audit_service import RequestContext
 
 logger = structlog.get_logger(__name__)
@@ -157,7 +162,7 @@ async def status(db: AsyncSession, user: User) -> BillingStatus:
     active = await entitlements.active_subscription(db, user)
     shown = active
     if shown is None:
-        # Most recent checkout that's awaiting its webhook, so the UI can say "Activatingâ€¦".
+        # Most recent checkout that's awaiting its webhook, so the UI can say "Activating…".
         shown = (
             await db.execute(
                 select(Subscription)
@@ -409,7 +414,36 @@ async def _apply_subscription(
             target_id=str(sub.id),
             metadata={"from": before.value, "to": sub.status.value, "user_id": str(sub.user_id)},
         )
+        await _notify_change(db, sub)
     return True
+
+
+_SUBSCRIPTION_COPY = {
+    SubscriptionStatus.ACTIVE: (
+        "Premium is active",
+        "Thanks for subscribing. AI food scan, FitCoach, meal plans and reports are unlocked.",
+    ),
+    SubscriptionStatus.HALTED: (
+        "Your Premium renewal failed",
+        "We couldn't take the renewal payment. Update your payment method to keep Premium.",
+    ),
+}
+
+
+async def _notify_change(db: AsyncSession, sub: Subscription) -> None:
+    copy = _SUBSCRIPTION_COPY.get(sub.status)
+    if copy is None or sub.user_id is None:
+        return
+    await notification_service.notify(
+        db,
+        sub.user_id,
+        NotificationType.SUBSCRIPTION,
+        title=copy[0],
+        body=copy[1],
+        link="/settings/billing",
+        # Once per subscription per state, however many webhooks repeat it.
+        dedupe_key=f"subscription:{sub.id}:{sub.status.value}",
+    )
 
 
 async def _apply_payment(

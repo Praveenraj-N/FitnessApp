@@ -28,6 +28,9 @@ _SUBJECTS = {
     "reset_password": "Reset your {app} password",
     "account_exists": "You already have a {app} account",
     "password_changed": "Your {app} password was changed",
+    "account_deletion_scheduled": "Your {app} account will be deleted",
+    "account_deleted": "Your {app} account has been deleted",
+    "reminder": "Reminder from {app}",
 }
 
 

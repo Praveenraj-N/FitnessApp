@@ -41,12 +41,12 @@ flowchart LR
 
     subgraph API["Backend host (Render / Railway / AWS)"]
         F[FastAPI app<br/>/api/v1]
-        W[Worker<br/>ARQ jobs]
+        W[Worker<br/>Postgres job queue]
     end
 
     subgraph Data
         PG[(PostgreSQL)]
-        R[(Redis<br/>queue · rate limits · cache)]
+        R[(Redis / Key Value<br/>rate-limit counters)]
         S3[(S3-compatible storage<br/>private buckets)]
     end
 
@@ -92,7 +92,7 @@ flowchart LR
 | API client | `openapi-typescript` types generated from FastAPI's OpenAPI (`pnpm gen:api`), plus a thin `openapi-fetch` client | Single typed client; ESLint forbids `fetch('/api/…')` elsewhere, and CI fails if the types drift from the API |
 | Backend | FastAPI, Pydantic v2, SQLAlchemy 2.0 (async, `asyncpg`), Alembic | |
 | Passwords | Argon2id (`argon2-cffi` via `pwdlib`) | |
-| Jobs | ARQ (async, Redis-backed) | Lighter than Celery and native async; hidden behind `JobQueue` |
+| Jobs | Postgres queue + `app.worker` (as built; ARQ was planned) | One fewer service, native async, `SKIP LOCKED` claims; hidden behind `JobQueue` (§11) |
 | Rate limiting | `limits` (moving window), called explicitly per route so limits can key on IP, email or user | In-memory in dev; Redis storage (`RATE_LIMIT_STORAGE_URI`) is required once more than one API instance runs |
 | Images | Pillow (+ `pillow-heif` for iPhone HEIC) | Re-encode uploads and strip EXIF |
 | DB | PostgreSQL 17 with the `citext` and `pg_trgm` extensions | Trigram search for foods |
@@ -157,7 +157,7 @@ fittrack-ai/                      (repo root = P:\Fitness App)
 │       │   │   ├── coach/                 tool registry, agent loop, safety
 │       │   │   └── food_scan_service.py
 │       │   ├── integrations/     email/, storage/, payments/, queue/ (Protocols + adapters)
-│       │   ├── workers/          ARQ worker settings and job functions
+│       │   ├── jobs/             queue (in-process / Postgres), scheduled tasks; worker.py runs them
 │       │   ├── middleware/       request id, security headers, CSRF, logging
 │       │   └── utils/
 │       ├── alembic/              migrations
@@ -172,7 +172,7 @@ fittrack-ai/                      (repo root = P:\Fitness App)
 ├── scripts/                      gen-api-types, seed, reset-db, dev helpers
 ├── docs/                         this documentation set
 ├── .github/workflows/ci.yml
-├── docker-compose.yml            postgres, redis, minio, mailpit (+ api, web)
+├── docker-compose.yml            postgres, mailpit (+ api, worker, web with --profile stack)
 ├── .env.example
 ├── pnpm-workspace.yaml
 └── README.md
@@ -350,36 +350,41 @@ sequenceDiagram
 
 ## 11. Background jobs
 
+**As built (Phase 9):** a `JobQueue` Protocol with two implementations. `in_process` (development and tests) runs jobs as asyncio tasks in the API. `postgres` (required in production) stores each job as a row in `jobs`; `python -m app.worker` claims rows with `SELECT … FOR UPDATE SKIP LOCKED`, retries failures with exponential backoff (3 attempts), re-queues jobs from a worker that died, and runs the schedule below. This replaces the planned ARQ + Redis: it removes a service from production, jobs are backed up and restored with the rest of the data, and the load (a few jobs per user per day) is far below what a Postgres queue handles. Any number of workers can run; each schedule slot is enqueued once through a unique `dedupe_key`.
+
 | Job | Trigger | Notes |
 |---|---|---|
 | `process_food_scan` | scan upload | Vision call, DB matching, writes `food_scan_items` |
-| `send_email` | auth, billing, notifications | Retries with backoff |
-| `evaluate_achievements` | session completed, food logged | Idempotent |
-| `dispatch_reminders` | cron every 5 min | Uses each user's timezone and preferences, quiet hours, and a daily cap per type |
-| `reconcile_subscriptions` | cron daily | Handles missed webhooks |
 | `generate_report` | premium request | Report PDF/CSV written to storage |
-| `purge_deleted_accounts` | cron daily | Hard-deletes after the grace period |
-| `cleanup_orphan_uploads` | cron daily | Removes scans that were never confirmed and are older than 30 days |
+| `deliver_mock_webhook` | mock checkout (dev/test only) | Delivers the simulator's signed webhooks |
+| `send_reminders` | every 15 min | Meal, workout and weekly weigh-in reminders in each user's timezone; once a day per type, inside a 3-hour window, only if still relevant |
+| `reconcile_subscriptions` | every 6 h | Handles missed webhooks and abandoned checkouts |
+| `purge_accounts` | daily | Deletes accounts past the 14-day grace period (DATABASE.md §7) |
+| `purge_scans` | daily | Scan images past `SCAN_RETENTION_DAYS` |
+| `purge_notifications` | daily | Read notifications older than 90 days |
+| `purge_finished_jobs` | daily | Done jobs after 7 days, failed after 30 |
+
+Emails are still sent in-request as FastAPI background tasks (auth) or from the job that produced them (reminders, purge). Achievements and records are evaluated in the request that completes the workout, and create notifications in the same transaction.
 
 ## 12. Deployment architecture
 
+**As built (Phase 9):** everything runs on Render from `render.yaml`; see [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ```mermaid
 flowchart TB
-    U[Users] --> CDN[Vercel Edge/CDN]
-    CDN --> WEB[Next.js on Vercel]
-    WEB -->|/api/* rewrite| APISVC[FastAPI web service<br/>2+ instances, gunicorn+uvicorn]
-    RZ[Razorpay] -->|webhooks| APISVC
-    APISVC --> PGM[(Managed Postgres<br/>+ PgBouncer pooling)]
-    APISVC --> RM[(Managed Redis)]
-    WK[ARQ worker service] --> RM
-    WK --> PGM
-    APISVC --> OBJ[(S3 / R2 private buckets)]
+    U[Users] --> WEB[Next.js web service<br/>public, CSP + HSTS]
+    WEB -->|/api/v1 rewrite, private network| APISVC[FastAPI private service]
+    RZ[Razorpay] -->|webhooks via /api/v1| WEB
+    APISVC --> PGM[(Managed Postgres 17)]
+    WK[Worker<br/>python -m app.worker] --> PGM
+    APISVC --> KV[(Key Value<br/>rate-limit counters)]
+    APISVC --> OBJ[(S3 / R2 private bucket)]
     WK --> OBJ
-    APISVC --> SEN[Sentry]
-    WK --> SEN
+    APISVC -.-> SEN[Sentry, optional]
+    WK -.-> SEN
 ```
 
-Environments are `development`, `test` and `production`. Each has its own database, Redis, bucket and provider keys, and Razorpay test keys are used outside production. Migrations run as a release step (`alembic upgrade head`) before new instances take traffic.
+The API is private, so only the web service can reach it and set `X-Forwarded-For`. Migrations run as Render's pre-deploy step (`alembic upgrade head`) before the new version takes traffic. Vercel for the web app is possible but not the default: the API would have to be public, and the client IP used for rate limiting could then be spoofed (DEPLOYMENT.md explains).
 
 ## 13. External services (eventually required)
 
@@ -388,10 +393,10 @@ Environments are `development`, `test` and `production`. Each has its own databa
 | PostgreSQL (Neon / Supabase / RDS / Render) | Primary DB | Phase 1 | Docker or native install |
 | Email (Resend / SendGrid / SES) | Verification, reset, reminders | Phase 1 | Console adapter / Mailpit |
 | S3-compatible storage (R2 / S3) | Scans, progress photos, avatars, reports | Phase 5 | Local-disk adapter / MinIO |
-| Redis (Upstash / Render) | Queue, rate limits | Phase 6 (prod) | In-process queue, in-memory limiter |
+| Redis / Render Key Value | Shared rate-limit counters (the queue uses Postgres) | Phase 9 (prod) | In-memory limiter |
 | AI provider (Anthropic) | Food vision, AI Coach | Phase 6 | Mock provider (labelled) |
 | Razorpay | Subscriptions, payments | Phase 7 | Mock provider + signed test webhook fixtures |
-| Sentry | Error monitoring | Phase 9 | Disabled |
+| Sentry (optional) | Error monitoring for API and worker; headers, bodies and user data are scrubbed | Phase 9 | Disabled when `SENTRY_DSN` is empty |
 | Nutrition data sources | Seed food DB (IFCT 2017, INDB, USDA FoodData Central) | Phase 3 | — (see risk R3) |
 
 ## 14. Technical risks

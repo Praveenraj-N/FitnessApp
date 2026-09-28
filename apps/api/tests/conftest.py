@@ -65,6 +65,10 @@ async def clean_state() -> AsyncIterator[None]:
     async with SessionFactory() as session:
         # Row deletes (not TRUNCATE ... CASCADE) so the seeded global foods survive; user-owned
         # rows, including custom foods, go with their user via ON DELETE CASCADE.
+        # Billing rows outlive their user by design (ON DELETE SET NULL), so clear them first.
+        await session.execute(text("DELETE FROM invoices"))
+        await session.execute(text("DELETE FROM payments"))
+        await session.execute(text("DELETE FROM subscriptions"))
         await session.execute(text("DELETE FROM users"))
         await session.execute(text("DELETE FROM audit_logs"))
         await session.commit()

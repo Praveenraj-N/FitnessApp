@@ -9,12 +9,14 @@ export function uniqueEmail(tag: string): string {
 }
 
 /** Waits for the newest email to `to` whose subject matches, and returns its token link as a path. */
-export async function linkFromEmail(to: string, subject: RegExp): Promise<string> {
+/** The link in the newest matching email, once at least `atLeast` matching emails have arrived. */
+export async function linkFromEmail(to: string, subject: RegExp, atLeast = 1): Promise<string> {
   const deadline = Date.now() + 15_000;
   while (Date.now() < deadline) {
     const res = await fetch(`${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`);
     const { messages } = (await res.json()) as { messages: { ID: string; Subject: string }[] };
-    const match = messages.find((m) => subject.test(m.Subject));
+    const matching = messages.filter((m) => subject.test(m.Subject));
+    const match = matching.length >= atLeast ? matching[0] : undefined;
     if (match) {
       const message = (await (await fetch(`${MAILPIT}/api/v1/message/${match.ID}`)).json()) as {
         Text: string;

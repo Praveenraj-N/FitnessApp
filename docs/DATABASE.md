@@ -140,15 +140,18 @@ erDiagram
         notification_type type
         text title
         text body
-        jsonb data
+        text link "app path"
+        text dedupe_key "unique per user"
         timestamptz read_at
+        timestamptz emailed_at
+        timestamptz created_at
     }
     notification_preferences {
         uuid user_id PK,FK
         notification_type type PK
-        notification_channel channel PK
-        boolean enabled
-        time local_time
+        boolean in_app
+        boolean email "reminders only"
+        time local_time "reminders only"
     }
     audit_logs {
         bigint id PK
@@ -596,6 +599,7 @@ erDiagram
         char currency
         text description
         text storage_key "receipt PDF"
+        text billing_name "snapshot kept after account purge"
         timestamptz issued_at
     }
     announcements {
@@ -621,7 +625,23 @@ erDiagram
         text error
         timestamptz completed_at
     }
+    jobs {
+        uuid id PK
+        text name
+        jsonb payload
+        text status "queued|running|done|failed"
+        smallint attempts
+        smallint max_attempts
+        text dedupe_key "unique; cron:task:slot"
+        timestamptz run_at
+        timestamptz locked_at
+        text locked_by
+        text last_error
+        timestamptz finished_at
+    }
 ```
+
+`subscriptions.user_id`, `payments.user_id` and `invoices.user_id` are nullable with `ON DELETE SET NULL` (since migration 0008), so billing records survive an account purge.
 
 ## 3. Enums
 
@@ -629,7 +649,7 @@ erDiagram
 |---|---|
 | `user_role` | user, admin, super_admin |
 | `account_status` | active, suspended, pending_deletion, deleted |
-| `token_purpose` | email_verify, password_reset, email_change |
+| `token_purpose` | email_verify, password_reset, email_change, account_restore |
 | `sex_for_calc` | male, female, unspecified |
 | `activity_level` | sedentary, light, moderate, very_active, extra_active |
 | `fitness_goal` | weight_loss, maintenance, muscle_gain, general_fitness |
@@ -655,8 +675,8 @@ erDiagram
 | `report_type` | weekly, monthly |
 | `report_format` | pdf, csv |
 | `job_status` | pending, running, completed, failed |
-| `notification_type` | meal_reminder, workout_reminder, water_reminder, goal_reminder, pr, streak, achievement, subscription, system |
-| `notification_channel` | in_app, email, push |
+| `notification_type` | meal_reminder, workout_reminder, weigh_in_reminder, pr, achievement, subscription. (As built: water, streak and system types were dropped because nothing produces them; the app doesn't track water.) |
+| `notification_channel` | Not built: channels are two booleans on `notification_preferences` (`in_app`, `email`). Push needs a service worker and is future work. |
 
 ## 4. Key constraints
 
@@ -688,7 +708,8 @@ erDiagram
 | personal_records | `(user_id, exercise_id, record_type, achieved_at DESC)` | current PRs |
 | body_measurements | `UNIQUE (user_id, measured_on)` | charts |
 | progress_photos | `(user_id, taken_on DESC)` | gallery |
-| notifications | `(user_id, created_at DESC)`, partial `(user_id) WHERE read_at IS NULL` | bell count |
+| notifications | `(user_id, created_at DESC)`, partial `(user_id) WHERE read_at IS NULL`, unique `(user_id, dedupe_key)` | bell count; a reminder or event is created once |
+| jobs | partial `(run_at) WHERE status = 'queued'`, unique partial `(dedupe_key)`, `(status, finished_at)` | worker claim; one enqueue per schedule slot; cleanup |
 | ai_messages | `(conversation_id, created_at)` | |
 | ai_usage_events | `(user_id, feature, created_at)` | quotas |
 | subscriptions | `(user_id)`, `(status)`, `UNIQUE (provider_subscription_id)` | entitlement check, admin |
@@ -713,12 +734,15 @@ Seeding is idempotent: rows are upserted by natural key (`slug` or `code`).
 
 ## 7. Data retention and account deletion
 
+`DELETE /users/me` (password plus typing `DELETE`) sets the account to `pending_deletion`, signs it out everywhere, stops any Premium renewal at the provider, and emails a restore link valid until the purge. Logging in with the right password during the grace period is refused and emails a fresh link. The daily `purge_accounts` job then applies these rules:
+
 | Data | On account deletion |
 |---|---|
-| Profile, logs, workouts, measurements, AI conversations, notifications, sessions, tokens | Hard-deleted by cascade after a 14-day grace period. During the grace period the account is `pending_deletion`, cannot log in, and can be restored through an emailed link. |
-| Progress photos, scan images, avatar, reports (object storage) | Objects are deleted by the purge job. DB rows cascade. |
-| Subscriptions, payments, invoices | Kept for statutory accounting retention (India: 8 years). Rows are unlinked from personal data: `user_id` is set to NULL and a `billing_name` snapshot is kept on the invoice only. |
-| Audit logs | Kept for 1 year. `actor_user_id` is set to NULL and `metadata.email` is redacted. |
-| `users` row | Anonymised: email → `deleted+<id>@invalid`; name, phone and hash nulled; status `deleted` |
+| Profile, logs, workouts, measurements, AI conversations, notifications, sessions, tokens | Hard-deleted by cascade after a 14-day grace period (`ACCOUNT_DELETION_GRACE_DAYS`). During the grace period the account is `pending_deletion`, cannot log in, and can be restored through the emailed link. |
+| Progress photos, scan images, avatar, reports, receipt PDFs (object storage) | Objects are deleted by the purge job after the rows are gone. DB rows cascade. |
+| Subscriptions, payments, invoices | Kept for statutory accounting retention (India: 8 years). `user_id` is set to NULL and the name is kept as `invoices.billing_name`. The receipt PDF (which shows the email) is deleted; the invoice row keeps the accounting facts. |
+| AI usage events | Kept for cost reporting with `user_id` set to NULL. |
+| Audit logs | Kept for 1 year. `actor_user_id` is set to NULL and `metadata.email` is removed from entries by or about the person. An `account.purged` entry records the former user id. |
+| `users` row | **Deleted** (as built). The design anonymised the row instead; deleting it lets `ON DELETE CASCADE` remove every user-owned table, so no table can be missed, and it frees the email for a new signup. |
 
-An active subscription is cancelled at the provider before the purge.
+An open subscription is cancelled at the provider before the purge; if the provider can't be reached, that account waits for the next run. A super admin must hand over the role before deleting their own account.

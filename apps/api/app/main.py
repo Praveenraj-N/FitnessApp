@@ -10,8 +10,9 @@ from app.core.config import Environment, Settings, get_settings
 from app.core.cookies import CSRF_HEADER
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
+from app.core.observability import init_sentry
 from app.database.session import engine
-from app.jobs.queue import get_job_queue
+from app.jobs.queue import InProcessQueue, get_job_queue
 from app.middleware.http import CsrfMiddleware, RequestContextMiddleware, SecurityHeadersMiddleware
 
 
@@ -19,7 +20,7 @@ from app.middleware.http import CsrfMiddleware, RequestContextMiddleware, Securi
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     queue = get_job_queue()
-    if settings.app_env is not Environment.TEST:
+    if isinstance(queue, InProcessQueue) and settings.app_env is not Environment.TEST:
         # In-process jobs don't survive a restart; pick up scans that were mid-flight.
         await food_scan_service.resume_pending(queue)
     yield
@@ -30,6 +31,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(settings)
+    init_sentry(settings, component="api")
     docs_enabled = not settings.is_production
 
     app = FastAPI(
