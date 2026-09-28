@@ -165,7 +165,29 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 
 **Tests:** upload validation tests (see SECURITY §13); chart data endpoints; E2E add weight → chart updates.
 
-## Phase 6 — AI (P1)
+## Phase 6 — AI (P1) ✅
+
+**Status (2026-09-28):**
+* **Food scan:**
+  * Camera or gallery photo → private storage → background analysis → review → confirm to the diary.
+  * The model only names foods and portions. The matcher maps labels to the food database (exact name or alias, then trigram similarity; typos like "chiken biryani" work). Nutrition is always database values × grams.
+  * Unmatched foods must be resolved before saving. Grams are clamped. Low-confidence items are flagged. There's an "Add oil or ghee" shortcut, and the disclaimer is always shown.
+  * Discarding deletes the photo at once; `purge-scans` enforces 30-day retention.
+* **FitCoach:**
+  * 12 read-only, user-scoped tools (profile, targets, nutrition summary, recent meals, plan, workout and exercise history, records, weight, progress, food and exercise search). Arguments are validated with extra fields forbidden, so a model can't add a `user_id`.
+  * Answers stream as they're written, with "Checked: your food log" chips. Conversations are saved; there are at most 6 tool rounds and 60 s per turn.
+  * High-risk messages get a supportive reply with Indian helplines and never reach the model.
+* **Insights:** 9 deterministic rules on the dashboard (under-eating, weight trend against goal, protein below or on target with diet-aware Indian protein ideas, workout gap, logging gap, strength gains, new records, weekly target met).
+* **Quotas and usage:** 30 scans and 60 coach messages a day per user, reset at the user's midnight. Every model call records tokens, estimated cost, latency and errors.
+* **Providers:** Claude (`claude-opus-5`) or mock, by env. Mock mode runs the whole pipeline and says so in the UI. The Claude adapters are contract-tested against Messages API-shaped responses replayed through a mock HTTP transport; no live calls in tests.
+* **Tests:** 213 backend tests (including 31 safety cases, cross-user tool isolation and replay-exact history), 34 Vitest tests and 28 Playwright tests. Playwright covers scan (mock) → fix unmatched → edit → confirm → diary, and the coach chat with a crisis message. Axe checks now wait for animations to finish (this fixed a flaky toast contrast check).
+
+**Deviations:** see AI_ARCHITECTURE §1 "As built in Phase 6". In short:
+* The job queue runs in-process; Redis/ARQ comes with deployment.
+* Conversations are capped at 40 questions instead of summarised.
+* Macros on scans aren't editable.
+* AI access needs a verified email until Premium exists.
+
 
 **Deliverables**
 - Job queue abstraction (in-process dev, ARQ + Redis prod) + worker process

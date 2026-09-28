@@ -23,6 +23,11 @@ class StorageProvider(StrEnum):
     S3 = "s3"
 
 
+class AIProvider(StrEnum):
+    ANTHROPIC = "anthropic"
+    MOCK = "mock"
+
+
 class EmailProvider(StrEnum):
     CONSOLE = "console"
     MEMORY = "memory"
@@ -81,6 +86,23 @@ class Settings(BaseSettings):
     smtp_host: str = "localhost"
     smtp_port: int = 1025
 
+    # AI. "mock" runs the whole pipeline with simulated model output and says so in the UI.
+    ai_vision_provider: AIProvider = AIProvider.MOCK
+    ai_llm_provider: AIProvider = AIProvider.MOCK
+    anthropic_api_key: str = ""
+    ai_vision_model: str = "claude-opus-5"
+    ai_coach_model: str = "claude-opus-5"
+    # Food recognition is a perception task; "medium" keeps a scan well inside its timeout.
+    ai_vision_effort: str = "medium"
+    ai_coach_effort: str = "high"
+    ai_vision_timeout_s: float = 30
+    ai_coach_turn_timeout_s: float = 60
+    ai_scan_daily_limit: int = 30
+    ai_coach_daily_limit: int = 60
+    # Premium arrives in Phase 7; until then AI features need only a verified email.
+    ai_require_premium: bool = False
+    scan_retention_days: int = 30
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def _split_origins(cls, value: object) -> object:
@@ -97,6 +119,9 @@ class Settings(BaseSettings):
             if self.email_provider in (EmailProvider.CONSOLE, EmailProvider.MEMORY):
                 raise ValueError("A real EMAIL_PROVIDER is required in production")
             self.cookie_secure = True
+        uses_anthropic = AIProvider.ANTHROPIC in (self.ai_vision_provider, self.ai_llm_provider)
+        if uses_anthropic and not self.anthropic_api_key:
+            raise ValueError("ANTHROPIC_API_KEY is required when an AI provider is 'anthropic'")
         return self
 
     @property

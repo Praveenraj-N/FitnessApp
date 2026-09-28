@@ -2,7 +2,7 @@
 
 An AI-powered personal fitness and nutrition platform. It combines food logging (including AI food scanning with estimated nutrition), workout logging with progressive-overload tracking, body progress tracking, and an AI coach that answers from your real data.
 
-**Status:** Phases 1–5 are complete: auth and profile, the web app foundation, nutrition (Indian-first food database, food diary, trends), workouts (plans, live set logging, records) and progress (weight trend, measurements, private progress photos, trends, data export). See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md).
+**Status:** Phases 1–5 are complete: auth and profile, the web app foundation, nutrition (Indian-first food database, food diary, trends), workouts (plans, live set logging, records), progress (weight trend, measurements, private progress photos, trends, data export) and AI (meal photo scanning, the FitCoach assistant, dashboard insights; mock mode without an API key). See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md).
 
 ## Quick start (API)
 

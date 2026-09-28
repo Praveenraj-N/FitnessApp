@@ -1,0 +1,15 @@
+{
+  "id": "msg_fixture_vision_01",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"is_food_image\": true, \"items\": [{\"label\": \"Masala dosa\", \"confidence\": 0.93, \"estimated_grams\": 180, \"household_measure\": \"1 dosa\", \"notes\": \"Potato filling may be cooked in oil\"}, {\"label\": \"sambar\", \"confidence\": 1.4, \"estimated_grams\": 150, \"household_measure\": \"1 katori\", \"notes\": null}]}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {"input_tokens": 1650, "output_tokens": 210}
+}

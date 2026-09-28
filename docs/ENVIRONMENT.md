@@ -37,8 +37,14 @@ Copy `.env.example` to `.env` (API) and `apps/web/.env.local` (web) for local de
 | `UPLOAD_MAX_BYTES` | no | `10485760` | Largest accepted photo upload (10 MB) |
 | `AI_VISION_PROVIDER` / `AI_LLM_PROVIDER` | yes | `mock` \| `anthropic` | |
 | `ANTHROPIC_API_KEY` | if anthropic | | AI provider key |
-| `AI_VISION_MODEL` / `AI_COACH_MODEL` / `AI_UTILITY_MODEL` | no | `claude-sonnet-5` / `claude-sonnet-5` / `claude-haiku-4-5` | Confirmed in Phase 6 |
-| `AI_SCAN_DAILY_LIMIT` / `AI_COACH_DAILY_LIMIT` | no | `30` / `60` | Quotas |
+| `AI_VISION_MODEL` / `AI_COACH_MODEL` | no | `claude-opus-5` / `claude-opus-5` | Change models without a code change |
+| `AI_VISION_EFFORT` / `AI_COACH_EFFORT` | no | `medium` / `high` | Model effort level; lower is faster and cheaper |
+| `AI_VISION_TIMEOUT_S` / `AI_COACH_TURN_TIMEOUT_S` | no | `30` / `60` | Per scan call; per coach turn (all tool rounds) |
+| `AI_SCAN_DAILY_LIMIT` / `AI_COACH_DAILY_LIMIT` | no | `30` / `60` | Per user, reset at the user's midnight |
+| `AI_REQUIRE_PREMIUM` | no | `false` | Turned on with Premium (Phase 7); until then AI needs a verified email |
+| `SCAN_RETENTION_DAYS` | no | `30` | `python -m app.cli purge-scans` deletes older scan images (run daily) |
+
+With `mock` providers the whole pipeline runs (tools, database nutrition, streaming) and the UI says it's demo mode. `anthropic` requires `ANTHROPIC_API_KEY`; the app refuses to start without it.
 | `PAYMENT_PROVIDER` | yes | `mock` \| `razorpay` | |
 | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | if razorpay | test keys outside prod | |
 | `RAZORPAY_WEBHOOK_SECRET` | if razorpay | | Webhook HMAC |

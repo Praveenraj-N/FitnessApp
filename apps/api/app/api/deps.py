@@ -71,6 +71,16 @@ async def require_verified_email(user: CurrentUser) -> User:
 
 VerifiedUser = Annotated[User, Depends(require_verified_email)]
 
+
+async def require_ai_access(user: VerifiedUser, settings: AppSettings) -> User:
+    """AI features cost money per call: a verified email always, and premium once it exists."""
+    if settings.ai_require_premium:
+        raise AppError("PREMIUM_REQUIRED", "This feature is part of FitTrack Premium.", 403)
+    return user
+
+
+AIUser = Annotated[User, Depends(require_ai_access)]
+
 _ROLE_RANK = {UserRole.USER: 0, UserRole.ADMIN: 1, UserRole.SUPER_ADMIN: 2}
 
 

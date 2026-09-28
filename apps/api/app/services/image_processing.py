@@ -60,7 +60,7 @@ def _encode(image: Image.Image, max_side: int, quality: int) -> bytes:
     return out.getvalue()
 
 
-def process_image(data: bytes) -> ProcessedImage:
+def process_image(data: bytes, max_side: int = FULL_MAX_SIDE) -> ProcessedImage:
     if sniff(data) is None:
         raise _invalid()
     try:
@@ -73,7 +73,7 @@ def process_image(data: bytes) -> ProcessedImage:
     except (UnidentifiedImageError, OSError, ValueError, SyntaxError) as exc:
         raise _invalid("This file couldn't be read as an image.") from exc
 
-    full = _encode(image, FULL_MAX_SIDE, 85)
+    full = _encode(image, max_side, 85)
     thumbnail = _encode(image, THUMB_MAX_SIDE, 80)
     with Image.open(io.BytesIO(full)) as encoded:
         width, height = encoded.size

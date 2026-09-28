@@ -41,7 +41,16 @@ apps/api/app/ai/
 └── food_scan_service.py     orchestrates the scan pipeline
 ```
 
-Provider selection is done by environment variable: `AI_VISION_PROVIDER=anthropic|mock`, `AI_LLM_PROVIDER=anthropic|mock`. The model IDs are also set by env (`AI_VISION_MODEL`, `AI_COACH_MODEL`, `AI_UTILITY_MODEL`) so upgrades need no code change. Suggested defaults at the time of writing are `claude-sonnet-5` for vision and coach and `claude-haiku-4-5` for utility tasks such as conversation titles and insight phrasing. These are confirmed during Phase 6.
+Provider selection is done by environment variable: `AI_VISION_PROVIDER=anthropic|mock`, `AI_LLM_PROVIDER=anthropic|mock`. The model IDs are also set by env (`AI_VISION_MODEL`, `AI_COACH_MODEL`) so upgrades need no code change. Both default to `claude-opus-5`, with effort `medium` for vision (a scan must finish inside its 30 s timeout) and `high` for the coach. Every call opts into server-side refusal fallback (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`), so a declined request is retried on Anthropic's recommended fallback model. Conversation titles are the first question, trimmed, so no utility model is needed.
+
+**As built in Phase 6 (differences from the design above):**
+
+* The job queue is a Protocol with an in-process implementation. Scans interrupted by a restart are re-queued at startup. The ARQ + Redis adapter is wired in with deployment (Phase 9).
+* Scan items can change food and grams; macros can't be typed in, so every number on a confirmed scan still comes from the database. Foods the database doesn't know (a chutney, for example) stay unmatched until the user picks a food or removes the item.
+* Conversations are stored and replayed exactly as exchanged with the model, thinking blocks included, which keeps the prompt cache warm and satisfies thinking-block binding. Instead of trimming history with a running summary, which would rewrite earlier turns, a conversation holds up to 40 questions and then asks the person to start a new one.
+* The system prompt is static (no date or name), so it caches; per-turn facts (today's date in the user's timezone, units, first name) travel as a labelled context line in each user message.
+* Safety pre-filter categories: self-harm, medical emergency, eating disorder, medication and performance drugs. Replies include Tele-MANAS (14416 or 1-800-891-4416) and 112. The red-team suite is `tests/ai/safety_cases.yaml` (31 cases, including gym-talk false positives).
+* LLM-phrased weekly summaries (Premium) come with Phase 7; Phase 6 ships the rules.
 
 ## 2. Interfaces
 

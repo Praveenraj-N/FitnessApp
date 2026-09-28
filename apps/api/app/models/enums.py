@@ -154,3 +154,24 @@ class PhotoPose(StrEnum):
     FRONT = "front"
     SIDE = "side"
     BACK = "back"
+
+
+class ScanStatus(StrEnum):
+    PENDING = "pending"
+    PROCESSING = "processing"
+    COMPLETED = "completed"
+    FAILED = "failed"
+    CONFIRMED = "confirmed"
+    DISCARDED = "discarded"
+
+
+class AIRole(StrEnum):
+    USER = "user"
+    ASSISTANT = "assistant"
+    TOOL = "tool"
+
+
+class AIFeature(StrEnum):
+    FOOD_SCAN = "food_scan"
+    COACH = "coach"
+    INSIGHT = "insight"

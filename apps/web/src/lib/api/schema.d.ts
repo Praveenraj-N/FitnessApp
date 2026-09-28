@@ -404,6 +404,126 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/nutrition/scans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Scans */
+        get: operations["list_scans_api_v1_nutrition_scans_get"];
+        put?: never;
+        /**
+         * Create Scan
+         * @description Starts analysing a meal photo. Poll GET /nutrition/scans/{id} until it's `completed`.
+         */
+        post: operations["create_scan_api_v1_nutrition_scans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/scans/{scan_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Scan */
+        get: operations["get_scan_api_v1_nutrition_scans__scan_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Discard
+         * @description Discards the scan and deletes its photo straight away.
+         */
+        delete: operations["discard_api_v1_nutrition_scans__scan_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/scans/{scan_id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Scan Image */
+        get: operations["scan_image_api_v1_nutrition_scans__scan_id__image_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/scans/{scan_id}/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Item */
+        delete: operations["remove_item_api_v1_nutrition_scans__scan_id__items__item_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Item
+         * @description Change the food or the grams. Nutrition is recalculated from the food database.
+         */
+        patch: operations["update_item_api_v1_nutrition_scans__scan_id__items__item_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/nutrition/scans/{scan_id}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add Item
+         * @description Add a food the scan missed (oil, ghee, a side dish).
+         */
+        post: operations["add_item_api_v1_nutrition_scans__scan_id__items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/nutrition/scans/{scan_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm
+         * @description Writes the reviewed foods to the diary. Nothing is saved before this.
+         */
+        post: operations["confirm_api_v1_nutrition_scans__scan_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/nutrition/foods": {
         parameters: {
             query?: never;
@@ -1194,10 +1314,120 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/ai/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ai Status
+         * @description Which providers are active (mock = demo mode) and today's remaining quota.
+         */
+        get: operations["ai_status_api_v1_ai_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ai/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Conversations */
+        get: operations["list_conversations_api_v1_ai_conversations_get"];
+        put?: never;
+        /** Create Conversation */
+        post: operations["create_conversation_api_v1_ai_conversations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ai/conversations/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Conversation */
+        get: operations["get_conversation_api_v1_ai_conversations__conversation_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Conversation */
+        delete: operations["delete_conversation_api_v1_ai_conversations__conversation_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ai/conversations/{conversation_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send Message
+         * @description Streams the reply as server-sent events: `delta` (text), `tool` (what the coach is
+         *     checking), then `done` with the saved message, or `error`.
+         */
+        post: operations["send_message_api_v1_ai_conversations__conversation_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ai/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Insights
+         * @description Rule-based observations from recent logs, each with the numbers behind it. No model call.
+         */
+        get: operations["get_insights_api_v1_ai_insights_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AIStatus */
+        AIStatus: {
+            /** Vision Provider */
+            vision_provider: string;
+            /** Coach Provider */
+            coach_provider: string;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Requires Verified Email */
+            requires_verified_email: boolean;
+            /** Quotas */
+            quotas: components["schemas"]["UsageQuota"][];
+        };
         /** AchievementOut */
         AchievementOut: {
             /** Code */
@@ -1262,6 +1492,14 @@ export interface components {
          * @enum {string}
          */
         BodyRegion: "upper" | "lower" | "core" | "full";
+        /** Body_create_scan_api_v1_nutrition_scans_post */
+        Body_create_scan_api_v1_nutrition_scans_post: {
+            /**
+             * File
+             * @description Meal photo: JPEG, PNG, WebP or HEIC, up to 10 MB
+             */
+            file: string;
+        };
         /** Body_upload_photo_api_v1_progress_photos_post */
         Body_upload_photo_api_v1_progress_photos_post: {
             /**
@@ -1295,6 +1533,36 @@ export interface components {
             /** New Password */
             new_password: string;
         };
+        /** ChatMessageOut */
+        ChatMessageOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "user" | "assistant";
+            /** Text */
+            text: string;
+            /**
+             * Tools Used
+             * @description What the coach checked, e.g. 'your food log'.
+             */
+            tools_used: string[];
+            /**
+             * Safety
+             * @description Answered by the safety filter, not the model.
+             */
+            safety: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /** CompletionOut */
         CompletionOut: {
             session: components["schemas"]["WorkoutSessionOut"];
@@ -1310,6 +1578,34 @@ export interface components {
              * @description Unlocked by this workout.
              */
             achievements: components["schemas"]["AchievementOut"][];
+        };
+        /** ConversationDetail */
+        ConversationDetail: {
+            conversation: components["schemas"]["ConversationOut"];
+            /** Messages */
+            messages: components["schemas"]["ChatMessageOut"][];
+        };
+        /** ConversationOut */
+        ConversationOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Messages */
+            messages: number;
         };
         /** CopyRequest */
         CopyRequest: {
@@ -1440,6 +1736,19 @@ export interface components {
              */
             email: string;
         };
+        /** Envelope[AIStatus] */
+        Envelope_AIStatus_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["AIStatus"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[BmiOut] */
         Envelope_BmiOut_: {
             /**
@@ -1474,6 +1783,32 @@ export interface components {
              */
             success: boolean;
             data: components["schemas"]["CompletionOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[ConversationDetail] */
+        Envelope_ConversationDetail_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ConversationDetail"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[ConversationOut] */
+        Envelope_ConversationOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ConversationOut"];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -1752,6 +2087,19 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[ScanOut] */
+        Envelope_ScanOut_: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            data: components["schemas"]["ScanOut"];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[SetResult] */
         Envelope_SetResult_: {
             /**
@@ -1900,6 +2248,20 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** Envelope[list[ConversationOut]] */
+        Envelope_list_ConversationOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["ConversationOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
         /** Envelope[list[FoodLogOut]] */
         Envelope_list_FoodLogOut__: {
             /**
@@ -1937,6 +2299,20 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["GoalOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[Insight]] */
+        Envelope_list_Insight__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["Insight"][];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -2021,6 +2397,20 @@ export interface components {
             success: boolean;
             /** Data */
             data: components["schemas"]["SavedMealOut"][];
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /** Envelope[list[ScanOut]] */
+        Envelope_list_ScanOut__: {
+            /**
+             * Success
+             * @default true
+             */
+            success: boolean;
+            /** Data */
+            data: components["schemas"]["ScanOut"][];
             /** Meta */
             meta?: {
                 [key: string]: unknown;
@@ -2152,6 +2542,18 @@ export interface components {
          * @enum {string}
          */
         FitnessGoal: "weight_loss" | "maintenance" | "muscle_gain" | "general_fitness";
+        /** FoodBrief */
+        FoodBrief: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Calories Per 100 */
+            calories_per_100: number;
+        };
         /** FoodLogCreate */
         FoodLogCreate: {
             /**
@@ -2373,6 +2775,29 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** Insight */
+        Insight: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "positive" | "suggestion" | "attention";
+            /** Title */
+            title: string;
+            /** Body */
+            body: string;
+            /** Link */
+            link?: string | null;
+            /**
+             * Data
+             * @default {}
+             */
+            data: {
+                [key: string]: number | string | null;
+            };
+        };
         /** LiftPoint */
         LiftPoint: {
             /**
@@ -2500,6 +2925,11 @@ export interface components {
         Message: {
             /** Message */
             message: string;
+        };
+        /** MessageCreate */
+        MessageCreate: {
+            /** Text */
+            text: string;
         };
         /** MetricsOut */
         MetricsOut: {
@@ -3064,6 +3494,142 @@ export interface components {
             items: components["schemas"]["SavedMealItemOut"][];
             totals: components["schemas"]["NutrientTotals"];
         };
+        /** ScanConfirm */
+        ScanConfirm: {
+            meal_type: components["schemas"]["MealType"];
+            /**
+             * Log Date
+             * Format: date
+             */
+            log_date: string;
+        };
+        /** ScanItemCreate */
+        ScanItemCreate: {
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /** Grams */
+            grams: number | string;
+        };
+        /** ScanItemOut */
+        ScanItemOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Position */
+            position: number;
+            /** Detected Label */
+            detected_label: string | null;
+            /** Confidence */
+            confidence: number | null;
+            /** Low Confidence */
+            low_confidence: boolean;
+            /** Household Measure */
+            household_measure: string | null;
+            /** Notes */
+            notes: string | null;
+            /** Estimated Grams */
+            estimated_grams: number | null;
+            food: components["schemas"]["FoodBrief"] | null;
+            /** Suggestions */
+            suggestions: components["schemas"]["FoodBrief"][];
+            /** Grams */
+            grams: number | null;
+            /** Calories */
+            calories: number | null;
+            /** Protein G */
+            protein_g: number | null;
+            /** Carbs G */
+            carbs_g: number | null;
+            /** Fat G */
+            fat_g: number | null;
+            /** User Added */
+            user_added: boolean;
+            /** User Edited */
+            user_edited: boolean;
+        };
+        /** ScanItemUpdate */
+        ScanItemUpdate: {
+            /** Food Id */
+            food_id?: string | null;
+            /** Grams */
+            grams?: number | string | null;
+        };
+        /** ScanOut */
+        ScanOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            status: components["schemas"]["ScanStatus"];
+            /** Provider */
+            provider: string | null;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Is Food Image */
+            is_food_image: boolean | null;
+            /** Error Code */
+            error_code: string | null;
+            /** Error Message */
+            error_message: string | null;
+            /** Items */
+            items: components["schemas"]["ScanItemOut"][];
+            totals: components["schemas"]["ScanTotals"];
+            /** Unresolved Count */
+            unresolved_count: number;
+            /** Image Url */
+            image_url: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Confirmed At */
+            confirmed_at: string | null;
+            /**
+             * Disclaimer
+             * @default Nutrition values are estimates. Review the detected foods and serving sizes before saving.
+             */
+            disclaimer: string;
+            /**
+             * Hidden Fat Note
+             * @default Cooking oil and ghee are hard to see in photos. Consider adding them.
+             */
+            hidden_fat_note: string;
+        };
+        /**
+         * ScanStatus
+         * @enum {string}
+         */
+        ScanStatus: "pending" | "processing" | "completed" | "failed" | "confirmed" | "discarded";
+        /** ScanTotals */
+        ScanTotals: {
+            /**
+             * Calories
+             * @default 0
+             */
+            calories: number;
+            /**
+             * Protein G
+             * @default 0
+             */
+            protein_g: number;
+            /**
+             * Carbs G
+             * @default 0
+             */
+            carbs_g: number;
+            /**
+             * Fat G
+             * @default 0
+             */
+            fat_g: number;
+        };
         /** ServingOut */
         ServingOut: {
             /**
@@ -3372,6 +3938,20 @@ export interface components {
          * @enum {string}
          */
         UnitSystem: "metric" | "imperial";
+        /** UsageQuota */
+        UsageQuota: {
+            /**
+             * Feature
+             * @enum {string}
+             */
+            feature: "food_scan" | "coach";
+            /** Used Today */
+            used_today: number;
+            /** Daily Limit */
+            daily_limit: number;
+            /** Remaining */
+            remaining: number;
+        };
         /** UserOut */
         UserOut: {
             /**
@@ -4232,6 +4812,288 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Envelope_TdeeResponse_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_scans_api_v1_nutrition_scans_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_ScanOut__"];
+                };
+            };
+        };
+    };
+    create_scan_api_v1_nutrition_scans_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_create_scan_api_v1_nutrition_scans_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ScanOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_scan_api_v1_nutrition_scans__scan_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ScanOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    discard_api_v1_nutrition_scans__scan_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    scan_image_api_v1_nutrition_scans__scan_id__image_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_item_api_v1_nutrition_scans__scan_id__items__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ScanOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_item_api_v1_nutrition_scans__scan_id__items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScanItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ScanOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_item_api_v1_nutrition_scans__scan_id__items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScanItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ScanOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_api_v1_nutrition_scans__scan_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScanConfirm"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ScanOut_"];
                 };
             };
             /** @description Validation Error */
@@ -5926,6 +6788,183 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ai_status_api_v1_ai_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_AIStatus_"];
+                };
+            };
+        };
+    };
+    list_conversations_api_v1_ai_conversations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_ConversationOut__"];
+                };
+            };
+        };
+    };
+    create_conversation_api_v1_ai_conversations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ConversationOut_"];
+                };
+            };
+        };
+    };
+    get_conversation_api_v1_ai_conversations__conversation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_ConversationDetail_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_conversation_api_v1_ai_conversations__conversation_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_Message_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_message_api_v1_ai_conversations__conversation_id__messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageCreate"];
+            };
+        };
+        responses: {
+            /** @description Server-sent events */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_insights_api_v1_ai_insights_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Envelope_list_Insight__"];
                 };
             };
         };

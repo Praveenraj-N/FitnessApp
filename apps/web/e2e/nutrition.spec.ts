@@ -1,15 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-import { completeOnboarding, register, uniqueEmail } from "./helpers";
-
-async function noSeriousA11yViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-}
+import { completeOnboarding, register, uniqueEmail, noSeriousA11yViolations } from "./helpers";
 
 async function kcalOf(locator: ReturnType<Page["locator"]>): Promise<number> {
   return Number((await locator.innerText()).replace(/[^\d.]/g, ""));

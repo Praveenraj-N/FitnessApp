@@ -104,15 +104,18 @@ Foods hold nutrients **per 100 g**. Diary entries store a snapshot of the nutrie
 | GET | `/nutrition/analytics?start=&end=` | 🔐 | Daily totals against targets, averages over logged days, protein and calorie target hit counts, and macro split. Up to 92 days. Premium-only analytics come in Phase 7. |
 
 ### Food scan — `/nutrition/scans`
+✨ = verified email (and Premium, once `AI_REQUIRE_PREMIUM` is on in Phase 7).
+
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| POST | `/nutrition/scans` | 🔐✉️⭐ | multipart image. Returns `202 {scan_id, status: "pending"}`. |
-| GET | `/nutrition/scans/{id}` | 🔐 | Status, items and `provider`, plus the estimate disclaimer |
-| PATCH | `/nutrition/scans/{id}/items/{item_id}` | 🔐 | Edit food, grams or macros |
-| POST | `/nutrition/scans/{id}/items` | 🔐 | Add a missed item |
+| POST | `/nutrition/scans` | 🔐✨ | multipart `file`. Checked like progress photos (magic bytes, 10 MB, 40 MP), re-encoded (EXIF/GPS stripped, 1568 px) and stored privately. Returns `202` with the scan (`status: "pending"`); analysis runs as a background job. Daily quota (`QUOTA_EXCEEDED` 429), 10 per minute. |
+| GET | `/nutrition/scans` · `/nutrition/scans/{id}` | 🔐 | Poll until `status` is `completed` or `failed`. Items carry the detected label, confidence (`low_confidence` below 0.5), household measure, the matched food and editable grams with nutrition from the food database, or `food: null` with `suggestions` when nothing matched. Includes `disclaimer`, `hidden_fat_note`, `is_demo`, `unresolved_count` and, on failure, `error_code` + `error_message` (`NOT_FOOD`, `PROVIDER_UNAVAILABLE`, `AI_PARSE_ERROR`, `AI_REFUSED`, `INTERNAL_ERROR`). |
+| GET | `/nutrition/scans/{id}/image` | 🔐 | The owner's photo, `Cache-Control: private` |
+| PATCH | `/nutrition/scans/{id}/items/{item_id}` | 🔐 | `{food_id?, grams?}`. Nutrition is recalculated from the database; macros can't be typed in. |
+| POST | `/nutrition/scans/{id}/items` | 🔐 | `{food_id, grams}`: add a missed food (oil, ghee, a side) |
 | DELETE | `/nutrition/scans/{id}/items/{item_id}` | 🔐 | Remove an item |
-| POST | `/nutrition/scans/{id}/confirm` | 🔐 | `{meal_type, log_date}` writes the user-confirmed values to `food_logs` |
-| DELETE | `/nutrition/scans/{id}` | 🔐 | Discard the scan and delete the image |
+| POST | `/nutrition/scans/{id}/confirm` | 🔐 | `{meal_type, log_date}`. Refused while any item is unmatched (`SCAN_UNRESOLVED` 422). Writes one `food_logs` row per item (`source: "scan"`); the scan can't be edited afterwards (409). |
+| DELETE | `/nutrition/scans/{id}` | 🔐 | Discard: the photo is deleted immediately. Not allowed once confirmed. |
 
 ### Workouts — `/workouts`
 | Method | Path | Access | Purpose |
@@ -155,10 +158,11 @@ Foods hold nutrients **per 100 g**. Diary entries store a snapshot of the nutrie
 ### AI Coach — `/ai`
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET/POST | `/ai/conversations` | 🔐⭐ | List or create |
-| GET/DELETE | `/ai/conversations/{id}` | 🔐⭐ | |
-| POST | `/ai/conversations/{id}/messages` | 🔐✉️⭐ | Streams the answer over SSE (`text/event-stream`). Tool-call status events are included. |
-| GET | `/ai/insights` | 🔐 | Rule-based insights are free; LLM-phrased insights are premium |
+| GET | `/ai/status` | 🔐 | Active providers (`mock` = demo mode), whether email verification is needed, and today's remaining scan and coach quota |
+| GET | `/ai/conversations` · POST `/ai/conversations` | 🔐 · 🔐✨ | List (newest first) or start a conversation |
+| GET/DELETE | `/ai/conversations/{id}` | 🔐 | Visible messages (`role`, `text`, `tools_used` labels such as "your food log", `safety`), or delete |
+| POST | `/ai/conversations/{id}/messages` | 🔐✨ | `{text}` (1 to 2,000 chars). Streams `text/event-stream`: `tool` (`{name, label}` as each tool runs), `delta` (`{text}`), then `done` (`{message}`) or `error` (`{code, message, note}`). Checks before the stream starts return normal JSON errors: quota (429), conversation full after 40 questions (`CONVERSATION_FULL` 409), 10 per minute. Messages matching the safety filter get a fixed supportive reply without calling the model and don't count toward the quota. |
+| GET | `/ai/insights` | 🔐 | Up to 4 rule-based insights (`kind`: attention, suggestion or positive) with the numbers behind each and a link. No model call. |
 
 ### Meal plans — `/meal-plans`
 | GET | `/meal-plans?tag=&diet=` | 🔐 | Premium plans are listed but locked |
@@ -210,7 +214,7 @@ Foods hold nutrients **per 100 g**. Diary entries store a snapshot of the nutrie
 |---|---|
 | `auth/login` | 5 / min per IP+email, 20 / hour per IP |
 | `auth/register`, `forgot-password`, `resend-verification` | 3 / hour per email, 10 / hour per IP |
-| `nutrition/scans` POST | 30 / day per user (free: 0), 10 / min |
-| `ai/.../messages` | 60 / day per user, 10 / min |
+| `nutrition/scans` POST | 30 / day per user (Phase 7: free 0), 10 / min |
+| `ai/.../messages` | 60 / day per user (safety replies excluded), 10 / min |
 | Public tools | 60 / min per IP |
 | Everything else | 300 / min per user |

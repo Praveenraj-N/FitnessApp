@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, File, Form, Query, UploadFile, status
 from fastapi.responses import RedirectResponse, Response
 
 from app.api.deps import AppSettings, CurrentUser, DbSession, Limiter
-from app.core.errors import AppError
+from app.api.uploads import read_upload
 from app.integrations.storage.base import ObjectStorage
 from app.integrations.storage.service import get_storage
 from app.models.enums import PhotoPose
@@ -22,7 +22,6 @@ from app.services import progress_service as svc
 
 router = APIRouter(prefix="/progress", tags=["progress"])
 Storage = Annotated[ObjectStorage, Depends(get_storage)]
-_CHUNK = 256 * 1024
 
 
 @router.get("/measurements", response_model=Envelope[list[MeasurementOut]])
@@ -80,21 +79,8 @@ async def upload_photo(
 ) -> Envelope[PhotoOut]:
     """Private progress photo. Re-encoded to strip location and other metadata."""
     await limiter.check("30/hour", "photos:user", str(user.id))
-    # Read in chunks and stop at the limit instead of trusting Content-Length.
-    chunks: list[bytes] = []
-    size = 0
-    while chunk := await file.read(_CHUNK):
-        size += len(chunk)
-        if size > settings.upload_max_bytes:
-            raise AppError("FILE_TOO_LARGE", "Photos must be 10 MB or smaller.", 413)
-        chunks.append(chunk)
-    if size == 0:
-        raise AppError("INVALID_FILE", "The file is empty.", 400)
-    return ok(
-        await svc.upload_photo(
-            db, storage, user, data=b"".join(chunks), pose=pose, taken_on=taken_on
-        )
-    )
+    data = await read_upload(file, settings.upload_max_bytes)
+    return ok(await svc.upload_photo(db, storage, user, data=data, pose=pose, taken_on=taken_on))
 
 
 @router.get("/photos/{photo_id}/image", response_class=Response)

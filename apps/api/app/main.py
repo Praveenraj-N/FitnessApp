@@ -4,18 +4,26 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.ai import food_scan_service
 from app.api.v1.router import api_router
-from app.core.config import Settings, get_settings
+from app.core.config import Environment, Settings, get_settings
 from app.core.cookies import CSRF_HEADER
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
 from app.database.session import engine
+from app.jobs.queue import get_job_queue
 from app.middleware.http import CsrfMiddleware, RequestContextMiddleware, SecurityHeadersMiddleware
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    settings = get_settings()
+    queue = get_job_queue()
+    if settings.app_env is not Environment.TEST:
+        # In-process jobs don't survive a restart; pick up scans that were mid-flight.
+        await food_scan_service.resume_pending(queue)
     yield
+    await queue.drain()
     await engine.dispose()
 
 

@@ -1,12 +1,23 @@
 "use client";
 
-import { Coffee, Dumbbell, Flame, Lightbulb, Play, Soup, Trophy } from "lucide-react";
+import {
+  AlertTriangle,
+  Coffee,
+  Dumbbell,
+  Flame,
+  Lightbulb,
+  Play,
+  Soup,
+  Sparkles,
+  Trophy,
+} from "lucide-react";
 import Link from "next/link";
 
 import { NutritionSummary } from "@/components/nutrition/nutrition-summary";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/states";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useInsights } from "@/lib/api/ai";
 import { errorMessage } from "@/lib/api/client";
 import { useDiary } from "@/lib/api/nutrition";
 import { useMe, useMetrics } from "@/lib/api/queries";
@@ -193,20 +204,7 @@ export default function DashboardPage() {
         </section>
       </div>
 
-      <section aria-labelledby="insights-heading" className="rounded-xl border border-dashed p-5">
-        <h2 id="insights-heading" className="mb-2 flex items-center gap-2 text-2xl">
-          <Lightbulb className="size-5 text-turmeric" aria-hidden /> Insights
-        </h2>
-        <p className="text-muted-foreground">
-          After a few days of logging, patterns show up here, like how often you hit your protein target.{" "}
-          <Link
-            href="/nutrition/analytics"
-            className="font-semibold text-primary underline underline-offset-4"
-          >
-            See nutrition trends
-          </Link>
-        </p>
-      </section>
+      <InsightsCard />
     </div>
   );
 }
@@ -326,6 +324,59 @@ function BodyCard({ units, weightKg, bmi }: { units: UnitSystem; weightKg: numbe
           Your weekly rate appears after a week of weigh-ins.
         </p>
       ) : null}
+    </section>
+  );
+}
+
+const INSIGHT_STYLE = {
+  attention: { icon: AlertTriangle, className: "text-chili" },
+  suggestion: { icon: Lightbulb, className: "text-turmeric" },
+  positive: { icon: Sparkles, className: "text-primary" },
+} as const;
+
+function InsightsCard() {
+  const insights = useInsights();
+  return (
+    <section aria-labelledby="insights-heading" className="rounded-xl border bg-card p-5">
+      <div className="mb-3 flex items-baseline justify-between gap-3">
+        <h2 id="insights-heading" className="flex items-center gap-2 text-2xl">
+          <Lightbulb className="size-5 text-turmeric" aria-hidden /> Insights
+        </h2>
+        <Link href="/coach" className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
+          Ask FitCoach
+        </Link>
+      </div>
+      {insights.isPending ? (
+        <Skeleton className="h-20" />
+      ) : !insights.data?.length ? (
+        <p className="text-muted-foreground">
+          After a few days of logging food and workouts, patterns show up here, like how often you hit your
+          protein target.
+        </p>
+      ) : (
+        <ul className="grid gap-4 md:grid-cols-2">
+          {insights.data.map((i) => {
+            const style = INSIGHT_STYLE[i.kind];
+            return (
+              <li key={i.id} className="flex gap-3">
+                <style.icon className={cn("mt-0.5 size-5 shrink-0", style.className)} aria-hidden />
+                <div className="grid gap-0.5">
+                  <p className="font-semibold">{i.title}</p>
+                  <p className="text-sm text-muted-foreground">{i.body}</p>
+                  {i.link && (
+                    <Link
+                      href={i.link}
+                      className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      See details
+                    </Link>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }

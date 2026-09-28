@@ -270,25 +270,31 @@ erDiagram
         jsonb raw_response
         text error_code
         integer latency_ms
+        boolean is_food_image
         timestamptz completed_at
         timestamptz confirmed_at
     }
     food_scan_items {
         uuid id PK
         uuid scan_id FK
+        smallint position
         text detected_label
         numeric confidence
-        uuid matched_food_id FK
+        text household_measure
+        text model_notes
+        numeric estimated_grams "clamped 5 to 1500"
+        uuid matched_food_id FK "what the matcher proposed"
         numeric match_score
-        numeric estimated_grams
-        text estimated_household_measure
-        numeric est_calories
-        numeric est_protein_g
-        numeric est_carbs_g
-        numeric est_fat_g
+        uuid_array candidate_food_ids "suggestions for unmatched items"
+        uuid food_id FK "current choice (editable)"
+        numeric grams "current portion (editable)"
+        numeric calories "from food_items x grams"
+        numeric protein_g
+        numeric carbs_g
+        numeric fat_g
+        boolean user_added
         boolean user_edited
-        boolean removed
-        smallint position
+        uuid food_log_id FK "set on confirm"
     }
 ```
 
@@ -469,10 +475,13 @@ erDiagram
         uuid id PK
         uuid conversation_id FK
         ai_role role "user|assistant|tool"
-        jsonb content "text + tool_use/tool_result blocks"
+        jsonb content "content blocks exactly as exchanged with the model"
+        text display_text "what the person sees; null for tool turns"
+        text_array tools_used
+        text safety_category "set when the safety filter answered"
+        text provider
         text model
-        integer input_tokens
-        integer output_tokens
+        timestamptz created_at
     }
     ai_usage_events {
         bigint id PK
@@ -483,6 +492,9 @@ erDiagram
         integer input_tokens
         integer output_tokens
         integer cost_micro_usd
+        integer latency_ms
+        boolean success
+        text error_code
         timestamptz created_at
     }
     meal_plans {

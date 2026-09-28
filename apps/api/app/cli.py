@@ -4,6 +4,7 @@
     uv run python -m app.cli seed            # everything below
     uv run python -m app.cli seed-foods
     uv run python -m app.cli seed-workouts   # exercises, plan templates, achievements
+    uv run python -m app.cli purge-scans     # food scan images past retention (run daily)
 
 Roles are never granted through the public API; this is the bootstrap path for the first admin.
 """
@@ -12,7 +13,10 @@ import argparse
 import asyncio
 import sys
 
+from app.ai import food_scan_service
+from app.core.config import get_settings
 from app.database.session import SessionFactory, engine
+from app.integrations.storage.service import get_storage
 from app.models.enums import UserRole
 from app.repositories import users
 from app.services import audit_service
@@ -59,6 +63,13 @@ async def seed_training() -> str:
     )
 
 
+async def purge_scans() -> str:
+    days = get_settings().scan_retention_days
+    async with SessionFactory() as db:
+        count = await food_scan_service.purge_old(db, get_storage(), days=days)
+    return f"Purged {count} food scans older than {days} days."
+
+
 async def _main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -68,6 +79,7 @@ async def _main(argv: list[str]) -> int:
     commands.add_parser("seed-foods", help="Load or refresh the bundled food database")
     commands.add_parser("seed-workouts", help="Load exercises, plan templates and achievements")
     commands.add_parser("seed", help="Load all bundled reference data")
+    commands.add_parser("purge-scans", help="Delete food scan images past retention")
     args = parser.parse_args(argv)
 
     try:
@@ -75,6 +87,8 @@ async def _main(argv: list[str]) -> int:
             print(await seed())
         elif args.command == "seed-workouts":
             print(await seed_training())
+        elif args.command == "purge-scans":
+            print(await purge_scans())
         elif args.command == "seed":
             print(await seed())
             print(await seed_training())

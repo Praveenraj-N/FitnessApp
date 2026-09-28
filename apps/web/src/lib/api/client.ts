@@ -96,6 +96,14 @@ async function apiFetch(request: Request): Promise<Response> {
   return response;
 }
 
+/**
+ * For responses openapi-fetch can't consume, such as server-sent event streams. Same CSRF and
+ * session-refresh handling as `api`.
+ */
+export function authedFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  return apiFetch(new Request(path, { credentials: "same-origin", ...init }));
+}
+
 export const api = createClient<paths>({
   baseUrl: typeof window === "undefined" ? (process.env.API_INTERNAL_URL ?? "") : "",
   credentials: "same-origin",
