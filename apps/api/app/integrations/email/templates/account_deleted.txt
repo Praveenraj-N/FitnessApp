@@ -1,0 +1,3 @@
+Your {{ app_name }} account and its data have now been permanently deleted.
+
+Payment records are kept for 8 years for accounting, without your other data. You're welcome back any time at {{ app_url }}.

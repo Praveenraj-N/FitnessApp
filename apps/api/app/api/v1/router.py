@@ -8,6 +8,7 @@ from app.api.v1.routes import (
     content,
     health,
     meal_plans,
+    notifications,
     nutrition,
     progress,
     reports,
@@ -33,4 +34,5 @@ api_router.include_router(billing.webhooks)
 api_router.include_router(meal_plans.router)
 api_router.include_router(reports.router)
 api_router.include_router(content.router)
+api_router.include_router(notifications.router)
 api_router.include_router(admin.router)

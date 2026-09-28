@@ -2,7 +2,7 @@
 
 An AI-powered personal fitness and nutrition platform. It combines food logging (including AI food scanning with estimated nutrition), workout logging with progressive-overload tracking, body progress tracking, and an AI coach that answers from your real data.
 
-**Status:** Phases 1–5 are complete: auth and profile, the web app foundation, nutrition (Indian-first food database, food diary, trends), workouts (plans, live set logging, records), progress (weight trend, measurements, private progress photos, trends, data export) AI (meal photo scanning, the FitCoach assistant, dashboard insights; mock mode without an API key) Premium (Razorpay subscriptions with a test-mode simulator, server-side entitlements, Indian meal plans, PDF/CSV reports) and Admin (metrics, users, food database with CSV import, content, payments, audit log, system health). See [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md).
+**Status:** All nine phases are complete (v0.1): auth and profile, the web app, nutrition with an Indian-first food database, workouts with records, progress tracking, AI meal scanning and the FitCoach assistant (mock mode without an API key), Premium with Razorpay, the admin area, and production readiness (account deletion, notifications and reminders, a background worker, a nonce-based CSP, Docker and Render deployment). What's verified and what still needs the owner's keys is in [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).
 
 ## Quick start (API)
 
@@ -38,6 +38,15 @@ cd apps/web
 pnpm dev                         # http://localhost:3000 (the API must be running on :8000)
 ```
 
+### Background worker (optional in development)
+
+Development runs jobs inside the API (`JOB_QUEUE=in_process`), so scans and reports work without anything else. Reminders and the daily purges run in the worker. Try them locally with `JOB_QUEUE=postgres` and:
+
+```powershell
+cd apps/api
+uv run python -m app.worker          # or run one task: uv run python -m app.cli run-job send_reminders
+```
+
 Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm test:e2e`. The end-to-end run starts its own API, so stop any dev API on :8000 first. It needs PostgreSQL and Mailpit running.
 
 ## Admin account
@@ -67,6 +76,7 @@ apps/web      Next.js frontend
 packages/     shared TypeScript packages (reserved; API types currently live in apps/web/src/lib/api)
 docs/         architecture and design documents
 scripts/      developer scripts
+render.yaml   production deployment (Render Blueprint)
 ```
 
 ## Documentation
@@ -80,6 +90,8 @@ scripts/      developer scripts
 | [docs/SECURITY.md](docs/SECURITY.md) | Threat model and security controls |
 | [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | Phases 1–9 with deliverables and exit criteria |
 | [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) | Environment variables |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Render deployment, rollback, scheduled jobs, alerts, runbook |
+| [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) | Acceptance criteria with test evidence; owner actions before launch |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Workflow and conventions |
 
-**Stack:** Next.js · TypeScript · Tailwind · shadcn/ui · TanStack Query | FastAPI · SQLAlchemy · Alembic · PostgreSQL | Redis/ARQ · S3-compatible storage · Razorpay · Claude (via provider abstraction)
+**Stack:** Next.js · TypeScript · Tailwind · shadcn/ui · TanStack Query | FastAPI · SQLAlchemy · Alembic · PostgreSQL | Postgres job queue · S3-compatible storage · Razorpay · Claude (via provider abstraction)

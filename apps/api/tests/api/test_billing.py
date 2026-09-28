@@ -278,6 +278,10 @@ async def test_failed_renewal_halts_premium(make_client: ClientFactory) -> None:
     assert (await status(client))["is_premium"] is False
     history = (await client.get(f"{B}/payments")).json()["data"]
     assert history[0]["status"] == "failed" and history[0]["failure_reason"] == "Insufficient funds"
+    titles = [
+        n["title"] for n in (await client.get(f"{API}/notifications")).json()["data"]["items"]
+    ]
+    assert titles == ["Your Premium renewal failed", "Premium is active"]
 
 
 async def test_checkout_rules(make_client: ClientFactory) -> None:

@@ -38,6 +38,12 @@ function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit(submit)} noValidate className="grid gap-5">
+      {params.get("deleted") === "1" && (
+        <FormAlert
+          tone="success"
+          message="Your account will be deleted in 14 days and you've been signed out everywhere. We've emailed you a link in case you change your mind."
+        />
+      )}
       <Field label="Email" htmlFor="email" error={e.email?.message}>
         <Input
           type="email"

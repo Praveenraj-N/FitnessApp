@@ -1,0 +1,5 @@
+Your {{ app_name }} account is scheduled for deletion on {{ delete_on }}. You've been signed out everywhere.
+
+Changed your mind? Restore it before then: {{ link }}
+
+After {{ delete_on }} your profile, logs, workouts, photos and AI conversations are permanently deleted. Payment records are kept for 8 years because Indian accounting law requires it. If you didn't ask for this, restore your account and change your password.

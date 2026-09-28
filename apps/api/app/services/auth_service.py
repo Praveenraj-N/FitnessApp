@@ -28,7 +28,7 @@ from app.models.enums import AccountStatus, TokenPurpose
 from app.models.user import User
 from app.repositories import auth_tokens, sessions, users
 from app.schemas.auth import RegisterRequest
-from app.services import audit_service
+from app.services import account_service, audit_service
 from app.services.audit_service import RequestContext
 from app.utils.ids import uuid7
 
@@ -157,11 +157,19 @@ async def register(
     emails.append(_verification_email(settings, user, raw))
 
 
+_LOGIN_STATUSES = (AccountStatus.ACTIVE, AccountStatus.SUSPENDED, AccountStatus.PENDING_DELETION)
+
+
 async def login(
-    db: AsyncSession, settings: Settings, ctx: RequestContext, email: str, password: str
+    db: AsyncSession,
+    settings: Settings,
+    ctx: RequestContext,
+    email: str,
+    password: str,
+    emails: list[EmailMessage],
 ) -> IssuedSession:
     user = await users.get_by_email(db, email.lower())
-    usable = user is not None and user.status in (AccountStatus.ACTIVE, AccountStatus.SUSPENDED)
+    usable = user is not None and user.status in _LOGIN_STATUSES
     valid, new_hash = verify_password(password, user.password_hash if user and usable else None)
     if user is None or not usable or not valid:
         audit_service.record(
@@ -175,6 +183,17 @@ async def login(
         raise AppError("INVALID_CREDENTIALS", "Incorrect email or password.", 401)
     if user.status is AccountStatus.SUSPENDED:
         raise AppError("ACCOUNT_SUSPENDED", "This account has been suspended.", 403)
+    if user.status is AccountStatus.PENDING_DELETION:
+        # The right password proves it's them; a fresh restore link covers a lost email.
+        await account_service.resend_restore_link(db, settings, user, emails)
+        assert user.deleted_at is not None
+        when = account_service.purge_date(settings, user.deleted_at).strftime("%d %B %Y")
+        raise AppError(
+            "ACCOUNT_PENDING_DELETION",
+            f"This account is scheduled for deletion on {when}. "
+            "We've emailed you a link to restore it.",
+            403,
+        )
 
     if new_hash:
         user.password_hash = new_hash

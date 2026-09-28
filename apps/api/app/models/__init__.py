@@ -7,6 +7,7 @@ from app.models.auth import AuthToken, UserSession
 from app.models.billing import Invoice, Payment, PaymentEvent, Plan, Subscription
 from app.models.content import Announcement
 from app.models.goal import Goal
+from app.models.jobs import Job
 from app.models.meal_plans import (
     MealPlan,
     MealPlanDay,
@@ -15,6 +16,7 @@ from app.models.meal_plans import (
     UserMealPlan,
     UserMealPlanSubstitution,
 )
+from app.models.notifications import Notification, NotificationPreference
 from app.models.nutrition import (
     FoodCategory,
     FoodItem,
@@ -56,10 +58,13 @@ __all__ = [
     "FoodServing",
     "Goal",
     "Invoice",
+    "Job",
     "MealPlan",
     "MealPlanDay",
     "MealPlanItem",
     "MuscleGroup",
+    "Notification",
+    "NotificationPreference",
     "Payment",
     "PaymentEvent",
     "PersonalRecord",

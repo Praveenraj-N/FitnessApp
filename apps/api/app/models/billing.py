@@ -49,7 +49,8 @@ class Subscription(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         Index("ix_subscriptions_status_updated_at", "status", "updated_at"),
     )
 
-    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    # Billing records outlive the account (statutory retention); purge sets this to NULL.
+    user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     plan_id: Mapped[UUID] = mapped_column(ForeignKey("plans.id", ondelete="RESTRICT"))
     provider: Mapped[str] = mapped_column(String(20))
     provider_subscription_id: Mapped[str] = mapped_column(String(80), unique=True)
@@ -73,7 +74,8 @@ class Payment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "payments"
     __table_args__ = (Index("ix_payments_user_id_created_at", "user_id", "created_at"),)
 
-    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    # Billing records outlive the account (statutory retention); purge sets this to NULL.
+    user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     subscription_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("subscriptions.id", ondelete="SET NULL")
     )
@@ -110,7 +112,8 @@ class Invoice(UUIDPrimaryKeyMixin, Base):
     __tablename__ = "invoices"
     __table_args__ = (Index("ix_invoices_user_id_issued_at", "user_id", "issued_at"),)
 
-    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    # Billing records outlive the account (statutory retention); purge sets this to NULL.
+    user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     subscription_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("subscriptions.id", ondelete="SET NULL")
     )
@@ -122,5 +125,7 @@ class Invoice(UUIDPrimaryKeyMixin, Base):
     tax_minor: Mapped[int] = mapped_column(Integer, default=0)
     currency: Mapped[str] = mapped_column(String(3))
     description: Mapped[str] = mapped_column(String(200))
+    # Snapshot kept when the account is purged, so the receipt still names who paid.
+    billing_name: Mapped[str | None] = mapped_column(String(100))
     storage_key: Mapped[str | None] = mapped_column(String(200))
     issued_at: Mapped[datetime] = mapped_column(server_default=func.now())

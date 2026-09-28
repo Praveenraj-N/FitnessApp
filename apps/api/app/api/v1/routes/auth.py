@@ -24,7 +24,7 @@ from app.schemas.auth import (
 )
 from app.schemas.common import Envelope, Message, ok
 from app.schemas.user import UserOut
-from app.services import auth_service
+from app.services import account_service, auth_service
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -68,15 +68,28 @@ async def register(
 @router.post("/login", response_model=Envelope[UserOut])
 async def login(
     data: LoginRequest,
+    request: Request,
     response: Response,
     db: DbSession,
     settings: AppSettings,
     limiter: Limiter,
+    mailer: Mailer,
     ctx: ReqCtx,
-) -> Envelope[UserOut]:
+) -> Envelope[UserOut] | JSONResponse:
     await limiter.check("20/hour", "login:ip", ctx.ip or "")
     await limiter.check("5/minute", "login:ip-email", ctx.ip or "", data.email.lower())
-    issued = await auth_service.login(db, settings, ctx, data.email, data.password)
+    emails: list[EmailMessage] = []
+    try:
+        issued = await auth_service.login(db, settings, ctx, data.email, data.password, emails)
+    except AppError as exc:
+        if not emails:
+            raise
+        # An account waiting for deletion: refuse, but still send the fresh restore link.
+        refused = error_response(request, exc.status_code, exc.code, exc.message)
+        background = BackgroundTasks()
+        _queue(background, mailer, emails)
+        refused.background = background
+        return refused
     set_session_cookies(response, settings, issued.access_token, issued.refresh_token)
     return ok(UserOut.model_validate(issued.user))
 
@@ -208,3 +221,13 @@ async def change_password(
     )
     _queue(background, mailer, emails)
     return ok(Message(message="Password changed. Other devices have been signed out."))
+
+
+@router.post("/restore-account", response_model=Envelope[Message])
+async def restore_account(
+    data: TokenRequest, db: DbSession, limiter: Limiter, ctx: ReqCtx
+) -> Envelope[Message]:
+    """Cancels a pending deletion using the emailed link. Then log in as usual."""
+    await limiter.check("30/hour", "restore:ip", ctx.ip or "")
+    await account_service.restore(db, ctx, data.token)
+    return ok(Message(message="Your account is restored. You can log in again."))

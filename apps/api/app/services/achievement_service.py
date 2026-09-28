@@ -7,14 +7,14 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.achievements import Achievement, UserAchievement
-from app.models.enums import SessionStatus
+from app.models.enums import NotificationType, SessionStatus
 from app.models.nutrition import FoodLog
 from app.models.user import User
 from app.models.workouts import PersonalRecord, WorkoutSession
 from app.repositories import users
 from app.repositories import workouts as workout_repo
 from app.schemas.workouts import AchievementOut
-from app.services import streaks
+from app.services import notification_service, streaks
 from app.services.user_service import user_today
 
 Metric = Callable[[AsyncSession, User, date], Awaitable[int]]
@@ -124,6 +124,15 @@ async def evaluate(db: AsyncSession, user: User, metrics: Iterable[str]) -> list
             await db.flush()
             await db.refresh(row)
             unlocked.append(_out(achievement, values[achievement.metric], row))
+            await notification_service.notify(
+                db,
+                user.id,
+                NotificationType.ACHIEVEMENT,
+                title=f"Achievement unlocked: {achievement.name}",
+                body=achievement.description,
+                link="/workouts/records",
+                dedupe_key=f"achievement:{achievement.code}",
+            )
     if unlocked:
         await db.commit()
     return unlocked

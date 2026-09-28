@@ -234,13 +234,27 @@ async def timeseries(db: AsyncSession, metric: Metric, days: int) -> TimeSeries:
 # --- Users ------------------------------------------------------------------------------------
 
 
+async def _job_counts(db: AsyncSession) -> dict[str, int]:
+    """Queue depth for the Postgres queue, plus anything running inside this API process."""
+    rows = await db.execute(
+        text(
+            "SELECT status, count(*) FROM jobs "
+            "WHERE status IN ('queued', 'running') OR finished_at > now() - interval '24 hours' "
+            "GROUP BY status"
+        )
+    )
+    counts = {str(status): int(n) for status, n in rows.all()}
+    counts["running_in_process"] = get_job_queue().running
+    return counts
+
+
 async def _premium_ids(db: AsyncSession, user_ids: list[UUID]) -> set[UUID]:
     if not user_ids:
         return set()
     rows = await db.execute(
         select(Subscription.user_id).where(Subscription.user_id.in_(user_ids), _current_premium())
     )
-    return set(rows.scalars())
+    return {uid for uid in rows.scalars() if uid is not None}
 
 
 def _row(u: User, premium: bool) -> AdminUserRow:
@@ -648,5 +662,5 @@ async def health(db: AsyncSession, storage: ObjectStorage) -> SystemHealth:
         status=overall,
         checks=checks,
         counts_24h=counts,
-        jobs={"running_in_process": len(get_job_queue()._tasks)},
+        jobs=await _job_counts(db),
     )

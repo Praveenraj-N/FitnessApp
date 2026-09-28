@@ -1,0 +1,113 @@
+# Render Blueprint: web (public), API (private), worker, and managed Postgres.
+# Secrets are marked `sync: false`: Render asks for them when the Blueprint is created and they
+# never live in this file. Full runbook: docs/DEPLOYMENT.md.
+databases:
+  - name: fittrack-db
+    plan: basic-1gb
+    region: singapore
+    postgresMajorVersion: "17"
+    databaseName: fittrack
+    user: fittrack
+
+envVarGroups:
+  - name: fittrack-api-env
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_BASE_URL
+        sync: false # https://your-domain
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JOB_QUEUE
+        value: postgres
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: EMAIL_FROM
+        sync: false
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: STORAGE_PROVIDER
+        value: s3
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_BUCKET_PRIVATE
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: AI_VISION_PROVIDER
+        value: anthropic
+      - key: AI_LLM_PROVIDER
+        value: anthropic
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PAYMENT_PROVIDER
+        value: razorpay
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: RAZORPAY_PLAN_PREMIUM_MONTHLY
+        sync: false
+      - key: RAZORPAY_PLAN_PREMIUM_YEARLY
+        sync: false
+      - key: RATE_LIMIT_STORAGE_URI
+        sync: false # async+redis://... from the Key Value instance below
+      - key: SENTRY_DSN
+        sync: false
+
+services:
+  - type: pserv # private: only the web service can reach it
+    name: fittrack-api
+    runtime: docker
+    region: singapore
+    plan: standard
+    dockerfilePath: apps/api/Dockerfile
+    dockerContext: .
+    # Migrations run once per deploy, before the new version takes traffic.
+    preDeployCommand: alembic upgrade head && python -m app.cli seed-plans
+    envVars:
+      - fromGroup: fittrack-api-env
+      - key: DATABASE_URL
+        fromDatabase: { name: fittrack-db, property: connectionString }
+      - key: FORWARDED_ALLOW_IPS
+        value: "*" # safe only because this service is private
+
+  - type: worker
+    name: fittrack-worker
+    runtime: docker
+    region: singapore
+    plan: starter
+    dockerfilePath: apps/api/Dockerfile
+    dockerContext: .
+    dockerCommand: python -m app.worker
+    envVars:
+      - fromGroup: fittrack-api-env
+      - key: DATABASE_URL
+        fromDatabase: { name: fittrack-db, property: connectionString }
+
+  - type: web
+    name: fittrack-web
+    runtime: docker
+    region: singapore
+    plan: standard
+    dockerfilePath: apps/web/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: API_INTERNAL_URL
+        value: http://fittrack-api:8000
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: NEXT_PUBLIC_RAZORPAY_KEY_ID
+        sync: false
+
+  - type: keyvalue # shared rate-limit counters across API instances
+    name: fittrack-ratelimit
+    region: singapore
+    plan: starter
+    ipAllowList: []
+    maxmemoryPolicy: volatile-lru

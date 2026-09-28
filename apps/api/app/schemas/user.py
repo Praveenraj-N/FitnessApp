@@ -1,7 +1,7 @@
 import re
 from datetime import date, datetime
 from decimal import ROUND_HALF_UP, Decimal
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 from uuid import UUID
 from zoneinfo import available_timezones
 
@@ -187,6 +187,16 @@ class MetricsOut(BaseModel):
     tdee: TdeeOut
     suggested_targets: TargetsOut
     disclaimer: str
+
+
+class DeleteAccountRequest(BaseModel):
+    password: str = Field(min_length=1, max_length=200)
+    confirmation: Literal["DELETE"] = Field(description='Type "DELETE" to confirm.')
+
+
+class DeletionScheduled(BaseModel):
+    delete_on: datetime
+    message: str
 
 
 class SessionOut(BaseModel):

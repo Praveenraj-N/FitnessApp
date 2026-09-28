@@ -260,7 +260,26 @@ Priority mapping: **P0** = Phases 1–4, **P1** = Phases 5–6, **P2** = Phases 
 
 **Tests:** RBAC tests for every admin route; audit entries written for every mutation.
 
-## Phase 9 — Production (P2)
+## Phase 9 — Production (P2) ✅
+
+**Status (2026-09-29):**
+* **Account deletion:** password plus typing DELETE, then a 14-day grace period. The account is signed out everywhere, Premium renewal is cancelled at the provider, and a restore link is emailed (logging in during the grace period sends a fresh one). A daily purge deletes the user row so every user-owned table cascades, keeps billing rows unlinked with a name snapshot, removes storage objects and scrubs emails from the audit log (DATABASE.md §7).
+* **Notifications:** meal (20:00), workout (18:00, on planned days) and weekly weigh-in reminders in the user's timezone, sent once a day and only when still relevant. Also personal records, achievements, and Premium started or renewal failed. There's a bell with an unread count, a list and mark as read, and Settings → Notifications (in app, email for reminders, time).
+* **Jobs:** a Postgres-backed queue and a `python -m app.worker` process with retries, stale-job recovery and a schedule (reminders, reconciliation, purges). `run-job` CLI.
+* **Security:** a nonce-based CSP with `strict-dynamic` (all pages render per request), HSTS, production settings guards, a Sentry integration that scrubs data (optional), dependency audits and a secret scan. See SECURITY.md §14.
+* **Performance:** EXPLAIN ANALYZE on the hot paths with synthetic volume (all under 1 ms, indexed); charts are loaded only on chart pages.
+* **Deployment:** non-root Dockerfiles, a compose `stack` profile, `render.yaml` (private API, worker, Postgres, Key Value), CI audit and image jobs, and Dependabot. DEPLOYMENT.md runbook with alert thresholds; CONTRIBUTING.md; RELEASE_CHECKLIST.md with evidence for every §94 criterion.
+* **Tests:** 269 API tests, 34 unit tests and 33 E2E tests pass.
+
+**Deviations:**
+* A Postgres queue instead of ARQ + Redis: one fewer service, and plenty for this load. Redis (Render Key Value) is used only for shared rate-limit counters.
+* Render for everything instead of Vercel + Render. It keeps the API private, so `X-Forwarded-For` can be trusted for rate limits (DEPLOYMENT.md §7).
+* Purged users are deleted rather than anonymised.
+* No water, streak or system notification types, and no push.
+* Change email is deferred.
+* Docker images are built only in CI (there's no Docker on the development machine).
+* Live Razorpay and Anthropic calls are still unverified until keys are provided.
+
 
 **Deliverables**
 - Security audit against SECURITY.md; dependency audit; gitleaks clean

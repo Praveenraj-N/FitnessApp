@@ -10,6 +10,7 @@ const tabs = [
   { label: "Profile", href: "/settings/profile" },
   { label: "Targets", href: "/settings/goals" },
   { label: "Account and security", href: "/settings/account" },
+  { label: "Notifications", href: "/settings/notifications" },
   { label: "Billing", href: "/settings/billing" },
   { label: "Your data", href: "/settings/data" },
 ];

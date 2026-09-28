@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { FormAlert } from "@/components/forms/field";
+import { DeleteAccount } from "@/components/settings/delete-account";
 import { Button } from "@/components/ui/button";
 import { errorMessage } from "@/lib/api/client";
 import { downloadExport } from "@/lib/api/progress";
@@ -71,6 +72,8 @@ export default function DataSettingsPage() {
           </li>
         </ul>
       </section>
+
+      <DeleteAccount />
     </div>
   );
 }

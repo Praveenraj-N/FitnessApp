@@ -70,24 +70,25 @@ FitTrack AI stores health-adjacent personal data: body measurements, photos, die
 
 ## 7. Transport and headers
 
-Set by the API middleware and by `next.config` headers:
+Set by the API middleware, by `next.config` headers, and per request by `src/proxy.ts`:
 
-* `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` (production)
-* `Content-Security-Policy`: `default-src 'self'`; `script-src 'self' 'nonce-…' https://checkout.razorpay.com`; `img-src 'self' data: blob: <storage-host>`; `connect-src 'self' <sentry>`; `frame-src https://api.razorpay.com`; `frame-ancestors 'none'`
+* `Strict-Transport-Security: max-age=63072000; includeSubDomains` (the `preload` directive is left for the owner to add once the domain is final)
+* `Content-Security-Policy` (as built, a new nonce per response): `default-src 'self'`; `script-src 'self' 'nonce-…' 'strict-dynamic'` (Razorpay's `checkout.js` loads through `strict-dynamic`); `style-src 'self' 'unsafe-inline'` (Next.js, Recharts and Motion set style attributes); `img-src 'self' blob: data: https://*.razorpay.com`; `connect-src 'self' https://*.razorpay.com`; `frame-src https://api.razorpay.com https://checkout.razorpay.com`; `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`; `frame-ancestors 'none'`; `upgrade-insecure-requests`. Pages therefore render per request. Private images are served through the same origin, so no storage host is listed. An E2E test checks the header and that pages log no CSP violations.
 * `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(self), geolocation=()`
 * CORS: disabled in production because the app is same-origin via the proxy. In development only `http://localhost:3000` is allowed.
-* The API trusts `X-Forwarded-For` only from configured proxy IPs, for rate-limit keys.
+* The API trusts `X-Forwarded-For` only from `FORWARDED_ALLOW_IPS` (the image defaults to `127.0.0.1`). In the Render setup the API is a private service reachable only from the web service, so `*` is safe there.
 
 ## 8. Rate limiting and abuse
 
-The `limits` library with a moving window. Each route calls the limiter explicitly, keyed by IP, email or user as appropriate. Production with more than one instance must use Redis storage. Limits are listed in [API.md §3](API.md#3-rate-limits-defaults-configurable). AI features also have daily quotas per user. A `429` response includes `Retry-After`.
+The `limits` library with a moving window. Each route calls the limiter explicitly, keyed by IP, email or user as appropriate. Production must use shared storage (`RATE_LIMIT_STORAGE_URI=async+redis://…`, e.g. Render Key Value): the API runs 2 processes per instance, and memory counters are per process. Limits are listed in [API.md §3](API.md#3-rate-limits-defaults-configurable). AI features also have daily quotas per user. A `429` response includes `Retry-After`.
 
 ## 9. Secrets and configuration
 
 * All secrets come from environment variables (`pydantic-settings`). The app **fails to start** in production if a required secret is missing or is a known placeholder.
 * `.env` and `.env.*` are git-ignored, except `.env.example`, which contains placeholders only.
-* CI runs `gitleaks` on every PR, and the pre-commit hook runs it locally.
-* Secrets differ per environment and are rotated through the platform secret stores. They are never baked into Docker images.
+* CI runs `gitleaks` on every PR. Locally the pre-commit hooks block private keys and `.env` files (gitleaks itself isn't installed on the development machine; Phase 9 scanned the tree and full history with equivalent patterns and found nothing).
+* Secrets differ per environment and are rotated through the platform secret stores. They are never baked into Docker images (`.dockerignore` excludes `.env*`, keys and local storage); only `NEXT_PUBLIC_*` values, which are public by definition, are build arguments.
+* Production refuses to start with a placeholder `JWT_SECRET`, a console email provider, mock payments, local storage or the in-process job queue.
 
 ## 10. Logging, audit and monitoring
 
@@ -98,8 +99,8 @@ The `limits` library with a moving window. Each route calls the limiter explicit
   * `auth.password_changed`, `auth.password_reset`, `auth.email_changed`, `auth.refresh_reuse_detected`
   * `billing.subscription_changed`, `billing.payment_event`
   * `admin.*` (every admin mutation, with before/after in `metadata`)
-  * `account.deletion_requested`, `account.deleted`
-* Monitored failures are API 5xx, authentication failures, AI provider failures, payment and webhook failures, DB errors and job failures. These go to Sentry, and alert thresholds are defined in Phase 9.
+  * `account.deletion_requested`, `account.restored`, `account.purged`, `account.data_exported`
+* Monitored failures are API 5xx, authentication failures, AI provider failures, payment and webhook failures, DB errors and job failures. With `SENTRY_DSN` set, unhandled errors in the API and worker go to Sentry with request bodies, cookies, auth and signature headers and user data stripped (`app/core/observability.py`). Alert thresholds are in [DEPLOYMENT.md](DEPLOYMENT.md#alerts).
 
 ## 11. Privacy and data protection
 
@@ -111,10 +112,10 @@ The `limits` library with a moving window. Each route calls the limiter explicit
 
 ## 12. Dependencies and supply chain
 
-* Lockfiles are committed (`pnpm-lock.yaml`, `uv.lock`). Dependabot handles updates.
+* Lockfiles are committed (`pnpm-lock.yaml`, `uv.lock`). Dependabot (`.github/dependabot.yml`) proposes weekly updates.
 * CI runs `pip-audit` and `pnpm audit --prod`. High-severity findings fail the build.
 * Dependencies are kept to a small set; every new one needs a stated reason.
-* Docker images use minimal bases, run as a non-root user and pin versions.
+* Docker images use slim bases, run as a non-root user (checked in CI) and pin major versions.
 
 ## 13. Security testing checklist (per phase)
 
@@ -125,3 +126,23 @@ The `limits` library with a moving window. Each route calls the limiter explicit
 - [ ] Upload tests: oversize, wrong magic bytes, decompression bomb, EXIF stripped
 - [ ] Webhook tests: bad signature, duplicate event, out-of-order events
 - [ ] No secrets in the repo (gitleaks); no stack traces in error responses
+
+## 14. Phase 9 security review (2026-09-29)
+
+| Check | Result |
+|---|---|
+| Auth: login, bad password, refresh rotation and reuse, logout, reset single use and expiry | ✅ `tests/api/test_auth.py` |
+| Authorization: cross-user access is 404 on every resource router | ✅ per-router tests (nutrition, workouts, progress, scans, coach, billing, reports, notifications) |
+| Admin routes 401/403 | ✅ `test_admin.py` walks every admin operation in the OpenAPI schema |
+| Premium enforced on the server | ✅ `test_billing.py::test_free_accounts_are_refused_premium_features` and per-feature tests |
+| CSRF on unsafe requests | ✅ `test_auth.py` |
+| Uploads: size, magic bytes, decompression bomb, EXIF stripped | ✅ `test_progress_units.py`, scan tests |
+| Webhooks: bad signature, duplicate, out of order, terminal states | ✅ `test_billing.py` |
+| Account deletion: password + confirmation, sessions revoked, restore link single use, purge keeps billing, scrubs audit | ✅ `test_account_deletion.py`, `e2e/account-deletion.spec.ts` |
+| Security headers and CSP | ✅ `e2e/security-headers.spec.ts` |
+| No stack traces in error responses | ✅ `tests/test_errors.py`: an unhandled exception returns the envelope without the exception type, message or traceback |
+| Unsafe production settings refused | ✅ `tests/test_config.py` |
+| Dependencies | ✅ `pip-audit`: no known vulnerabilities; `pnpm audit --prod`: none (2026-09-29) |
+| Secrets | ✅ no keys in the tree or git history; only `.env.example` and `.env.stack.example` (placeholders) are tracked |
+
+Known limits, accepted for launch: `style-src 'unsafe-inline'`; changing email isn't built yet; push notifications aren't built.
