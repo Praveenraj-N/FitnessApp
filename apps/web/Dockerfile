@@ -3,7 +3,7 @@
 # NEXT_PUBLIC_* values and API_INTERNAL_URL (the rewrite target for /api/v1) are baked in at
 # build time, because the standalone server freezes next.config.ts.
 
-FROM node:22-slim AS build
+FROM node:25-slim AS build
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable
 WORKDIR /repo
@@ -18,7 +18,7 @@ ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL NEXT_PUBLIC_RAZORPAY_KEY_ID=$NEXT_P
     API_INTERNAL_URL=$API_INTERNAL_URL
 RUN pnpm --filter @fittrack/web build
 
-FROM node:22-slim
+FROM node:25-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
 COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./
