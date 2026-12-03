@@ -31,7 +31,7 @@ jobs:
       TEST_DATABASE_URL: postgresql+asyncpg://fittrack:fittrack@localhost:5432/fittrack_test
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
       - run: uv sync --locked
@@ -52,7 +52,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
       - run: pnpm install --frozen-lockfile
       - name: Generated API types match the backend
         working-directory: apps/web
@@ -94,7 +94,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
       - run: pnpm install --frozen-lockfile
       - run: uv sync --locked && uv run alembic upgrade head && uv run python -m app.cli seed
         working-directory: apps/api
@@ -119,7 +119,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
       - name: Python (pip-audit against the locked production dependencies)
         working-directory: apps/api
         run: |
